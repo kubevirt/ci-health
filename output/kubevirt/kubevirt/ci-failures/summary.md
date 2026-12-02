@@ -19,19 +19,310 @@
 ## per day [⬆](#top)
 
 
+### 2026-12-01 (1x / 100.00%)
+
+
+#### needs-investigation (1x / 100.00%)
+
+<details>
+<summary> no matching pattern (1x / 100.00%) </summary>
+
+<hr/>
+
+**1x**: _2026-12-01 14:08:17 &#43;0000 UTC_: <code>14:17:18: Error during deploy: deploying images: Patch &#34;http://localhost:43715/v2/kubevirt/kv-virt-api/blobs/uploads/d14e6171-7aed-499b-81a3-9dd086baccab?_state=vKvU5oySOvVYSgLjyAUvdRvGIfheE6l9sKTrUxUl_KZ7Ik5hbWUiOiJrdWJldmlydC9rdi12aXJ0LWFwaSIsIlVVSUQiOiJkMTRlNjE3MS03YWVkLTQ5OWItODFhMy05ZGQwODZiYWNjYWIiLCJPZmZzZXQiOjAsIlN0YXJ0ZWRBdCI6IjIwMjYtMTItMDFUMTQ6MTc6MTcuNTYzNzYxMTU0WiJ9&#34;: readfrom tcp 127.0.0.1:33734-&gt;127.0.0.1:43715: stream error: stream ID 91; INTERNAL_ERROR; received from peer</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20144/pull-kubevirt-e2e-k8s-1.37-sig-operator/2127766583404138496#1:build-log.txt%3A1403)
+<details>
+<summary>all...</summary>
+
+* _2026-12-01 14:08:17 &#43;0000 UTC_: <code>14:17:18: Error during deploy: deploying images: Patch &#34;http://localhost:43715/v2/kubevirt/kv-virt-api/blobs/uploads/d14e6171-7aed-499b-81a3-9dd086baccab?_state=vKvU5oySOvVYSgLjyAUvdRvGIfheE6l9sKTrUxUl_KZ7Ik5hbWUiOiJrdWJldmlydC9rdi12aXJ0LWFwaSIsIlVVSUQiOiJkMTRlNjE3MS03YWVkLTQ5OWItODFhMy05ZGQwODZiYWNjYWIiLCJPZmZzZXQiOjAsIlN0YXJ0ZWRBdCI6IjIwMjYtMTItMDFUMTQ6MTc6MTcuNTYzNzYxMTU0WiJ9&#34;: readfrom tcp 127.0.0.1:33734-&gt;127.0.0.1:43715: stream error: stream ID 91; INTERNAL_ERROR; received from peer</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20144/pull-kubevirt-e2e-k8s-1.37-sig-operator/2127766583404138496#1:build-log.txt%3A1403)
+
+
+<details>
+<summary>secondary evidence</summary>
+
+
+* <strong>diagnostic</strong>: <code>14:12:15: I1201 14:12:16.186540    1940 request.go:1502] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20144/pull-kubevirt-e2e-k8s-1.37-sig-operator/2127766583404138496#1:build-log.txt%3A615)
+
+<details><summary>context</summary>
+<pre>14:12:14: [control-plane-check] kube-controller-manager is healthy after 6.507422ms
+14:12:14: [control-plane-check] kube-scheduler is healthy after 6.653684ms
+14:12:15: I1201 14:12:15.687412    1940 wait.go:283] kube-apiserver check failed at https://192.168.66.101:6443/livez: forbidden: User &#34;kubernetes-admin&#34; cannot get path &#34;/livez&#34;: rbac: RBAC: clusterrole.rbac.authorization.k8s.io &#34;cluster-admin&#34; not found
+14:12:15: I1201 14:12:16.186540    1940 request.go:1502] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;
+14:12:15: I1201 14:12:16.186657    1940 wait.go:283] kube-apiserver check failed at https://192.168.66.101:6443/livez: an error on the server (&#34;[&#43;]ping ok\n[&#43;]log ok\n[&#43;]loopback-serving-certificate ok\n[&#43;]etcd ok\n[&#43;]poststarthook/start-apiserver-admission-initializer ok\n[&#43;]poststarthook/generic-apiserver-start-informers ok\n[&#43;]poststarthook/priority-and-fairness-config-consumer ok\n[&#43;]poststarthook/priority-and-fairness-filter ok\n[&#43;]poststarthook/storage-object-count-tracker-hook ok\n[&#43;]poststarthook/start-apiextensions-informers ok\n[&#43;]poststarthook/start-apiextensions-controllers ok\n[&#43;]poststarthook/crd-informer-synced ok\n[&#43;]poststarthook/start-system-namespaces-controller ok\n[&#43;]poststarthook/peer-endpoint-reconciler-controller ok\n[&#43;]poststarthook/start-cluster-authentication-info-controller ok\n[&#43;]poststarthook/start-kube-apiserver-identity-lease-controller ok\n[&#43;]poststarthook/start-kube-apiserver-identity-lease-garbage-collector ok\n[&#43;]poststarthook/storage-readiness ok\n[&#43;]poststarthook/start-legacy-token-tracking-controller ok\n[&#43;]poststarthook/start-service-ip-repair-controllers ok\n[-]poststarthook/rbac/bootstrap-roles failed: reason withheld\n[&#43;]poststarthook/scheduling/bootstrap-system-priority-classes ok\n[&#43;]poststarthook/priority-and-fairness-config-producer ok\n[&#43;]poststarthook/bootstrap-controller ok\n[&#43;]poststarthook/start-kubernetes-service-cidr-controller ok\n[&#43;]poststarthook/aggregator-reload-proxy-client-cert ok\n[&#43;]poststarthook/start-kube-aggregator-informers ok\n[&#43;]poststarthook/apiservice-status-local-available-controller ok\n[&#43;]poststarthook/apiservice-status-remote-available-controller ok\n[&#43;]poststarthook/apiservice-registration-controller ok\n[&#43;]poststarthook/apiservice-discovery-controller ok\n[&#43;]poststarthook/kube-apiserver-autoregistration ok\n[&#43;]autoregister-completion ok\n[&#43;]poststarthook/apiservice-openapi-controller ok\n[&#43;]poststarthook/apiservice-openapiv3-controller ok\nlivez check failed&#34;) has prevented the request from succeeding
+14:12:16: I1201 14:12:16.685260    1940 uploadconfig.go:109] [upload-config] Uploading the kubeadm ClusterConfiguration to a ConfigMap
+14:12:16: [control-plane-check] kube-apiserver is healthy after 1.502153302s</pre>
+</details>
+
+
+
+* <strong>secondary</strong>: <code>make: *** [Makefile:202: cluster-sync] Error 1</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20144/pull-kubevirt-e2e-k8s-1.37-sig-operator/2127766583404138496#1:build-log.txt%3A1405)
+
+<details><summary>context</summary>
+<pre>14:17:15: INFO: Running command line: bazel-bin/push-virt-api.exe &lt;args omitted&gt;
+14:17:18: Error during deploy: deploying images: Patch &#34;http://localhost:43715/v2/kubevirt/kv-virt-api/blobs/uploads/d14e6171-7aed-499b-81a3-9dd086baccab?_state=vKvU5oySOvVYSgLjyAUvdRvGIfheE6l9sKTrUxUl_KZ7Ik5hbWUiOiJrdWJldmlydC9rdi12aXJ0LWFwaSIsIlVVSUQiOiJkMTRlNjE3MS03YWVkLTQ5OWItODFhMy05ZGQwODZiYWNjYWIiLCJPZmZzZXQiOjAsIlN0YXJ0ZWRBdCI6IjIwMjYtMTItMDFUMTQ6MTc6MTcuNTYzNzYxMTU0WiJ9&#34;: readfrom tcp 127.0.0.1:33734-&gt;127.0.0.1:43715: stream error: stream ID 91; INTERNAL_ERROR; received from peer
+14:17:20: &#43; rm -f /tmp/kubevirt.deploy.DHsY
+make: *** [Makefile:202: cluster-sync] Error 1
+&#43; ret=2
+&#43; check_for_panics
+&#43; set &#43;x</pre>
+</details>
+
+
+
+* <strong>cleanup</strong>: <code>make: *** [Makefile:190: cluster-down] Error 1</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20144/pull-kubevirt-e2e-k8s-1.37-sig-operator/2127766583404138496#1:build-log.txt%3A1414)
+
+<details><summary>context</summary>
+<pre>./kubevirtci/cluster-up/down.sh
+14:17:20: selecting podman as container runtime
+14:17:41: Error response from daemon: volume pull-kubevirt-e2e-k8s-1.37-sig-operator is being used by the following container(s): 11cf6a780cbdf2e778cef763375ff5b5cf514e74ed1b794fb0a2243fbc11a4dd: volume is being used
+make: *** [Makefile:190: cluster-down] Error 1
+&#43; true
+&#43; exit 2
+&#43; EXIT_VALUE=2</pre>
+</details>
+
+
+</details>
+
+
+
+</details>
+
+<hr/>
+</details>
+
 <a id="per-error-category"></a>
 
 ## per error category [⬆](#top)
 
+
+### needs-investigation (1x / 100.00%)
+
+<details>
+<summary> no matching pattern (1x / 100.00%) </summary>
+
+<hr/>
+
+**1x**: _2026-12-01 14:08:17 &#43;0000 UTC_: <code>14:17:18: Error during deploy: deploying images: Patch &#34;http://localhost:43715/v2/kubevirt/kv-virt-api/blobs/uploads/d14e6171-7aed-499b-81a3-9dd086baccab?_state=vKvU5oySOvVYSgLjyAUvdRvGIfheE6l9sKTrUxUl_KZ7Ik5hbWUiOiJrdWJldmlydC9rdi12aXJ0LWFwaSIsIlVVSUQiOiJkMTRlNjE3MS03YWVkLTQ5OWItODFhMy05ZGQwODZiYWNjYWIiLCJPZmZzZXQiOjAsIlN0YXJ0ZWRBdCI6IjIwMjYtMTItMDFUMTQ6MTc6MTcuNTYzNzYxMTU0WiJ9&#34;: readfrom tcp 127.0.0.1:33734-&gt;127.0.0.1:43715: stream error: stream ID 91; INTERNAL_ERROR; received from peer</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20144/pull-kubevirt-e2e-k8s-1.37-sig-operator/2127766583404138496#1:build-log.txt%3A1403)
+<details>
+<summary>all...</summary>
+
+* _2026-12-01 14:08:17 &#43;0000 UTC_: <code>14:17:18: Error during deploy: deploying images: Patch &#34;http://localhost:43715/v2/kubevirt/kv-virt-api/blobs/uploads/d14e6171-7aed-499b-81a3-9dd086baccab?_state=vKvU5oySOvVYSgLjyAUvdRvGIfheE6l9sKTrUxUl_KZ7Ik5hbWUiOiJrdWJldmlydC9rdi12aXJ0LWFwaSIsIlVVSUQiOiJkMTRlNjE3MS03YWVkLTQ5OWItODFhMy05ZGQwODZiYWNjYWIiLCJPZmZzZXQiOjAsIlN0YXJ0ZWRBdCI6IjIwMjYtMTItMDFUMTQ6MTc6MTcuNTYzNzYxMTU0WiJ9&#34;: readfrom tcp 127.0.0.1:33734-&gt;127.0.0.1:43715: stream error: stream ID 91; INTERNAL_ERROR; received from peer</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20144/pull-kubevirt-e2e-k8s-1.37-sig-operator/2127766583404138496#1:build-log.txt%3A1403)
+<details><summary>context</summary>
+<pre>14:17:15: INFO: 1 process: 432 action cache hit, 1 internal.
+14:17:15: INFO: Build completed successfully, 1 total action
+14:17:15: INFO: Running command line: bazel-bin/push-virt-api.exe &lt;args omitted&gt;
+14:17:18: Error during deploy: deploying images: Patch &#34;http://localhost:43715/v2/kubevirt/kv-virt-api/blobs/uploads/d14e6171-7aed-499b-81a3-9dd086baccab?_state=vKvU5oySOvVYSgLjyAUvdRvGIfheE6l9sKTrUxUl_KZ7Ik5hbWUiOiJrdWJldmlydC9rdi12aXJ0LWFwaSIsIlVVSUQiOiJkMTRlNjE3MS03YWVkLTQ5OWItODFhMy05ZGQwODZiYWNjYWIiLCJPZmZzZXQiOjAsIlN0YXJ0ZWRBdCI6IjIwMjYtMTItMDFUMTQ6MTc6MTcuNTYzNzYxMTU0WiJ9&#34;: readfrom tcp 127.0.0.1:33734-&gt;127.0.0.1:43715: stream error: stream ID 91; INTERNAL_ERROR; received from peer
+14:17:20: &#43; rm -f /tmp/kubevirt.deploy.DHsY
+make: *** [Makefile:202: cluster-sync] Error 1
+&#43; ret=2</pre>
+</details>
+
+
+
+<details>
+<summary>secondary evidence</summary>
+
+
+* <strong>diagnostic</strong>: <code>14:12:15: I1201 14:12:16.186540    1940 request.go:1502] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20144/pull-kubevirt-e2e-k8s-1.37-sig-operator/2127766583404138496#1:build-log.txt%3A615)
+
+<details><summary>context</summary>
+<pre>14:12:14: [control-plane-check] kube-controller-manager is healthy after 6.507422ms
+14:12:14: [control-plane-check] kube-scheduler is healthy after 6.653684ms
+14:12:15: I1201 14:12:15.687412    1940 wait.go:283] kube-apiserver check failed at https://192.168.66.101:6443/livez: forbidden: User &#34;kubernetes-admin&#34; cannot get path &#34;/livez&#34;: rbac: RBAC: clusterrole.rbac.authorization.k8s.io &#34;cluster-admin&#34; not found
+14:12:15: I1201 14:12:16.186540    1940 request.go:1502] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;
+14:12:15: I1201 14:12:16.186657    1940 wait.go:283] kube-apiserver check failed at https://192.168.66.101:6443/livez: an error on the server (&#34;[&#43;]ping ok\n[&#43;]log ok\n[&#43;]loopback-serving-certificate ok\n[&#43;]etcd ok\n[&#43;]poststarthook/start-apiserver-admission-initializer ok\n[&#43;]poststarthook/generic-apiserver-start-informers ok\n[&#43;]poststarthook/priority-and-fairness-config-consumer ok\n[&#43;]poststarthook/priority-and-fairness-filter ok\n[&#43;]poststarthook/storage-object-count-tracker-hook ok\n[&#43;]poststarthook/start-apiextensions-informers ok\n[&#43;]poststarthook/start-apiextensions-controllers ok\n[&#43;]poststarthook/crd-informer-synced ok\n[&#43;]poststarthook/start-system-namespaces-controller ok\n[&#43;]poststarthook/peer-endpoint-reconciler-controller ok\n[&#43;]poststarthook/start-cluster-authentication-info-controller ok\n[&#43;]poststarthook/start-kube-apiserver-identity-lease-controller ok\n[&#43;]poststarthook/start-kube-apiserver-identity-lease-garbage-collector ok\n[&#43;]poststarthook/storage-readiness ok\n[&#43;]poststarthook/start-legacy-token-tracking-controller ok\n[&#43;]poststarthook/start-service-ip-repair-controllers ok\n[-]poststarthook/rbac/bootstrap-roles failed: reason withheld\n[&#43;]poststarthook/scheduling/bootstrap-system-priority-classes ok\n[&#43;]poststarthook/priority-and-fairness-config-producer ok\n[&#43;]poststarthook/bootstrap-controller ok\n[&#43;]poststarthook/start-kubernetes-service-cidr-controller ok\n[&#43;]poststarthook/aggregator-reload-proxy-client-cert ok\n[&#43;]poststarthook/start-kube-aggregator-informers ok\n[&#43;]poststarthook/apiservice-status-local-available-controller ok\n[&#43;]poststarthook/apiservice-status-remote-available-controller ok\n[&#43;]poststarthook/apiservice-registration-controller ok\n[&#43;]poststarthook/apiservice-discovery-controller ok\n[&#43;]poststarthook/kube-apiserver-autoregistration ok\n[&#43;]autoregister-completion ok\n[&#43;]poststarthook/apiservice-openapi-controller ok\n[&#43;]poststarthook/apiservice-openapiv3-controller ok\nlivez check failed&#34;) has prevented the request from succeeding
+14:12:16: I1201 14:12:16.685260    1940 uploadconfig.go:109] [upload-config] Uploading the kubeadm ClusterConfiguration to a ConfigMap
+14:12:16: [control-plane-check] kube-apiserver is healthy after 1.502153302s</pre>
+</details>
+
+
+
+* <strong>secondary</strong>: <code>make: *** [Makefile:202: cluster-sync] Error 1</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20144/pull-kubevirt-e2e-k8s-1.37-sig-operator/2127766583404138496#1:build-log.txt%3A1405)
+
+<details><summary>context</summary>
+<pre>14:17:15: INFO: Running command line: bazel-bin/push-virt-api.exe &lt;args omitted&gt;
+14:17:18: Error during deploy: deploying images: Patch &#34;http://localhost:43715/v2/kubevirt/kv-virt-api/blobs/uploads/d14e6171-7aed-499b-81a3-9dd086baccab?_state=vKvU5oySOvVYSgLjyAUvdRvGIfheE6l9sKTrUxUl_KZ7Ik5hbWUiOiJrdWJldmlydC9rdi12aXJ0LWFwaSIsIlVVSUQiOiJkMTRlNjE3MS03YWVkLTQ5OWItODFhMy05ZGQwODZiYWNjYWIiLCJPZmZzZXQiOjAsIlN0YXJ0ZWRBdCI6IjIwMjYtMTItMDFUMTQ6MTc6MTcuNTYzNzYxMTU0WiJ9&#34;: readfrom tcp 127.0.0.1:33734-&gt;127.0.0.1:43715: stream error: stream ID 91; INTERNAL_ERROR; received from peer
+14:17:20: &#43; rm -f /tmp/kubevirt.deploy.DHsY
+make: *** [Makefile:202: cluster-sync] Error 1
+&#43; ret=2
+&#43; check_for_panics
+&#43; set &#43;x</pre>
+</details>
+
+
+
+* <strong>cleanup</strong>: <code>make: *** [Makefile:190: cluster-down] Error 1</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20144/pull-kubevirt-e2e-k8s-1.37-sig-operator/2127766583404138496#1:build-log.txt%3A1414)
+
+<details><summary>context</summary>
+<pre>./kubevirtci/cluster-up/down.sh
+14:17:20: selecting podman as container runtime
+14:17:41: Error response from daemon: volume pull-kubevirt-e2e-k8s-1.37-sig-operator is being used by the following container(s): 11cf6a780cbdf2e778cef763375ff5b5cf514e74ed1b794fb0a2243fbc11a4dd: volume is being used
+make: *** [Makefile:190: cluster-down] Error 1
+&#43; true
+&#43; exit 2
+&#43; EXIT_VALUE=2</pre>
+</details>
+
+
+</details>
+
+
+
+</details>
+
+<hr/>
+</details>
 
 <a id="per-branch"></a>
 
 ## per branch [⬆](#top)
 
 
+### main (1x / 100.00%)
+
+
+#### needs-investigation (1x / 100.00%)
+
+<details>
+<summary> no matching pattern (1x / 100.00%) </summary>
+
+<hr/>
+
+**1x**: _2026-12-01 14:08:17 &#43;0000 UTC_: <code>14:17:18: Error during deploy: deploying images: Patch &#34;http://localhost:43715/v2/kubevirt/kv-virt-api/blobs/uploads/d14e6171-7aed-499b-81a3-9dd086baccab?_state=vKvU5oySOvVYSgLjyAUvdRvGIfheE6l9sKTrUxUl_KZ7Ik5hbWUiOiJrdWJldmlydC9rdi12aXJ0LWFwaSIsIlVVSUQiOiJkMTRlNjE3MS03YWVkLTQ5OWItODFhMy05ZGQwODZiYWNjYWIiLCJPZmZzZXQiOjAsIlN0YXJ0ZWRBdCI6IjIwMjYtMTItMDFUMTQ6MTc6MTcuNTYzNzYxMTU0WiJ9&#34;: readfrom tcp 127.0.0.1:33734-&gt;127.0.0.1:43715: stream error: stream ID 91; INTERNAL_ERROR; received from peer</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20144/pull-kubevirt-e2e-k8s-1.37-sig-operator/2127766583404138496#1:build-log.txt%3A1403)
+<details>
+<summary>all...</summary>
+
+* _2026-12-01 14:08:17 &#43;0000 UTC_: <code>14:17:18: Error during deploy: deploying images: Patch &#34;http://localhost:43715/v2/kubevirt/kv-virt-api/blobs/uploads/d14e6171-7aed-499b-81a3-9dd086baccab?_state=vKvU5oySOvVYSgLjyAUvdRvGIfheE6l9sKTrUxUl_KZ7Ik5hbWUiOiJrdWJldmlydC9rdi12aXJ0LWFwaSIsIlVVSUQiOiJkMTRlNjE3MS03YWVkLTQ5OWItODFhMy05ZGQwODZiYWNjYWIiLCJPZmZzZXQiOjAsIlN0YXJ0ZWRBdCI6IjIwMjYtMTItMDFUMTQ6MTc6MTcuNTYzNzYxMTU0WiJ9&#34;: readfrom tcp 127.0.0.1:33734-&gt;127.0.0.1:43715: stream error: stream ID 91; INTERNAL_ERROR; received from peer</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20144/pull-kubevirt-e2e-k8s-1.37-sig-operator/2127766583404138496#1:build-log.txt%3A1403)
+
+
+<details>
+<summary>secondary evidence</summary>
+
+
+* <strong>diagnostic</strong>: <code>14:12:15: I1201 14:12:16.186540    1940 request.go:1502] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20144/pull-kubevirt-e2e-k8s-1.37-sig-operator/2127766583404138496#1:build-log.txt%3A615)
+
+<details><summary>context</summary>
+<pre>14:12:14: [control-plane-check] kube-controller-manager is healthy after 6.507422ms
+14:12:14: [control-plane-check] kube-scheduler is healthy after 6.653684ms
+14:12:15: I1201 14:12:15.687412    1940 wait.go:283] kube-apiserver check failed at https://192.168.66.101:6443/livez: forbidden: User &#34;kubernetes-admin&#34; cannot get path &#34;/livez&#34;: rbac: RBAC: clusterrole.rbac.authorization.k8s.io &#34;cluster-admin&#34; not found
+14:12:15: I1201 14:12:16.186540    1940 request.go:1502] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;
+14:12:15: I1201 14:12:16.186657    1940 wait.go:283] kube-apiserver check failed at https://192.168.66.101:6443/livez: an error on the server (&#34;[&#43;]ping ok\n[&#43;]log ok\n[&#43;]loopback-serving-certificate ok\n[&#43;]etcd ok\n[&#43;]poststarthook/start-apiserver-admission-initializer ok\n[&#43;]poststarthook/generic-apiserver-start-informers ok\n[&#43;]poststarthook/priority-and-fairness-config-consumer ok\n[&#43;]poststarthook/priority-and-fairness-filter ok\n[&#43;]poststarthook/storage-object-count-tracker-hook ok\n[&#43;]poststarthook/start-apiextensions-informers ok\n[&#43;]poststarthook/start-apiextensions-controllers ok\n[&#43;]poststarthook/crd-informer-synced ok\n[&#43;]poststarthook/start-system-namespaces-controller ok\n[&#43;]poststarthook/peer-endpoint-reconciler-controller ok\n[&#43;]poststarthook/start-cluster-authentication-info-controller ok\n[&#43;]poststarthook/start-kube-apiserver-identity-lease-controller ok\n[&#43;]poststarthook/start-kube-apiserver-identity-lease-garbage-collector ok\n[&#43;]poststarthook/storage-readiness ok\n[&#43;]poststarthook/start-legacy-token-tracking-controller ok\n[&#43;]poststarthook/start-service-ip-repair-controllers ok\n[-]poststarthook/rbac/bootstrap-roles failed: reason withheld\n[&#43;]poststarthook/scheduling/bootstrap-system-priority-classes ok\n[&#43;]poststarthook/priority-and-fairness-config-producer ok\n[&#43;]poststarthook/bootstrap-controller ok\n[&#43;]poststarthook/start-kubernetes-service-cidr-controller ok\n[&#43;]poststarthook/aggregator-reload-proxy-client-cert ok\n[&#43;]poststarthook/start-kube-aggregator-informers ok\n[&#43;]poststarthook/apiservice-status-local-available-controller ok\n[&#43;]poststarthook/apiservice-status-remote-available-controller ok\n[&#43;]poststarthook/apiservice-registration-controller ok\n[&#43;]poststarthook/apiservice-discovery-controller ok\n[&#43;]poststarthook/kube-apiserver-autoregistration ok\n[&#43;]autoregister-completion ok\n[&#43;]poststarthook/apiservice-openapi-controller ok\n[&#43;]poststarthook/apiservice-openapiv3-controller ok\nlivez check failed&#34;) has prevented the request from succeeding
+14:12:16: I1201 14:12:16.685260    1940 uploadconfig.go:109] [upload-config] Uploading the kubeadm ClusterConfiguration to a ConfigMap
+14:12:16: [control-plane-check] kube-apiserver is healthy after 1.502153302s</pre>
+</details>
+
+
+
+* <strong>secondary</strong>: <code>make: *** [Makefile:202: cluster-sync] Error 1</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20144/pull-kubevirt-e2e-k8s-1.37-sig-operator/2127766583404138496#1:build-log.txt%3A1405)
+
+<details><summary>context</summary>
+<pre>14:17:15: INFO: Running command line: bazel-bin/push-virt-api.exe &lt;args omitted&gt;
+14:17:18: Error during deploy: deploying images: Patch &#34;http://localhost:43715/v2/kubevirt/kv-virt-api/blobs/uploads/d14e6171-7aed-499b-81a3-9dd086baccab?_state=vKvU5oySOvVYSgLjyAUvdRvGIfheE6l9sKTrUxUl_KZ7Ik5hbWUiOiJrdWJldmlydC9rdi12aXJ0LWFwaSIsIlVVSUQiOiJkMTRlNjE3MS03YWVkLTQ5OWItODFhMy05ZGQwODZiYWNjYWIiLCJPZmZzZXQiOjAsIlN0YXJ0ZWRBdCI6IjIwMjYtMTItMDFUMTQ6MTc6MTcuNTYzNzYxMTU0WiJ9&#34;: readfrom tcp 127.0.0.1:33734-&gt;127.0.0.1:43715: stream error: stream ID 91; INTERNAL_ERROR; received from peer
+14:17:20: &#43; rm -f /tmp/kubevirt.deploy.DHsY
+make: *** [Makefile:202: cluster-sync] Error 1
+&#43; ret=2
+&#43; check_for_panics
+&#43; set &#43;x</pre>
+</details>
+
+
+
+* <strong>cleanup</strong>: <code>make: *** [Makefile:190: cluster-down] Error 1</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20144/pull-kubevirt-e2e-k8s-1.37-sig-operator/2127766583404138496#1:build-log.txt%3A1414)
+
+<details><summary>context</summary>
+<pre>./kubevirtci/cluster-up/down.sh
+14:17:20: selecting podman as container runtime
+14:17:41: Error response from daemon: volume pull-kubevirt-e2e-k8s-1.37-sig-operator is being used by the following container(s): 11cf6a780cbdf2e778cef763375ff5b5cf514e74ed1b794fb0a2243fbc11a4dd: volume is being used
+make: *** [Makefile:190: cluster-down] Error 1
+&#43; true
+&#43; exit 2
+&#43; EXIT_VALUE=2</pre>
+</details>
+
+
+</details>
+
+
+
+</details>
+
+<hr/>
+</details>
+
 <a id="per-sig"></a>
 
 ## per SIG [⬆](#top)
 
 
-Last updated: 2026-12-01 21:12:57
+### sig-compute (1x / 100.00%)
+
+
+#### needs-investigation (1x / 100.00%)
+
+<details>
+<summary> no matching pattern (1x / 100.00%) </summary>
+
+<hr/>
+
+**1x**: _2026-12-01 14:08:17 &#43;0000 UTC_: <code>14:17:18: Error during deploy: deploying images: Patch &#34;http://localhost:43715/v2/kubevirt/kv-virt-api/blobs/uploads/d14e6171-7aed-499b-81a3-9dd086baccab?_state=vKvU5oySOvVYSgLjyAUvdRvGIfheE6l9sKTrUxUl_KZ7Ik5hbWUiOiJrdWJldmlydC9rdi12aXJ0LWFwaSIsIlVVSUQiOiJkMTRlNjE3MS03YWVkLTQ5OWItODFhMy05ZGQwODZiYWNjYWIiLCJPZmZzZXQiOjAsIlN0YXJ0ZWRBdCI6IjIwMjYtMTItMDFUMTQ6MTc6MTcuNTYzNzYxMTU0WiJ9&#34;: readfrom tcp 127.0.0.1:33734-&gt;127.0.0.1:43715: stream error: stream ID 91; INTERNAL_ERROR; received from peer</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20144/pull-kubevirt-e2e-k8s-1.37-sig-operator/2127766583404138496#1:build-log.txt%3A1403)
+<details>
+<summary>all...</summary>
+
+* _2026-12-01 14:08:17 &#43;0000 UTC_: <code>14:17:18: Error during deploy: deploying images: Patch &#34;http://localhost:43715/v2/kubevirt/kv-virt-api/blobs/uploads/d14e6171-7aed-499b-81a3-9dd086baccab?_state=vKvU5oySOvVYSgLjyAUvdRvGIfheE6l9sKTrUxUl_KZ7Ik5hbWUiOiJrdWJldmlydC9rdi12aXJ0LWFwaSIsIlVVSUQiOiJkMTRlNjE3MS03YWVkLTQ5OWItODFhMy05ZGQwODZiYWNjYWIiLCJPZmZzZXQiOjAsIlN0YXJ0ZWRBdCI6IjIwMjYtMTItMDFUMTQ6MTc6MTcuNTYzNzYxMTU0WiJ9&#34;: readfrom tcp 127.0.0.1:33734-&gt;127.0.0.1:43715: stream error: stream ID 91; INTERNAL_ERROR; received from peer</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20144/pull-kubevirt-e2e-k8s-1.37-sig-operator/2127766583404138496#1:build-log.txt%3A1403)
+
+
+<details>
+<summary>secondary evidence</summary>
+
+
+* <strong>diagnostic</strong>: <code>14:12:15: I1201 14:12:16.186540    1940 request.go:1502] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20144/pull-kubevirt-e2e-k8s-1.37-sig-operator/2127766583404138496#1:build-log.txt%3A615)
+
+<details><summary>context</summary>
+<pre>14:12:14: [control-plane-check] kube-controller-manager is healthy after 6.507422ms
+14:12:14: [control-plane-check] kube-scheduler is healthy after 6.653684ms
+14:12:15: I1201 14:12:15.687412    1940 wait.go:283] kube-apiserver check failed at https://192.168.66.101:6443/livez: forbidden: User &#34;kubernetes-admin&#34; cannot get path &#34;/livez&#34;: rbac: RBAC: clusterrole.rbac.authorization.k8s.io &#34;cluster-admin&#34; not found
+14:12:15: I1201 14:12:16.186540    1940 request.go:1502] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;
+14:12:15: I1201 14:12:16.186657    1940 wait.go:283] kube-apiserver check failed at https://192.168.66.101:6443/livez: an error on the server (&#34;[&#43;]ping ok\n[&#43;]log ok\n[&#43;]loopback-serving-certificate ok\n[&#43;]etcd ok\n[&#43;]poststarthook/start-apiserver-admission-initializer ok\n[&#43;]poststarthook/generic-apiserver-start-informers ok\n[&#43;]poststarthook/priority-and-fairness-config-consumer ok\n[&#43;]poststarthook/priority-and-fairness-filter ok\n[&#43;]poststarthook/storage-object-count-tracker-hook ok\n[&#43;]poststarthook/start-apiextensions-informers ok\n[&#43;]poststarthook/start-apiextensions-controllers ok\n[&#43;]poststarthook/crd-informer-synced ok\n[&#43;]poststarthook/start-system-namespaces-controller ok\n[&#43;]poststarthook/peer-endpoint-reconciler-controller ok\n[&#43;]poststarthook/start-cluster-authentication-info-controller ok\n[&#43;]poststarthook/start-kube-apiserver-identity-lease-controller ok\n[&#43;]poststarthook/start-kube-apiserver-identity-lease-garbage-collector ok\n[&#43;]poststarthook/storage-readiness ok\n[&#43;]poststarthook/start-legacy-token-tracking-controller ok\n[&#43;]poststarthook/start-service-ip-repair-controllers ok\n[-]poststarthook/rbac/bootstrap-roles failed: reason withheld\n[&#43;]poststarthook/scheduling/bootstrap-system-priority-classes ok\n[&#43;]poststarthook/priority-and-fairness-config-producer ok\n[&#43;]poststarthook/bootstrap-controller ok\n[&#43;]poststarthook/start-kubernetes-service-cidr-controller ok\n[&#43;]poststarthook/aggregator-reload-proxy-client-cert ok\n[&#43;]poststarthook/start-kube-aggregator-informers ok\n[&#43;]poststarthook/apiservice-status-local-available-controller ok\n[&#43;]poststarthook/apiservice-status-remote-available-controller ok\n[&#43;]poststarthook/apiservice-registration-controller ok\n[&#43;]poststarthook/apiservice-discovery-controller ok\n[&#43;]poststarthook/kube-apiserver-autoregistration ok\n[&#43;]autoregister-completion ok\n[&#43;]poststarthook/apiservice-openapi-controller ok\n[&#43;]poststarthook/apiservice-openapiv3-controller ok\nlivez check failed&#34;) has prevented the request from succeeding
+14:12:16: I1201 14:12:16.685260    1940 uploadconfig.go:109] [upload-config] Uploading the kubeadm ClusterConfiguration to a ConfigMap
+14:12:16: [control-plane-check] kube-apiserver is healthy after 1.502153302s</pre>
+</details>
+
+
+
+* <strong>secondary</strong>: <code>make: *** [Makefile:202: cluster-sync] Error 1</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20144/pull-kubevirt-e2e-k8s-1.37-sig-operator/2127766583404138496#1:build-log.txt%3A1405)
+
+<details><summary>context</summary>
+<pre>14:17:15: INFO: Running command line: bazel-bin/push-virt-api.exe &lt;args omitted&gt;
+14:17:18: Error during deploy: deploying images: Patch &#34;http://localhost:43715/v2/kubevirt/kv-virt-api/blobs/uploads/d14e6171-7aed-499b-81a3-9dd086baccab?_state=vKvU5oySOvVYSgLjyAUvdRvGIfheE6l9sKTrUxUl_KZ7Ik5hbWUiOiJrdWJldmlydC9rdi12aXJ0LWFwaSIsIlVVSUQiOiJkMTRlNjE3MS03YWVkLTQ5OWItODFhMy05ZGQwODZiYWNjYWIiLCJPZmZzZXQiOjAsIlN0YXJ0ZWRBdCI6IjIwMjYtMTItMDFUMTQ6MTc6MTcuNTYzNzYxMTU0WiJ9&#34;: readfrom tcp 127.0.0.1:33734-&gt;127.0.0.1:43715: stream error: stream ID 91; INTERNAL_ERROR; received from peer
+14:17:20: &#43; rm -f /tmp/kubevirt.deploy.DHsY
+make: *** [Makefile:202: cluster-sync] Error 1
+&#43; ret=2
+&#43; check_for_panics
+&#43; set &#43;x</pre>
+</details>
+
+
+
+* <strong>cleanup</strong>: <code>make: *** [Makefile:190: cluster-down] Error 1</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20144/pull-kubevirt-e2e-k8s-1.37-sig-operator/2127766583404138496#1:build-log.txt%3A1414)
+
+<details><summary>context</summary>
+<pre>./kubevirtci/cluster-up/down.sh
+14:17:20: selecting podman as container runtime
+14:17:41: Error response from daemon: volume pull-kubevirt-e2e-k8s-1.37-sig-operator is being used by the following container(s): 11cf6a780cbdf2e778cef763375ff5b5cf514e74ed1b794fb0a2243fbc11a4dd: volume is being used
+make: *** [Makefile:190: cluster-down] Error 1
+&#43; true
+&#43; exit 2
+&#43; EXIT_VALUE=2</pre>
+</details>
+
+
+</details>
+
+
+
+</details>
+
+<hr/>
+</details>
+
+Last updated: 2026-12-02 00:12:39
