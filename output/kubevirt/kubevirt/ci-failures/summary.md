@@ -22,46 +22,6 @@
 ### 2026-12-02 (2x / 66.67%)
 
 
-#### external (1x / 50.00%)
-
-<details>
-<summary> container image pull failure (1x / 50.00%) </summary>
-
-<hr/>
-
-**1x**: _2026-12-02 09:20:09 &#43;0000 UTC_: <code>09:30:24: Error: unable to copy from source docker://quay.io/phoracek/lspci@sha256:0f3cacf7098202ef284308c64e3fc0ba441871a846022bb87d65ff130c79adb1: writing blob: storing blob to file &#34;/var/tmp/container_images_storage1275583513/2&#34;: happened during read: unexpected EOF (while reconnecting: Get &#34;https://cdn01.quay.io/quayio-production-s3/sha256/5c/5c1b9e8d7bf7b758fa84807a6bce45e4af333e1ddd566b5972550b6fcfbed9b8?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIATAAF2YHTO35RHSCY%2F20261202%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261202T093024Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=eb165cbc09198dbed869eddbeadeb16db494c572c60f2e4c1556454a56c8ae19&amp;region=us-east-1&amp;namespace=phoracek&amp;repo_name=lspci&amp;akamai_signature=exp=1796204724~hmac=a171fb1ea48568928405265779c3fbc9654ddfd6f3d07e960d5d403e518eeff0&#34;: EOF)</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20084/pull-kubevirt-e2e-kind-1.35-vgpu-1.9/2128056481117900800#1:build-log.txt%3A543)
-<details>
-<summary>all...</summary>
-
-* _2026-12-02 09:20:09 &#43;0000 UTC_: <code>09:30:24: Error: unable to copy from source docker://quay.io/phoracek/lspci@sha256:0f3cacf7098202ef284308c64e3fc0ba441871a846022bb87d65ff130c79adb1: writing blob: storing blob to file &#34;/var/tmp/container_images_storage1275583513/2&#34;: happened during read: unexpected EOF (while reconnecting: Get &#34;https://cdn01.quay.io/quayio-production-s3/sha256/5c/5c1b9e8d7bf7b758fa84807a6bce45e4af333e1ddd566b5972550b6fcfbed9b8?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIATAAF2YHTO35RHSCY%2F20261202%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261202T093024Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=eb165cbc09198dbed869eddbeadeb16db494c572c60f2e4c1556454a56c8ae19&amp;region=us-east-1&amp;namespace=phoracek&amp;repo_name=lspci&amp;akamai_signature=exp=1796204724~hmac=a171fb1ea48568928405265779c3fbc9654ddfd6f3d07e960d5d403e518eeff0&#34;: EOF)</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20084/pull-kubevirt-e2e-kind-1.35-vgpu-1.9/2128056481117900800#1:build-log.txt%3A543)
-
-
-<details>
-<summary>secondary evidence</summary>
-
-
-* <strong>secondary</strong>: <code>make: *** [Makefile:174: cluster-up] Error 125</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20084/pull-kubevirt-e2e-kind-1.35-vgpu-1.9/2128056481117900800#1:build-log.txt%3A544)
-
-<details><summary>context</summary>
-<pre>09:30:22: Copying blob sha256:7be39e07f3a362cb350d0d0b5a554e29829fce73909cb105a3eafeaa5677068a
-09:30:22: Copying blob sha256:5c1b9e8d7bf7b758fa84807a6bce45e4af333e1ddd566b5972550b6fcfbed9b8
-09:30:24: Error: unable to copy from source docker://quay.io/phoracek/lspci@sha256:0f3cacf7098202ef284308c64e3fc0ba441871a846022bb87d65ff130c79adb1: writing blob: storing blob to file &#34;/var/tmp/container_images_storage1275583513/2&#34;: happened during read: unexpected EOF (while reconnecting: Get &#34;https://cdn01.quay.io/quayio-production-s3/sha256/5c/5c1b9e8d7bf7b758fa84807a6bce45e4af333e1ddd566b5972550b6fcfbed9b8?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIATAAF2YHTO35RHSCY%2F20261202%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261202T093024Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=eb165cbc09198dbed869eddbeadeb16db494c572c60f2e4c1556454a56c8ae19&amp;region=us-east-1&amp;namespace=phoracek&amp;repo_name=lspci&amp;akamai_signature=exp=1796204724~hmac=a171fb1ea48568928405265779c3fbc9654ddfd6f3d07e960d5d403e518eeff0&#34;: EOF)
-make: *** [Makefile:174: cluster-up] Error 125
-&#43;&#43; collect_debug_logs
-&#43;&#43; local containers
-&#43;&#43;&#43; determine_cri_bin</pre>
-</details>
-
-
-</details>
-
-
-
-</details>
-
-<hr/>
-</details>
-
 #### needs-investigation (1x / 50.00%)
 
 <details>
@@ -118,6 +78,46 @@ make: *** [Makefile:190: cluster-down] Error 1
 &#43; true
 &#43; exit 2
 &#43; EXIT_VALUE=2</pre>
+</details>
+
+
+</details>
+
+
+
+</details>
+
+<hr/>
+</details>
+
+#### external (1x / 50.00%)
+
+<details>
+<summary> container image pull failure (1x / 50.00%) </summary>
+
+<hr/>
+
+**1x**: _2026-12-02 09:20:09 &#43;0000 UTC_: <code>09:30:24: Error: unable to copy from source docker://quay.io/phoracek/lspci@sha256:0f3cacf7098202ef284308c64e3fc0ba441871a846022bb87d65ff130c79adb1: writing blob: storing blob to file &#34;/var/tmp/container_images_storage1275583513/2&#34;: happened during read: unexpected EOF (while reconnecting: Get &#34;https://cdn01.quay.io/quayio-production-s3/sha256/5c/5c1b9e8d7bf7b758fa84807a6bce45e4af333e1ddd566b5972550b6fcfbed9b8?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIATAAF2YHTO35RHSCY%2F20261202%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261202T093024Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=eb165cbc09198dbed869eddbeadeb16db494c572c60f2e4c1556454a56c8ae19&amp;region=us-east-1&amp;namespace=phoracek&amp;repo_name=lspci&amp;akamai_signature=exp=1796204724~hmac=a171fb1ea48568928405265779c3fbc9654ddfd6f3d07e960d5d403e518eeff0&#34;: EOF)</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20084/pull-kubevirt-e2e-kind-1.35-vgpu-1.9/2128056481117900800#1:build-log.txt%3A543)
+<details>
+<summary>all...</summary>
+
+* _2026-12-02 09:20:09 &#43;0000 UTC_: <code>09:30:24: Error: unable to copy from source docker://quay.io/phoracek/lspci@sha256:0f3cacf7098202ef284308c64e3fc0ba441871a846022bb87d65ff130c79adb1: writing blob: storing blob to file &#34;/var/tmp/container_images_storage1275583513/2&#34;: happened during read: unexpected EOF (while reconnecting: Get &#34;https://cdn01.quay.io/quayio-production-s3/sha256/5c/5c1b9e8d7bf7b758fa84807a6bce45e4af333e1ddd566b5972550b6fcfbed9b8?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIATAAF2YHTO35RHSCY%2F20261202%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261202T093024Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=eb165cbc09198dbed869eddbeadeb16db494c572c60f2e4c1556454a56c8ae19&amp;region=us-east-1&amp;namespace=phoracek&amp;repo_name=lspci&amp;akamai_signature=exp=1796204724~hmac=a171fb1ea48568928405265779c3fbc9654ddfd6f3d07e960d5d403e518eeff0&#34;: EOF)</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20084/pull-kubevirt-e2e-kind-1.35-vgpu-1.9/2128056481117900800#1:build-log.txt%3A543)
+
+
+<details>
+<summary>secondary evidence</summary>
+
+
+* <strong>secondary</strong>: <code>make: *** [Makefile:174: cluster-up] Error 125</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20084/pull-kubevirt-e2e-kind-1.35-vgpu-1.9/2128056481117900800#1:build-log.txt%3A544)
+
+<details><summary>context</summary>
+<pre>09:30:22: Copying blob sha256:7be39e07f3a362cb350d0d0b5a554e29829fce73909cb105a3eafeaa5677068a
+09:30:22: Copying blob sha256:5c1b9e8d7bf7b758fa84807a6bce45e4af333e1ddd566b5972550b6fcfbed9b8
+09:30:24: Error: unable to copy from source docker://quay.io/phoracek/lspci@sha256:0f3cacf7098202ef284308c64e3fc0ba441871a846022bb87d65ff130c79adb1: writing blob: storing blob to file &#34;/var/tmp/container_images_storage1275583513/2&#34;: happened during read: unexpected EOF (while reconnecting: Get &#34;https://cdn01.quay.io/quayio-production-s3/sha256/5c/5c1b9e8d7bf7b758fa84807a6bce45e4af333e1ddd566b5972550b6fcfbed9b8?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIATAAF2YHTO35RHSCY%2F20261202%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261202T093024Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=eb165cbc09198dbed869eddbeadeb16db494c572c60f2e4c1556454a56c8ae19&amp;region=us-east-1&amp;namespace=phoracek&amp;repo_name=lspci&amp;akamai_signature=exp=1796204724~hmac=a171fb1ea48568928405265779c3fbc9654ddfd6f3d07e960d5d403e518eeff0&#34;: EOF)
+make: *** [Makefile:174: cluster-up] Error 125
+&#43;&#43; collect_debug_logs
+&#43;&#43; local containers
+&#43;&#43;&#43; determine_cri_bin</pre>
 </details>
 
 
@@ -205,6 +205,56 @@ make: *** [Makefile:190: cluster-down] Error 1
 
 ## per error category [⬆](#top)
 
+
+### external (1x / 33.33%)
+
+<details>
+<summary> container image pull failure (1x / 33.33%) </summary>
+
+<hr/>
+
+**1x**: _2026-12-02 09:20:09 &#43;0000 UTC_: <code>09:30:24: Error: unable to copy from source docker://quay.io/phoracek/lspci@sha256:0f3cacf7098202ef284308c64e3fc0ba441871a846022bb87d65ff130c79adb1: writing blob: storing blob to file &#34;/var/tmp/container_images_storage1275583513/2&#34;: happened during read: unexpected EOF (while reconnecting: Get &#34;https://cdn01.quay.io/quayio-production-s3/sha256/5c/5c1b9e8d7bf7b758fa84807a6bce45e4af333e1ddd566b5972550b6fcfbed9b8?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIATAAF2YHTO35RHSCY%2F20261202%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261202T093024Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=eb165cbc09198dbed869eddbeadeb16db494c572c60f2e4c1556454a56c8ae19&amp;region=us-east-1&amp;namespace=phoracek&amp;repo_name=lspci&amp;akamai_signature=exp=1796204724~hmac=a171fb1ea48568928405265779c3fbc9654ddfd6f3d07e960d5d403e518eeff0&#34;: EOF)</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20084/pull-kubevirt-e2e-kind-1.35-vgpu-1.9/2128056481117900800#1:build-log.txt%3A543)
+<details>
+<summary>all...</summary>
+
+* _2026-12-02 09:20:09 &#43;0000 UTC_: <code>09:30:24: Error: unable to copy from source docker://quay.io/phoracek/lspci@sha256:0f3cacf7098202ef284308c64e3fc0ba441871a846022bb87d65ff130c79adb1: writing blob: storing blob to file &#34;/var/tmp/container_images_storage1275583513/2&#34;: happened during read: unexpected EOF (while reconnecting: Get &#34;https://cdn01.quay.io/quayio-production-s3/sha256/5c/5c1b9e8d7bf7b758fa84807a6bce45e4af333e1ddd566b5972550b6fcfbed9b8?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIATAAF2YHTO35RHSCY%2F20261202%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261202T093024Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=eb165cbc09198dbed869eddbeadeb16db494c572c60f2e4c1556454a56c8ae19&amp;region=us-east-1&amp;namespace=phoracek&amp;repo_name=lspci&amp;akamai_signature=exp=1796204724~hmac=a171fb1ea48568928405265779c3fbc9654ddfd6f3d07e960d5d403e518eeff0&#34;: EOF)</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20084/pull-kubevirt-e2e-kind-1.35-vgpu-1.9/2128056481117900800#1:build-log.txt%3A543)
+<details><summary>context</summary>
+<pre>09:30:22: Getting image source signatures
+09:30:22: Copying blob sha256:7be39e07f3a362cb350d0d0b5a554e29829fce73909cb105a3eafeaa5677068a
+09:30:22: Copying blob sha256:5c1b9e8d7bf7b758fa84807a6bce45e4af333e1ddd566b5972550b6fcfbed9b8
+09:30:24: Error: unable to copy from source docker://quay.io/phoracek/lspci@sha256:0f3cacf7098202ef284308c64e3fc0ba441871a846022bb87d65ff130c79adb1: writing blob: storing blob to file &#34;/var/tmp/container_images_storage1275583513/2&#34;: happened during read: unexpected EOF (while reconnecting: Get &#34;https://cdn01.quay.io/quayio-production-s3/sha256/5c/5c1b9e8d7bf7b758fa84807a6bce45e4af333e1ddd566b5972550b6fcfbed9b8?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIATAAF2YHTO35RHSCY%2F20261202%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261202T093024Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=eb165cbc09198dbed869eddbeadeb16db494c572c60f2e4c1556454a56c8ae19&amp;region=us-east-1&amp;namespace=phoracek&amp;repo_name=lspci&amp;akamai_signature=exp=1796204724~hmac=a171fb1ea48568928405265779c3fbc9654ddfd6f3d07e960d5d403e518eeff0&#34;: EOF)
+make: *** [Makefile:174: cluster-up] Error 125
+&#43;&#43; collect_debug_logs
+&#43;&#43; local containers</pre>
+</details>
+
+
+
+<details>
+<summary>secondary evidence</summary>
+
+
+* <strong>secondary</strong>: <code>make: *** [Makefile:174: cluster-up] Error 125</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20084/pull-kubevirt-e2e-kind-1.35-vgpu-1.9/2128056481117900800#1:build-log.txt%3A544)
+
+<details><summary>context</summary>
+<pre>09:30:22: Copying blob sha256:7be39e07f3a362cb350d0d0b5a554e29829fce73909cb105a3eafeaa5677068a
+09:30:22: Copying blob sha256:5c1b9e8d7bf7b758fa84807a6bce45e4af333e1ddd566b5972550b6fcfbed9b8
+09:30:24: Error: unable to copy from source docker://quay.io/phoracek/lspci@sha256:0f3cacf7098202ef284308c64e3fc0ba441871a846022bb87d65ff130c79adb1: writing blob: storing blob to file &#34;/var/tmp/container_images_storage1275583513/2&#34;: happened during read: unexpected EOF (while reconnecting: Get &#34;https://cdn01.quay.io/quayio-production-s3/sha256/5c/5c1b9e8d7bf7b758fa84807a6bce45e4af333e1ddd566b5972550b6fcfbed9b8?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIATAAF2YHTO35RHSCY%2F20261202%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261202T093024Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=eb165cbc09198dbed869eddbeadeb16db494c572c60f2e4c1556454a56c8ae19&amp;region=us-east-1&amp;namespace=phoracek&amp;repo_name=lspci&amp;akamai_signature=exp=1796204724~hmac=a171fb1ea48568928405265779c3fbc9654ddfd6f3d07e960d5d403e518eeff0&#34;: EOF)
+make: *** [Makefile:174: cluster-up] Error 125
+&#43;&#43; collect_debug_logs
+&#43;&#43; local containers
+&#43;&#43;&#43; determine_cri_bin</pre>
+</details>
+
+
+</details>
+
+
+
+</details>
+
+<hr/>
+</details>
 
 ### needs-investigation (2x / 66.67%)
 
@@ -342,56 +392,6 @@ make: *** [Makefile:190: cluster-down] Error 1
 &#43; true
 &#43; exit 2
 &#43; EXIT_VALUE=2</pre>
-</details>
-
-
-</details>
-
-
-
-</details>
-
-<hr/>
-</details>
-
-### external (1x / 33.33%)
-
-<details>
-<summary> container image pull failure (1x / 33.33%) </summary>
-
-<hr/>
-
-**1x**: _2026-12-02 09:20:09 &#43;0000 UTC_: <code>09:30:24: Error: unable to copy from source docker://quay.io/phoracek/lspci@sha256:0f3cacf7098202ef284308c64e3fc0ba441871a846022bb87d65ff130c79adb1: writing blob: storing blob to file &#34;/var/tmp/container_images_storage1275583513/2&#34;: happened during read: unexpected EOF (while reconnecting: Get &#34;https://cdn01.quay.io/quayio-production-s3/sha256/5c/5c1b9e8d7bf7b758fa84807a6bce45e4af333e1ddd566b5972550b6fcfbed9b8?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIATAAF2YHTO35RHSCY%2F20261202%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261202T093024Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=eb165cbc09198dbed869eddbeadeb16db494c572c60f2e4c1556454a56c8ae19&amp;region=us-east-1&amp;namespace=phoracek&amp;repo_name=lspci&amp;akamai_signature=exp=1796204724~hmac=a171fb1ea48568928405265779c3fbc9654ddfd6f3d07e960d5d403e518eeff0&#34;: EOF)</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20084/pull-kubevirt-e2e-kind-1.35-vgpu-1.9/2128056481117900800#1:build-log.txt%3A543)
-<details>
-<summary>all...</summary>
-
-* _2026-12-02 09:20:09 &#43;0000 UTC_: <code>09:30:24: Error: unable to copy from source docker://quay.io/phoracek/lspci@sha256:0f3cacf7098202ef284308c64e3fc0ba441871a846022bb87d65ff130c79adb1: writing blob: storing blob to file &#34;/var/tmp/container_images_storage1275583513/2&#34;: happened during read: unexpected EOF (while reconnecting: Get &#34;https://cdn01.quay.io/quayio-production-s3/sha256/5c/5c1b9e8d7bf7b758fa84807a6bce45e4af333e1ddd566b5972550b6fcfbed9b8?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIATAAF2YHTO35RHSCY%2F20261202%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261202T093024Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=eb165cbc09198dbed869eddbeadeb16db494c572c60f2e4c1556454a56c8ae19&amp;region=us-east-1&amp;namespace=phoracek&amp;repo_name=lspci&amp;akamai_signature=exp=1796204724~hmac=a171fb1ea48568928405265779c3fbc9654ddfd6f3d07e960d5d403e518eeff0&#34;: EOF)</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20084/pull-kubevirt-e2e-kind-1.35-vgpu-1.9/2128056481117900800#1:build-log.txt%3A543)
-<details><summary>context</summary>
-<pre>09:30:22: Getting image source signatures
-09:30:22: Copying blob sha256:7be39e07f3a362cb350d0d0b5a554e29829fce73909cb105a3eafeaa5677068a
-09:30:22: Copying blob sha256:5c1b9e8d7bf7b758fa84807a6bce45e4af333e1ddd566b5972550b6fcfbed9b8
-09:30:24: Error: unable to copy from source docker://quay.io/phoracek/lspci@sha256:0f3cacf7098202ef284308c64e3fc0ba441871a846022bb87d65ff130c79adb1: writing blob: storing blob to file &#34;/var/tmp/container_images_storage1275583513/2&#34;: happened during read: unexpected EOF (while reconnecting: Get &#34;https://cdn01.quay.io/quayio-production-s3/sha256/5c/5c1b9e8d7bf7b758fa84807a6bce45e4af333e1ddd566b5972550b6fcfbed9b8?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIATAAF2YHTO35RHSCY%2F20261202%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261202T093024Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=eb165cbc09198dbed869eddbeadeb16db494c572c60f2e4c1556454a56c8ae19&amp;region=us-east-1&amp;namespace=phoracek&amp;repo_name=lspci&amp;akamai_signature=exp=1796204724~hmac=a171fb1ea48568928405265779c3fbc9654ddfd6f3d07e960d5d403e518eeff0&#34;: EOF)
-make: *** [Makefile:174: cluster-up] Error 125
-&#43;&#43; collect_debug_logs
-&#43;&#43; local containers</pre>
-</details>
-
-
-
-<details>
-<summary>secondary evidence</summary>
-
-
-* <strong>secondary</strong>: <code>make: *** [Makefile:174: cluster-up] Error 125</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20084/pull-kubevirt-e2e-kind-1.35-vgpu-1.9/2128056481117900800#1:build-log.txt%3A544)
-
-<details><summary>context</summary>
-<pre>09:30:22: Copying blob sha256:7be39e07f3a362cb350d0d0b5a554e29829fce73909cb105a3eafeaa5677068a
-09:30:22: Copying blob sha256:5c1b9e8d7bf7b758fa84807a6bce45e4af333e1ddd566b5972550b6fcfbed9b8
-09:30:24: Error: unable to copy from source docker://quay.io/phoracek/lspci@sha256:0f3cacf7098202ef284308c64e3fc0ba441871a846022bb87d65ff130c79adb1: writing blob: storing blob to file &#34;/var/tmp/container_images_storage1275583513/2&#34;: happened during read: unexpected EOF (while reconnecting: Get &#34;https://cdn01.quay.io/quayio-production-s3/sha256/5c/5c1b9e8d7bf7b758fa84807a6bce45e4af333e1ddd566b5972550b6fcfbed9b8?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIATAAF2YHTO35RHSCY%2F20261202%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261202T093024Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=eb165cbc09198dbed869eddbeadeb16db494c572c60f2e4c1556454a56c8ae19&amp;region=us-east-1&amp;namespace=phoracek&amp;repo_name=lspci&amp;akamai_signature=exp=1796204724~hmac=a171fb1ea48568928405265779c3fbc9654ddfd6f3d07e960d5d403e518eeff0&#34;: EOF)
-make: *** [Makefile:174: cluster-up] Error 125
-&#43;&#43; collect_debug_logs
-&#43;&#43; local containers
-&#43;&#43;&#43; determine_cri_bin</pre>
 </details>
 
 
@@ -759,4 +759,4 @@ make: *** [Makefile:174: cluster-up] Error 125
 <hr/>
 </details>
 
-Last updated: 2026-12-03 21:10:34
+Last updated: 2026-12-04 00:13:49
