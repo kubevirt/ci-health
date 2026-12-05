@@ -610,216 +610,6 @@ make: *** [Makefile:190: cluster-down] Error 1
 ## per error category [⬆](#top)
 
 
-### internal (3x / 33.33%)
-
-<details>
-<summary> missing command in CI environment (3x / 33.33%) </summary>
-
-<hr/>
-
-**2x**: _2026-12-03 13:19:45 &#43;0000 UTC_: <code>13:31:15: /tmp/cache/bazel/6f347497f91c9a385dcd9294645b76e0/execroot/_main/bazel-out/k8-fastbuild/bin/goimports.bash: line 14: mktemp: command not found</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19581/pull-kubevirt-e2e-k8s-1.36-sig-operator/2128479143669534720#1:build-log.txt%3A2133)
-<details>
-<summary>all...</summary>
-
-* _2026-12-03 13:19:45 &#43;0000 UTC_: <code>13:31:15: /tmp/cache/bazel/6f347497f91c9a385dcd9294645b76e0/execroot/_main/bazel-out/k8-fastbuild/bin/goimports.bash: line 14: mktemp: command not found</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19581/pull-kubevirt-e2e-k8s-1.36-sig-operator/2128479143669534720#1:build-log.txt%3A2133)
-<details><summary>context</summary>
-<pre>13:31:15: INFO: 22 processes: 1 action cache hit, 16 remote cache hit, 6 internal.
-13:31:15: INFO: Build completed successfully, 22 total actions
-13:31:15: INFO: Running command line: bazel-bin/goimports.bash
-13:31:15: /tmp/cache/bazel/6f347497f91c9a385dcd9294645b76e0/execroot/_main/bazel-out/k8-fastbuild/bin/goimports.bash: line 14: mktemp: command not found
-make: *** [Makefile:28: bazel-build-functests] Error 1
-&#43; ret=2
-&#43; check_for_panics</pre>
-</details>
-
-
-
-<details>
-<summary>secondary evidence</summary>
-
-
-* <strong>diagnostic</strong>: <code>13:20:51: I1203 08:20:51.383600    1915 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19581/pull-kubevirt-e2e-k8s-1.36-sig-operator/2128479143669534720#1:build-log.txt%3A613)
-
-<details><summary>context</summary>
-<pre>13:20:50: [control-plane-check] kube-scheduler is healthy after 8.075453ms
-13:20:50: [control-plane-check] kube-controller-manager is healthy after 8.746396ms
-13:20:50: I1203 08:20:50.885349    1915 wait.go:283] kube-apiserver check failed at https://192.168.66.101:6443/livez: forbidden: User &#34;kubernetes-admin&#34; cannot get path &#34;/livez&#34;: RBAC: clusterrole.rbac.authorization.k8s.io &#34;cluster-admin&#34; not found
-13:20:51: I1203 08:20:51.383600    1915 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;
-13:20:51: I1203 08:20:51.383672    1915 wait.go:283] kube-apiserver check failed at https://192.168.66.101:6443/livez: an error on the server (&#34;[&#43;]ping ok\n[&#43;]log ok\n[&#43;]loopback-serving-certificate ok\n[&#43;]etcd ok\n[&#43;]poststarthook/start-apiserver-admission-initializer ok\n[&#43;]poststarthook/generic-apiserver-start-informers ok\n[&#43;]poststarthook/priority-and-fairness-config-consumer ok\n[&#43;]poststarthook/priority-and-fairness-filter ok\n[&#43;]poststarthook/storage-object-count-tracker-hook ok\n[&#43;]poststarthook/start-apiextensions-informers ok\n[&#43;]poststarthook/start-apiextensions-controllers ok\n[&#43;]poststarthook/crd-informer-synced ok\n[&#43;]poststarthook/start-system-namespaces-controller ok\n[&#43;]poststarthook/peer-endpoint-reconciler-controller ok\n[&#43;]poststarthook/start-cluster-authentication-info-controller ok\n[&#43;]poststarthook/start-kube-apiserver-identity-lease-controller ok\n[&#43;]poststarthook/start-kube-apiserver-identity-lease-garbage-collector ok\n[&#43;]poststarthook/storage-readiness ok\n[&#43;]poststarthook/start-legacy-token-tracking-controller ok\n[&#43;]poststarthook/start-service-ip-repair-controllers ok\n[-]poststarthook/rbac/bootstrap-roles failed: reason withheld\n[&#43;]poststarthook/scheduling/bootstrap-system-priority-classes ok\n[&#43;]poststarthook/priority-and-fairness-config-producer ok\n[&#43;]poststarthook/bootstrap-controller ok\n[&#43;]poststarthook/start-kubernetes-service-cidr-controller ok\n[&#43;]poststarthook/aggregator-reload-proxy-client-cert ok\n[&#43;]poststarthook/start-kube-aggregator-informers ok\n[&#43;]poststarthook/apiservice-status-local-available-controller ok\n[&#43;]poststarthook/apiservice-status-remote-available-controller ok\n[&#43;]poststarthook/apiservice-registration-controller ok\n[&#43;]poststarthook/apiservice-discovery-controller ok\n[&#43;]poststarthook/kube-apiserver-autoregistration ok\n[&#43;]autoregister-completion ok\n[&#43;]poststarthook/apiservice-openapi-controller ok\n[&#43;]poststarthook/apiservice-openapiv3-controller ok\nlivez check failed&#34;) has prevented the request from succeeding
-13:20:51: [control-plane-check] kube-apiserver is healthy after 1.502064808s
-13:20:51: I1203 08:20:51.884104    1915 uploadconfig.go:109] [upload-config] Uploading the kubeadm ClusterConfiguration to a ConfigMap</pre>
-</details>
-
-
-
-* <strong>secondary</strong>: <code>make: *** [Makefile:28: bazel-build-functests] Error 1</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19581/pull-kubevirt-e2e-k8s-1.36-sig-operator/2128479143669534720#1:build-log.txt%3A2134)
-
-<details><summary>context</summary>
-<pre>13:31:15: INFO: Build completed successfully, 22 total actions
-13:31:15: INFO: Running command line: bazel-bin/goimports.bash
-13:31:15: /tmp/cache/bazel/6f347497f91c9a385dcd9294645b76e0/execroot/_main/bazel-out/k8-fastbuild/bin/goimports.bash: line 14: mktemp: command not found
-make: *** [Makefile:28: bazel-build-functests] Error 1
-&#43; ret=2
-&#43; check_for_panics
-&#43; set &#43;x</pre>
-</details>
-
-
-
-* <strong>cleanup</strong>: <code>make: *** [Makefile:190: cluster-down] Error 1</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19581/pull-kubevirt-e2e-k8s-1.36-sig-operator/2128479143669534720#1:build-log.txt%3A2143)
-
-<details><summary>context</summary>
-<pre>./kubevirtci/cluster-up/down.sh
-13:31:20: selecting podman as container runtime
-13:31:46: Error response from daemon: volume pull-kubevirt-e2e-k8s-1.36-sig-operator is being used by the following container(s): 187e7c56d1a3969544ab527a6ba934286ae52093cf3faa50d6e162cbea564803: volume is being used
-make: *** [Makefile:190: cluster-down] Error 1
-&#43; true
-&#43; exit 2
-&#43; EXIT_VALUE=2</pre>
-</details>
-
-
-</details>
-
-
-
-* _2026-12-03 13:19:42 &#43;0000 UTC_: <code>13:36:12: /tmp/cache/bazel/6f347497f91c9a385dcd9294645b76e0/execroot/_main/bazel-out/k8-fastbuild/bin/goimports.bash: line 14: mktemp: command not found</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19581/pull-kubevirt-e2e-k8s-1.36-sig-storage/2128479143438848000#1:build-log.txt%3A2198)
-<details><summary>context</summary>
-<pre>13:36:12: INFO: 22 processes: 1 action cache hit, 16 remote cache hit, 6 internal.
-13:36:12: INFO: Build completed successfully, 22 total actions
-13:36:12: INFO: Running command line: bazel-bin/goimports.bash
-13:36:12: /tmp/cache/bazel/6f347497f91c9a385dcd9294645b76e0/execroot/_main/bazel-out/k8-fastbuild/bin/goimports.bash: line 14: mktemp: command not found
-make: *** [Makefile:28: bazel-build-functests] Error 1
-&#43; ret=2
-&#43; check_for_panics</pre>
-</details>
-
-
-
-<details>
-<summary>secondary evidence</summary>
-
-
-* <strong>diagnostic</strong>: <code>13:20:40: I1203 08:20:40.451198    1907 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19581/pull-kubevirt-e2e-k8s-1.36-sig-storage/2128479143438848000#1:build-log.txt%3A629)
-
-<details><summary>context</summary>
-<pre>13:20:39: [control-plane-check] kube-controller-manager is healthy after 3.474382ms
-13:20:39: [control-plane-check] kube-scheduler is healthy after 8.338788ms
-13:20:39: I1203 08:20:39.950931    1907 wait.go:283] kube-apiserver check failed at https://192.168.66.101:6443/livez: forbidden: User &#34;kubernetes-admin&#34; cannot get path &#34;/livez&#34;: RBAC: clusterrole.rbac.authorization.k8s.io &#34;cluster-admin&#34; not found
-13:20:40: I1203 08:20:40.451198    1907 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;
-13:20:40: I1203 08:20:40.451273    1907 wait.go:283] kube-apiserver check failed at https://192.168.66.101:6443/livez: an error on the server (&#34;[&#43;]ping ok\n[&#43;]log ok\n[&#43;]loopback-serving-certificate ok\n[&#43;]etcd ok\n[&#43;]poststarthook/start-apiserver-admission-initializer ok\n[&#43;]poststarthook/generic-apiserver-start-informers ok\n[&#43;]poststarthook/priority-and-fairness-config-consumer ok\n[&#43;]poststarthook/priority-and-fairness-filter ok\n[&#43;]poststarthook/storage-object-count-tracker-hook ok\n[&#43;]poststarthook/start-apiextensions-informers ok\n[&#43;]poststarthook/start-apiextensions-controllers ok\n[&#43;]poststarthook/crd-informer-synced ok\n[&#43;]poststarthook/start-system-namespaces-controller ok\n[&#43;]poststarthook/peer-endpoint-reconciler-controller ok\n[&#43;]poststarthook/start-cluster-authentication-info-controller ok\n[&#43;]poststarthook/start-kube-apiserver-identity-lease-controller ok\n[&#43;]poststarthook/start-kube-apiserver-identity-lease-garbage-collector ok\n[&#43;]poststarthook/storage-readiness ok\n[&#43;]poststarthook/start-legacy-token-tracking-controller ok\n[&#43;]poststarthook/start-service-ip-repair-controllers ok\n[-]poststarthook/rbac/bootstrap-roles failed: reason withheld\n[&#43;]poststarthook/scheduling/bootstrap-system-priority-classes ok\n[&#43;]poststarthook/priority-and-fairness-config-producer ok\n[&#43;]poststarthook/bootstrap-controller ok\n[&#43;]poststarthook/start-kubernetes-service-cidr-controller ok\n[&#43;]poststarthook/aggregator-reload-proxy-client-cert ok\n[&#43;]poststarthook/start-kube-aggregator-informers ok\n[&#43;]poststarthook/apiservice-status-local-available-controller ok\n[&#43;]poststarthook/apiservice-status-remote-available-controller ok\n[&#43;]poststarthook/apiservice-registration-controller ok\n[&#43;]poststarthook/apiservice-discovery-controller ok\n[&#43;]poststarthook/kube-apiserver-autoregistration ok\n[&#43;]autoregister-completion ok\n[&#43;]poststarthook/apiservice-openapi-controller ok\n[&#43;]poststarthook/apiservice-openapiv3-controller ok\nlivez check failed&#34;) has prevented the request from succeeding
-13:20:40: I1203 08:20:40.950118    1907 uploadconfig.go:109] [upload-config] Uploading the kubeadm ClusterConfiguration to a ConfigMap
-13:20:40: [control-plane-check] kube-apiserver is healthy after 1.501592017s</pre>
-</details>
-
-
-
-* <strong>secondary</strong>: <code>make: *** [Makefile:28: bazel-build-functests] Error 1</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19581/pull-kubevirt-e2e-k8s-1.36-sig-storage/2128479143438848000#1:build-log.txt%3A2199)
-
-<details><summary>context</summary>
-<pre>13:36:12: INFO: Build completed successfully, 22 total actions
-13:36:12: INFO: Running command line: bazel-bin/goimports.bash
-13:36:12: /tmp/cache/bazel/6f347497f91c9a385dcd9294645b76e0/execroot/_main/bazel-out/k8-fastbuild/bin/goimports.bash: line 14: mktemp: command not found
-make: *** [Makefile:28: bazel-build-functests] Error 1
-&#43; ret=2
-&#43; check_for_panics
-&#43; set &#43;x</pre>
-</details>
-
-
-
-* <strong>cleanup</strong>: <code>make: *** [Makefile:190: cluster-down] Error 1</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19581/pull-kubevirt-e2e-k8s-1.36-sig-storage/2128479143438848000#1:build-log.txt%3A2208)
-
-<details><summary>context</summary>
-<pre>./kubevirtci/cluster-up/down.sh
-13:36:30: selecting podman as container runtime
-13:37:20: Error response from daemon: volume pull-kubevirt-e2e-k8s-1.36-sig-storage is being used by the following container(s): 448c825e77ea019032f54536f07be88c42cfe0152f942fb23ec268168cbb925a: volume is being used
-make: *** [Makefile:190: cluster-down] Error 1
-&#43; true
-&#43; exit 2
-&#43; EXIT_VALUE=2</pre>
-</details>
-
-
-</details>
-
-
-
-</details>
-
-<hr/>
-
-**1x**: _2026-12-03 13:19:44 &#43;0000 UTC_: <code>13:33:47: ./hack/build-manifests.sh: line 48: find: command not found</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19581/pull-kubevirt-e2e-k8s-1.36-sig-network/2128479143342379008#1:build-log.txt%3A1712)
-<details>
-<summary>all...</summary>
-
-* _2026-12-03 13:19:44 &#43;0000 UTC_: <code>13:33:47: ./hack/build-manifests.sh: line 48: find: command not found</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19581/pull-kubevirt-e2e-k8s-1.36-sig-network/2128479143342379008#1:build-log.txt%3A1712)
-<details><summary>context</summary>
-<pre>13:33:47: INFO: Elapsed time: 0.893s, Critical Path: 0.00s
-13:33:47: INFO: 0 processes.
-13:33:47: INFO: Build completed successfully, 0 total actions
-13:33:47: ./hack/build-manifests.sh: line 48: find: command not found
-13:33:51: &#43; rm -f /tmp/kubevirt.deploy.Xn9u
-make: *** [Makefile:202: cluster-sync] Error 1
-&#43; ret=2</pre>
-</details>
-
-
-
-<details>
-<summary>secondary evidence</summary>
-
-
-* <strong>diagnostic</strong>: <code>13:20:35: I1203 08:20:35.205406    1956 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19581/pull-kubevirt-e2e-k8s-1.36-sig-network/2128479143342379008#1:build-log.txt%3A642)
-
-<details><summary>context</summary>
-<pre>13:20:34: [control-plane-check] kube-controller-manager is healthy after 3.769531ms
-13:20:34: [control-plane-check] kube-scheduler is healthy after 5.317431ms
-13:20:34: I1203 08:20:34.705824    1956 wait.go:283] kube-apiserver check failed at https://192.168.66.101:6443/livez: forbidden: User &#34;kubernetes-admin&#34; cannot get path &#34;/livez&#34;: RBAC: clusterrole.rbac.authorization.k8s.io &#34;cluster-admin&#34; not found
-13:20:35: I1203 08:20:35.205406    1956 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;
-13:20:35: I1203 08:20:35.205449    1956 wait.go:283] kube-apiserver check failed at https://192.168.66.101:6443/livez: an error on the server (&#34;[&#43;]ping ok\n[&#43;]log ok\n[&#43;]loopback-serving-certificate ok\n[&#43;]etcd ok\n[&#43;]poststarthook/start-apiserver-admission-initializer ok\n[&#43;]poststarthook/generic-apiserver-start-informers ok\n[&#43;]poststarthook/priority-and-fairness-config-consumer ok\n[&#43;]poststarthook/priority-and-fairness-filter ok\n[&#43;]poststarthook/storage-object-count-tracker-hook ok\n[&#43;]poststarthook/start-apiextensions-informers ok\n[&#43;]poststarthook/start-apiextensions-controllers ok\n[&#43;]poststarthook/crd-informer-synced ok\n[&#43;]poststarthook/start-system-namespaces-controller ok\n[&#43;]poststarthook/peer-endpoint-reconciler-controller ok\n[&#43;]poststarthook/start-cluster-authentication-info-controller ok\n[&#43;]poststarthook/start-kube-apiserver-identity-lease-controller ok\n[&#43;]poststarthook/start-kube-apiserver-identity-lease-garbage-collector ok\n[&#43;]poststarthook/storage-readiness ok\n[&#43;]poststarthook/start-legacy-token-tracking-controller ok\n[&#43;]poststarthook/start-service-ip-repair-controllers ok\n[-]poststarthook/rbac/bootstrap-roles failed: reason withheld\n[&#43;]poststarthook/scheduling/bootstrap-system-priority-classes ok\n[&#43;]poststarthook/priority-and-fairness-config-producer ok\n[&#43;]poststarthook/bootstrap-controller ok\n[&#43;]poststarthook/start-kubernetes-service-cidr-controller ok\n[&#43;]poststarthook/aggregator-reload-proxy-client-cert ok\n[&#43;]poststarthook/start-kube-aggregator-informers ok\n[&#43;]poststarthook/apiservice-status-local-available-controller ok\n[&#43;]poststarthook/apiservice-status-remote-available-controller ok\n[&#43;]poststarthook/apiservice-registration-controller ok\n[&#43;]poststarthook/apiservice-discovery-controller ok\n[&#43;]poststarthook/kube-apiserver-autoregistration ok\n[&#43;]autoregister-completion ok\n[&#43;]poststarthook/apiservice-openapi-controller ok\n[&#43;]poststarthook/apiservice-openapiv3-controller ok\nlivez check failed&#34;) has prevented the request from succeeding
-13:20:35: I1203 08:20:35.705963    1956 uploadconfig.go:109] [upload-config] Uploading the kubeadm ClusterConfiguration to a ConfigMap
-13:20:35: [control-plane-check] kube-apiserver is healthy after 1.502195234s</pre>
-</details>
-
-
-
-* <strong>secondary</strong>: <code>make: *** [Makefile:202: cluster-sync] Error 1</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19581/pull-kubevirt-e2e-k8s-1.36-sig-network/2128479143342379008#1:build-log.txt%3A1714)
-
-<details><summary>context</summary>
-<pre>13:33:47: INFO: Build completed successfully, 0 total actions
-13:33:47: ./hack/build-manifests.sh: line 48: find: command not found
-13:33:51: &#43; rm -f /tmp/kubevirt.deploy.Xn9u
-make: *** [Makefile:202: cluster-sync] Error 1
-&#43; ret=2
-&#43; check_for_panics
-&#43; set &#43;x</pre>
-</details>
-
-
-
-* <strong>cleanup</strong>: <code>make: *** [Makefile:190: cluster-down] Error 1</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19581/pull-kubevirt-e2e-k8s-1.36-sig-network/2128479143342379008#1:build-log.txt%3A1723)
-
-<details><summary>context</summary>
-<pre>./kubevirtci/cluster-up/down.sh
-13:33:51: selecting podman as container runtime
-13:34:41: Error response from daemon: volume pull-kubevirt-e2e-k8s-1.36-sig-network is being used by the following container(s): 95a77e820e8a2bb90bc996b5783e2d6832f4d032b3ca8e6832beb895f9ac30a3: volume is being used
-make: *** [Makefile:190: cluster-down] Error 1
-&#43; true
-&#43; exit 2
-&#43; EXIT_VALUE=2</pre>
-</details>
-
-
-</details>
-
-
-
-</details>
-
-<hr/>
-</details>
-
 ### needs-investigation (4x / 44.44%)
 
 <details>
@@ -1230,6 +1020,216 @@ make: *** [Makefile:174: cluster-up] Error 125
 &#43;&#43; collect_debug_logs
 &#43;&#43; local containers
 &#43;&#43;&#43; determine_cri_bin</pre>
+</details>
+
+
+</details>
+
+
+
+</details>
+
+<hr/>
+</details>
+
+### internal (3x / 33.33%)
+
+<details>
+<summary> missing command in CI environment (3x / 33.33%) </summary>
+
+<hr/>
+
+**2x**: _2026-12-03 13:19:45 &#43;0000 UTC_: <code>13:31:15: /tmp/cache/bazel/6f347497f91c9a385dcd9294645b76e0/execroot/_main/bazel-out/k8-fastbuild/bin/goimports.bash: line 14: mktemp: command not found</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19581/pull-kubevirt-e2e-k8s-1.36-sig-operator/2128479143669534720#1:build-log.txt%3A2133)
+<details>
+<summary>all...</summary>
+
+* _2026-12-03 13:19:45 &#43;0000 UTC_: <code>13:31:15: /tmp/cache/bazel/6f347497f91c9a385dcd9294645b76e0/execroot/_main/bazel-out/k8-fastbuild/bin/goimports.bash: line 14: mktemp: command not found</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19581/pull-kubevirt-e2e-k8s-1.36-sig-operator/2128479143669534720#1:build-log.txt%3A2133)
+<details><summary>context</summary>
+<pre>13:31:15: INFO: 22 processes: 1 action cache hit, 16 remote cache hit, 6 internal.
+13:31:15: INFO: Build completed successfully, 22 total actions
+13:31:15: INFO: Running command line: bazel-bin/goimports.bash
+13:31:15: /tmp/cache/bazel/6f347497f91c9a385dcd9294645b76e0/execroot/_main/bazel-out/k8-fastbuild/bin/goimports.bash: line 14: mktemp: command not found
+make: *** [Makefile:28: bazel-build-functests] Error 1
+&#43; ret=2
+&#43; check_for_panics</pre>
+</details>
+
+
+
+<details>
+<summary>secondary evidence</summary>
+
+
+* <strong>diagnostic</strong>: <code>13:20:51: I1203 08:20:51.383600    1915 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19581/pull-kubevirt-e2e-k8s-1.36-sig-operator/2128479143669534720#1:build-log.txt%3A613)
+
+<details><summary>context</summary>
+<pre>13:20:50: [control-plane-check] kube-scheduler is healthy after 8.075453ms
+13:20:50: [control-plane-check] kube-controller-manager is healthy after 8.746396ms
+13:20:50: I1203 08:20:50.885349    1915 wait.go:283] kube-apiserver check failed at https://192.168.66.101:6443/livez: forbidden: User &#34;kubernetes-admin&#34; cannot get path &#34;/livez&#34;: RBAC: clusterrole.rbac.authorization.k8s.io &#34;cluster-admin&#34; not found
+13:20:51: I1203 08:20:51.383600    1915 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;
+13:20:51: I1203 08:20:51.383672    1915 wait.go:283] kube-apiserver check failed at https://192.168.66.101:6443/livez: an error on the server (&#34;[&#43;]ping ok\n[&#43;]log ok\n[&#43;]loopback-serving-certificate ok\n[&#43;]etcd ok\n[&#43;]poststarthook/start-apiserver-admission-initializer ok\n[&#43;]poststarthook/generic-apiserver-start-informers ok\n[&#43;]poststarthook/priority-and-fairness-config-consumer ok\n[&#43;]poststarthook/priority-and-fairness-filter ok\n[&#43;]poststarthook/storage-object-count-tracker-hook ok\n[&#43;]poststarthook/start-apiextensions-informers ok\n[&#43;]poststarthook/start-apiextensions-controllers ok\n[&#43;]poststarthook/crd-informer-synced ok\n[&#43;]poststarthook/start-system-namespaces-controller ok\n[&#43;]poststarthook/peer-endpoint-reconciler-controller ok\n[&#43;]poststarthook/start-cluster-authentication-info-controller ok\n[&#43;]poststarthook/start-kube-apiserver-identity-lease-controller ok\n[&#43;]poststarthook/start-kube-apiserver-identity-lease-garbage-collector ok\n[&#43;]poststarthook/storage-readiness ok\n[&#43;]poststarthook/start-legacy-token-tracking-controller ok\n[&#43;]poststarthook/start-service-ip-repair-controllers ok\n[-]poststarthook/rbac/bootstrap-roles failed: reason withheld\n[&#43;]poststarthook/scheduling/bootstrap-system-priority-classes ok\n[&#43;]poststarthook/priority-and-fairness-config-producer ok\n[&#43;]poststarthook/bootstrap-controller ok\n[&#43;]poststarthook/start-kubernetes-service-cidr-controller ok\n[&#43;]poststarthook/aggregator-reload-proxy-client-cert ok\n[&#43;]poststarthook/start-kube-aggregator-informers ok\n[&#43;]poststarthook/apiservice-status-local-available-controller ok\n[&#43;]poststarthook/apiservice-status-remote-available-controller ok\n[&#43;]poststarthook/apiservice-registration-controller ok\n[&#43;]poststarthook/apiservice-discovery-controller ok\n[&#43;]poststarthook/kube-apiserver-autoregistration ok\n[&#43;]autoregister-completion ok\n[&#43;]poststarthook/apiservice-openapi-controller ok\n[&#43;]poststarthook/apiservice-openapiv3-controller ok\nlivez check failed&#34;) has prevented the request from succeeding
+13:20:51: [control-plane-check] kube-apiserver is healthy after 1.502064808s
+13:20:51: I1203 08:20:51.884104    1915 uploadconfig.go:109] [upload-config] Uploading the kubeadm ClusterConfiguration to a ConfigMap</pre>
+</details>
+
+
+
+* <strong>secondary</strong>: <code>make: *** [Makefile:28: bazel-build-functests] Error 1</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19581/pull-kubevirt-e2e-k8s-1.36-sig-operator/2128479143669534720#1:build-log.txt%3A2134)
+
+<details><summary>context</summary>
+<pre>13:31:15: INFO: Build completed successfully, 22 total actions
+13:31:15: INFO: Running command line: bazel-bin/goimports.bash
+13:31:15: /tmp/cache/bazel/6f347497f91c9a385dcd9294645b76e0/execroot/_main/bazel-out/k8-fastbuild/bin/goimports.bash: line 14: mktemp: command not found
+make: *** [Makefile:28: bazel-build-functests] Error 1
+&#43; ret=2
+&#43; check_for_panics
+&#43; set &#43;x</pre>
+</details>
+
+
+
+* <strong>cleanup</strong>: <code>make: *** [Makefile:190: cluster-down] Error 1</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19581/pull-kubevirt-e2e-k8s-1.36-sig-operator/2128479143669534720#1:build-log.txt%3A2143)
+
+<details><summary>context</summary>
+<pre>./kubevirtci/cluster-up/down.sh
+13:31:20: selecting podman as container runtime
+13:31:46: Error response from daemon: volume pull-kubevirt-e2e-k8s-1.36-sig-operator is being used by the following container(s): 187e7c56d1a3969544ab527a6ba934286ae52093cf3faa50d6e162cbea564803: volume is being used
+make: *** [Makefile:190: cluster-down] Error 1
+&#43; true
+&#43; exit 2
+&#43; EXIT_VALUE=2</pre>
+</details>
+
+
+</details>
+
+
+
+* _2026-12-03 13:19:42 &#43;0000 UTC_: <code>13:36:12: /tmp/cache/bazel/6f347497f91c9a385dcd9294645b76e0/execroot/_main/bazel-out/k8-fastbuild/bin/goimports.bash: line 14: mktemp: command not found</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19581/pull-kubevirt-e2e-k8s-1.36-sig-storage/2128479143438848000#1:build-log.txt%3A2198)
+<details><summary>context</summary>
+<pre>13:36:12: INFO: 22 processes: 1 action cache hit, 16 remote cache hit, 6 internal.
+13:36:12: INFO: Build completed successfully, 22 total actions
+13:36:12: INFO: Running command line: bazel-bin/goimports.bash
+13:36:12: /tmp/cache/bazel/6f347497f91c9a385dcd9294645b76e0/execroot/_main/bazel-out/k8-fastbuild/bin/goimports.bash: line 14: mktemp: command not found
+make: *** [Makefile:28: bazel-build-functests] Error 1
+&#43; ret=2
+&#43; check_for_panics</pre>
+</details>
+
+
+
+<details>
+<summary>secondary evidence</summary>
+
+
+* <strong>diagnostic</strong>: <code>13:20:40: I1203 08:20:40.451198    1907 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19581/pull-kubevirt-e2e-k8s-1.36-sig-storage/2128479143438848000#1:build-log.txt%3A629)
+
+<details><summary>context</summary>
+<pre>13:20:39: [control-plane-check] kube-controller-manager is healthy after 3.474382ms
+13:20:39: [control-plane-check] kube-scheduler is healthy after 8.338788ms
+13:20:39: I1203 08:20:39.950931    1907 wait.go:283] kube-apiserver check failed at https://192.168.66.101:6443/livez: forbidden: User &#34;kubernetes-admin&#34; cannot get path &#34;/livez&#34;: RBAC: clusterrole.rbac.authorization.k8s.io &#34;cluster-admin&#34; not found
+13:20:40: I1203 08:20:40.451198    1907 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;
+13:20:40: I1203 08:20:40.451273    1907 wait.go:283] kube-apiserver check failed at https://192.168.66.101:6443/livez: an error on the server (&#34;[&#43;]ping ok\n[&#43;]log ok\n[&#43;]loopback-serving-certificate ok\n[&#43;]etcd ok\n[&#43;]poststarthook/start-apiserver-admission-initializer ok\n[&#43;]poststarthook/generic-apiserver-start-informers ok\n[&#43;]poststarthook/priority-and-fairness-config-consumer ok\n[&#43;]poststarthook/priority-and-fairness-filter ok\n[&#43;]poststarthook/storage-object-count-tracker-hook ok\n[&#43;]poststarthook/start-apiextensions-informers ok\n[&#43;]poststarthook/start-apiextensions-controllers ok\n[&#43;]poststarthook/crd-informer-synced ok\n[&#43;]poststarthook/start-system-namespaces-controller ok\n[&#43;]poststarthook/peer-endpoint-reconciler-controller ok\n[&#43;]poststarthook/start-cluster-authentication-info-controller ok\n[&#43;]poststarthook/start-kube-apiserver-identity-lease-controller ok\n[&#43;]poststarthook/start-kube-apiserver-identity-lease-garbage-collector ok\n[&#43;]poststarthook/storage-readiness ok\n[&#43;]poststarthook/start-legacy-token-tracking-controller ok\n[&#43;]poststarthook/start-service-ip-repair-controllers ok\n[-]poststarthook/rbac/bootstrap-roles failed: reason withheld\n[&#43;]poststarthook/scheduling/bootstrap-system-priority-classes ok\n[&#43;]poststarthook/priority-and-fairness-config-producer ok\n[&#43;]poststarthook/bootstrap-controller ok\n[&#43;]poststarthook/start-kubernetes-service-cidr-controller ok\n[&#43;]poststarthook/aggregator-reload-proxy-client-cert ok\n[&#43;]poststarthook/start-kube-aggregator-informers ok\n[&#43;]poststarthook/apiservice-status-local-available-controller ok\n[&#43;]poststarthook/apiservice-status-remote-available-controller ok\n[&#43;]poststarthook/apiservice-registration-controller ok\n[&#43;]poststarthook/apiservice-discovery-controller ok\n[&#43;]poststarthook/kube-apiserver-autoregistration ok\n[&#43;]autoregister-completion ok\n[&#43;]poststarthook/apiservice-openapi-controller ok\n[&#43;]poststarthook/apiservice-openapiv3-controller ok\nlivez check failed&#34;) has prevented the request from succeeding
+13:20:40: I1203 08:20:40.950118    1907 uploadconfig.go:109] [upload-config] Uploading the kubeadm ClusterConfiguration to a ConfigMap
+13:20:40: [control-plane-check] kube-apiserver is healthy after 1.501592017s</pre>
+</details>
+
+
+
+* <strong>secondary</strong>: <code>make: *** [Makefile:28: bazel-build-functests] Error 1</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19581/pull-kubevirt-e2e-k8s-1.36-sig-storage/2128479143438848000#1:build-log.txt%3A2199)
+
+<details><summary>context</summary>
+<pre>13:36:12: INFO: Build completed successfully, 22 total actions
+13:36:12: INFO: Running command line: bazel-bin/goimports.bash
+13:36:12: /tmp/cache/bazel/6f347497f91c9a385dcd9294645b76e0/execroot/_main/bazel-out/k8-fastbuild/bin/goimports.bash: line 14: mktemp: command not found
+make: *** [Makefile:28: bazel-build-functests] Error 1
+&#43; ret=2
+&#43; check_for_panics
+&#43; set &#43;x</pre>
+</details>
+
+
+
+* <strong>cleanup</strong>: <code>make: *** [Makefile:190: cluster-down] Error 1</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19581/pull-kubevirt-e2e-k8s-1.36-sig-storage/2128479143438848000#1:build-log.txt%3A2208)
+
+<details><summary>context</summary>
+<pre>./kubevirtci/cluster-up/down.sh
+13:36:30: selecting podman as container runtime
+13:37:20: Error response from daemon: volume pull-kubevirt-e2e-k8s-1.36-sig-storage is being used by the following container(s): 448c825e77ea019032f54536f07be88c42cfe0152f942fb23ec268168cbb925a: volume is being used
+make: *** [Makefile:190: cluster-down] Error 1
+&#43; true
+&#43; exit 2
+&#43; EXIT_VALUE=2</pre>
+</details>
+
+
+</details>
+
+
+
+</details>
+
+<hr/>
+
+**1x**: _2026-12-03 13:19:44 &#43;0000 UTC_: <code>13:33:47: ./hack/build-manifests.sh: line 48: find: command not found</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19581/pull-kubevirt-e2e-k8s-1.36-sig-network/2128479143342379008#1:build-log.txt%3A1712)
+<details>
+<summary>all...</summary>
+
+* _2026-12-03 13:19:44 &#43;0000 UTC_: <code>13:33:47: ./hack/build-manifests.sh: line 48: find: command not found</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19581/pull-kubevirt-e2e-k8s-1.36-sig-network/2128479143342379008#1:build-log.txt%3A1712)
+<details><summary>context</summary>
+<pre>13:33:47: INFO: Elapsed time: 0.893s, Critical Path: 0.00s
+13:33:47: INFO: 0 processes.
+13:33:47: INFO: Build completed successfully, 0 total actions
+13:33:47: ./hack/build-manifests.sh: line 48: find: command not found
+13:33:51: &#43; rm -f /tmp/kubevirt.deploy.Xn9u
+make: *** [Makefile:202: cluster-sync] Error 1
+&#43; ret=2</pre>
+</details>
+
+
+
+<details>
+<summary>secondary evidence</summary>
+
+
+* <strong>diagnostic</strong>: <code>13:20:35: I1203 08:20:35.205406    1956 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19581/pull-kubevirt-e2e-k8s-1.36-sig-network/2128479143342379008#1:build-log.txt%3A642)
+
+<details><summary>context</summary>
+<pre>13:20:34: [control-plane-check] kube-controller-manager is healthy after 3.769531ms
+13:20:34: [control-plane-check] kube-scheduler is healthy after 5.317431ms
+13:20:34: I1203 08:20:34.705824    1956 wait.go:283] kube-apiserver check failed at https://192.168.66.101:6443/livez: forbidden: User &#34;kubernetes-admin&#34; cannot get path &#34;/livez&#34;: RBAC: clusterrole.rbac.authorization.k8s.io &#34;cluster-admin&#34; not found
+13:20:35: I1203 08:20:35.205406    1956 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;
+13:20:35: I1203 08:20:35.205449    1956 wait.go:283] kube-apiserver check failed at https://192.168.66.101:6443/livez: an error on the server (&#34;[&#43;]ping ok\n[&#43;]log ok\n[&#43;]loopback-serving-certificate ok\n[&#43;]etcd ok\n[&#43;]poststarthook/start-apiserver-admission-initializer ok\n[&#43;]poststarthook/generic-apiserver-start-informers ok\n[&#43;]poststarthook/priority-and-fairness-config-consumer ok\n[&#43;]poststarthook/priority-and-fairness-filter ok\n[&#43;]poststarthook/storage-object-count-tracker-hook ok\n[&#43;]poststarthook/start-apiextensions-informers ok\n[&#43;]poststarthook/start-apiextensions-controllers ok\n[&#43;]poststarthook/crd-informer-synced ok\n[&#43;]poststarthook/start-system-namespaces-controller ok\n[&#43;]poststarthook/peer-endpoint-reconciler-controller ok\n[&#43;]poststarthook/start-cluster-authentication-info-controller ok\n[&#43;]poststarthook/start-kube-apiserver-identity-lease-controller ok\n[&#43;]poststarthook/start-kube-apiserver-identity-lease-garbage-collector ok\n[&#43;]poststarthook/storage-readiness ok\n[&#43;]poststarthook/start-legacy-token-tracking-controller ok\n[&#43;]poststarthook/start-service-ip-repair-controllers ok\n[-]poststarthook/rbac/bootstrap-roles failed: reason withheld\n[&#43;]poststarthook/scheduling/bootstrap-system-priority-classes ok\n[&#43;]poststarthook/priority-and-fairness-config-producer ok\n[&#43;]poststarthook/bootstrap-controller ok\n[&#43;]poststarthook/start-kubernetes-service-cidr-controller ok\n[&#43;]poststarthook/aggregator-reload-proxy-client-cert ok\n[&#43;]poststarthook/start-kube-aggregator-informers ok\n[&#43;]poststarthook/apiservice-status-local-available-controller ok\n[&#43;]poststarthook/apiservice-status-remote-available-controller ok\n[&#43;]poststarthook/apiservice-registration-controller ok\n[&#43;]poststarthook/apiservice-discovery-controller ok\n[&#43;]poststarthook/kube-apiserver-autoregistration ok\n[&#43;]autoregister-completion ok\n[&#43;]poststarthook/apiservice-openapi-controller ok\n[&#43;]poststarthook/apiservice-openapiv3-controller ok\nlivez check failed&#34;) has prevented the request from succeeding
+13:20:35: I1203 08:20:35.705963    1956 uploadconfig.go:109] [upload-config] Uploading the kubeadm ClusterConfiguration to a ConfigMap
+13:20:35: [control-plane-check] kube-apiserver is healthy after 1.502195234s</pre>
+</details>
+
+
+
+* <strong>secondary</strong>: <code>make: *** [Makefile:202: cluster-sync] Error 1</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19581/pull-kubevirt-e2e-k8s-1.36-sig-network/2128479143342379008#1:build-log.txt%3A1714)
+
+<details><summary>context</summary>
+<pre>13:33:47: INFO: Build completed successfully, 0 total actions
+13:33:47: ./hack/build-manifests.sh: line 48: find: command not found
+13:33:51: &#43; rm -f /tmp/kubevirt.deploy.Xn9u
+make: *** [Makefile:202: cluster-sync] Error 1
+&#43; ret=2
+&#43; check_for_panics
+&#43; set &#43;x</pre>
+</details>
+
+
+
+* <strong>cleanup</strong>: <code>make: *** [Makefile:190: cluster-down] Error 1</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19581/pull-kubevirt-e2e-k8s-1.36-sig-network/2128479143342379008#1:build-log.txt%3A1723)
+
+<details><summary>context</summary>
+<pre>./kubevirtci/cluster-up/down.sh
+13:33:51: selecting podman as container runtime
+13:34:41: Error response from daemon: volume pull-kubevirt-e2e-k8s-1.36-sig-network is being used by the following container(s): 95a77e820e8a2bb90bc996b5783e2d6832f4d032b3ca8e6832beb895f9ac30a3: volume is being used
+make: *** [Makefile:190: cluster-down] Error 1
+&#43; true
+&#43; exit 2
+&#43; EXIT_VALUE=2</pre>
 </details>
 
 
@@ -2383,4 +2383,4 @@ make: *** [Makefile:190: cluster-down] Error 1
 <hr/>
 </details>
 
-Last updated: 2026-12-05 06:11:04
+Last updated: 2026-12-05 09:10:32
