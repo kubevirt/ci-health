@@ -1,0 +1,345 @@
+package cifailures
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"os"
+	"path/filepath"
+	"regexp"
+	"slices"
+	"strconv"
+	"strings"
+	"sync"
+	"time"
+)
+
+const (
+	weeklyLaneShare = 5
+	weeklyTestRate  = 20
+	weeklyCluster   = 5
+)
+
+// WeeklyTriageOptions configures a read-only collection. EndDate is the last
+// inclusive UTC report day. Offline forbids network access, including K8s analysis.
+type WeeklyTriageOptions struct {
+	Days         int
+	EndDate      time.Time
+	OutputDir    string
+	CacheDir     string
+	SourceReport string
+	Concurrency  int
+	Offline      bool
+	WithK8s      bool
+}
+
+// WeeklyTriageResult is evidence for the skill, not an automatic root-cause or
+// issue-matching verdict. Source inclusion and TestGrid build-start cohorts stay
+// separate; a recurring test name is only a candidate for causal clustering.
+type WeeklyTriageResult struct {
+	Mode             string            `json:"mode"`
+	Offline          bool              `json:"offline"`
+	K8sRequested     bool              `json:"k8s_requested"`
+	WindowStart      time.Time         `json:"window_start"`
+	WindowEnd        time.Time         `json:"window_end_exclusive"`
+	TotalFailures    int               `json:"total_source_failures"`
+	SelectedFailures int               `json:"selected_source_failures"`
+	Lanes            []WeeklyLane      `json:"lanes"`
+	Candidates       []WeeklyCandidate `json:"recurring_test_candidates"`
+	Builds           []*WeeklyBuild    `json:"builds"`
+	Warnings         []string          `json:"warnings,omitempty"`
+}
+
+type WeeklyLane struct {
+	Name         string       `json:"name"`
+	URL          string       `json:"testgrid_url"`
+	Failures     int          `json:"source_failures"`
+	Share        float64      `json:"source_failure_share"`
+	BuildColumns int          `json:"build_columns"`
+	FirstBuild   time.Time    `json:"first_observed_build,omitempty"`
+	LastBuild    time.Time    `json:"last_observed_build,omitempty"`
+	Opaque       bool         `json:"opaque"`
+	Tests        []WeeklyTest `json:"failed_tests"`
+	Error        string       `json:"error,omitempty"`
+}
+
+type WeeklyTest struct {
+	Name           string   `json:"name"`
+	Normalized     string   `json:"normalized_name"`
+	Failed         int      `json:"failed"`
+	Succeeded      int      `json:"succeeded"`
+	Skipped        int      `json:"skipped"`
+	FailureRate    float64  `json:"failure_rate"`
+	HighRate       bool     `json:"high_rate"`
+	Infrastructure bool     `json:"infrastructure_entry"`
+	BuildIDs       []string `json:"failed_build_ids"`
+}
+
+type WeeklyCandidate struct {
+	Name       string   `json:"name"`
+	BuildIDs   []string `json:"reported_build_ids"`
+	FailedIDs  []string `json:"completed_failed_build_ids"`
+	AbortedIDs []string `json:"aborted_build_ids,omitempty"`
+	UnknownIDs []string `json:"unresolved_build_ids,omitempty"`
+	Qualifies  bool     `json:"more_than_five_completed_failures"`
+}
+
+type weeklyInventory struct {
+	builds map[string]*WeeklyBuild
+	tests  map[string]map[string]bool
+}
+
+var weeklySafeJob = regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9_.-]*$`)
+var weeklyDigits = regexp.MustCompile(`^[0-9]+$`)
+var weeklySpaces = regexp.MustCompile(`\s+`)
+
+func normalizeWeeklyTest(name string) string {
+	name = strings.TrimPrefix(name, "KubeVirt Tests Suite.")
+	return strings.TrimSpace(weeklySpaces.ReplaceAllString(strings.ReplaceAll(name, "[QUARANTINE]", ""), " "))
+}
+
+func (o *WeeklyTriageOptions) validate() error {
+	if o.Days < 1 || o.Days > maxDays {
+		return fmt.Errorf("days must be between 1 and %d", maxDays)
+	}
+	if o.Concurrency < 1 || o.Concurrency > 16 {
+		return fmt.Errorf("concurrency must be between 1 and 16")
+	}
+	if o.OutputDir == "" {
+		return fmt.Errorf("output directory is required")
+	}
+	if o.EndDate.IsZero() {
+		o.EndDate = time.Now().UTC().AddDate(0, 0, -1)
+	}
+	o.EndDate = time.Date(o.EndDate.Year(), o.EndDate.Month(), o.EndDate.Day(), 0, 0, 0, 0, time.UTC)
+	if o.CacheDir == "" {
+		o.CacheDir = filepath.Join(o.OutputDir, "inputs")
+	}
+	if o.Offline && o.WithK8s {
+		return fmt.Errorf("--with-k8s cannot be combined with --offline: the existing K8s analyzer performs network discovery")
+	}
+	return nil
+}
+
+// RunWeeklyTriage collects data using read-only HTTP requests. It never invokes gh or
+// exposes a publication operation. Per-lane/build gaps are retained as warnings.
+func RunWeeklyTriage(ctx context.Context, options WeeklyTriageOptions) (*WeeklyTriageResult, error) {
+	if err := options.validate(); err != nil {
+		return nil, err
+	}
+	cache := weeklyCache{dir: options.CacheDir, offline: options.Offline, client: httpClient}
+	end := options.EndDate.AddDate(0, 0, 1)
+	start := end.AddDate(0, 0, -options.Days)
+	reports := make([]*FlakefinderReport, 0, options.Days)
+	for day := start; day.Before(end); day = day.AddDate(0, 0, 1) {
+		key := filepath.Join("flakefinder", fmt.Sprintf("flakefinder-%s-024h.json", day.Format(time.DateOnly)))
+		raw, err := cache.get(ctx, key, flakefinder24hReportURL("kubevirt", "kubevirt", day))
+		if err != nil {
+			return nil, fmt.Errorf("source report %s: %w", day.Format(time.DateOnly), err)
+		}
+		var report FlakefinderReport
+		if err := json.Unmarshal(raw, &report); err != nil {
+			return nil, fmt.Errorf("decode %s: %w", key, err)
+		}
+		if report.Tests == nil || report.Data == nil {
+			return nil, fmt.Errorf("%s lacks test names or test data", key)
+		}
+		if report.StartOfReport != day.Format(time.RFC3339) ||
+			report.EndOfReport != day.AddDate(0, 0, 1).Add(-time.Second).Format(time.RFC3339) {
+			return nil, fmt.Errorf("%s does not cover the requested UTC report day", key)
+		}
+		for _, name := range report.Tests {
+			for _, details := range report.Data[name] {
+				if details == nil || details.Failed < 0 {
+					return nil, fmt.Errorf("invalid test counts in %s", key)
+				}
+			}
+		}
+		reports = append(reports, &report)
+	}
+	lanes, total := aggregateLaneFailures(reports, regexp.MustCompile(`.*-root$`))
+	result := &WeeklyTriageResult{
+		Mode: "read-only", Offline: options.Offline, K8sRequested: options.WithK8s,
+		WindowStart: start, WindowEnd: end, TotalFailures: total,
+	}
+	for _, lane := range lanes {
+		if float64(lane.failures)*100 <= float64(total)*weeklyLaneShare {
+			continue
+		}
+		if !weeklySafeJob.MatchString(lane.name) || lane.url == "" {
+			return nil, fmt.Errorf("unsupported or unsafe lane name %q", lane.name)
+		}
+		result.SelectedFailures += lane.failures
+		result.Lanes = append(result.Lanes, WeeklyLane{
+			Name: lane.name, URL: lane.url, Failures: lane.failures,
+			Share: float64(lane.failures) * 100 / float64(total),
+		})
+	}
+	if options.SourceReport != "" {
+		raw, err := os.ReadFile(options.SourceReport)
+		if err != nil {
+			return nil, err
+		}
+		if err := checkWeeklySourceReport(raw, result); err != nil {
+			return nil, err
+		}
+		if err := writeWeeklyFile(filepath.Join(options.OutputDir, "source-flake-stats.md"), raw); err != nil {
+			return nil, err
+		}
+	}
+	inventory := weeklyInventory{builds: map[string]*WeeklyBuild{}, tests: map[string]map[string]bool{}}
+	selected := map[string]bool{}
+	for _, lane := range result.Lanes {
+		selected[lane.Name] = true
+	}
+	// Always enumerate the full daily source first. Opaque TestGrid lanes cannot
+	// replace this inventory, and report inclusion need not match build start time.
+	for _, report := range reports {
+		for _, name := range report.Tests {
+			for lane, details := range report.Data[name] {
+				if !selected[lane] || details.Failed == 0 {
+					continue
+				}
+				found := false
+				for _, job := range details.Jobs {
+					if job.Severity != "red" {
+						continue
+					}
+					if job.Job != "" && job.Job != lane {
+						return nil, fmt.Errorf("source job %q does not match lane %q", job.Job, lane)
+					}
+					found = true
+					if err := inventory.add(lane, job.BuildNumber.String(), job.PR, name, true); err != nil {
+						return nil, err
+					}
+				}
+				if !found {
+					result.Warnings = append(result.Warnings, fmt.Sprintf("%s: source failure %q has no failed-build metadata", lane, name))
+				}
+			}
+		}
+	}
+	for i := range result.Lanes {
+		lane := &result.Lanes[i]
+		if err := collectWeeklyLane(ctx, &cache, lane, start, end, &inventory); err != nil {
+			lane.Error = err.Error()
+			result.Warnings = append(result.Warnings, lane.Name+": "+err.Error())
+		}
+	}
+	for _, id := range sortedWeeklyKeys(inventory.builds) {
+		result.Builds = append(result.Builds, inventory.builds[id])
+	}
+	var wg sync.WaitGroup
+	jobs := make(chan *WeeklyBuild)
+	for range options.Concurrency {
+		wg.Go(func() {
+			for build := range jobs {
+				collectWeeklyBuild(ctx, &cache, options, build)
+			}
+		})
+	}
+	for _, build := range result.Builds {
+		jobs <- build
+	}
+	close(jobs)
+	wg.Wait()
+	for _, build := range result.Builds {
+		for _, gap := range []string{build.Error, build.LogError, build.K8sError} {
+			if gap != "" {
+				result.Warnings = append(result.Warnings, build.ID+": "+gap)
+			}
+		}
+		if build.Result == "FAILURE" && build.JUnitError != "" {
+			result.Warnings = append(result.Warnings, build.ID+": "+build.JUnitError)
+		}
+	}
+	for _, name := range sortedWeeklyKeys(inventory.tests) {
+		ids := sortedWeeklyKeys(inventory.tests[name])
+		if len(ids) <= weeklyCluster {
+			continue
+		}
+		candidate := WeeklyCandidate{Name: name, BuildIDs: ids}
+		for _, id := range ids {
+			switch inventory.builds[id].Result {
+			case "FAILURE":
+				candidate.FailedIDs = append(candidate.FailedIDs, id)
+			case "ABORTED":
+				candidate.AbortedIDs = append(candidate.AbortedIDs, id)
+			default:
+				candidate.UnknownIDs = append(candidate.UnknownIDs, id)
+			}
+		}
+		candidate.Qualifies = len(candidate.FailedIDs) > weeklyCluster
+		result.Candidates = append(result.Candidates, candidate)
+	}
+	slices.Sort(result.Warnings)
+	result.Warnings = slices.Compact(result.Warnings)
+	return result, nil
+}
+
+func sortedWeeklyKeys[V any](values map[string]V) []string {
+	keys := make([]string, 0, len(values))
+	for key := range values {
+		keys = append(keys, key)
+	}
+	slices.Sort(keys)
+	return keys
+}
+
+func (i *weeklyInventory) add(lane, id string, pr int, name string, source bool) error {
+	if !weeklySafeJob.MatchString(lane) || !weeklyDigits.MatchString(id) || pr < 0 {
+		return fmt.Errorf("invalid build metadata: lane=%q build=%q pr=%d", lane, id, pr)
+	}
+	value, err := strconv.ParseInt(id, 10, 64)
+	if err != nil || value <= 0 {
+		return fmt.Errorf("invalid positive signed 64-bit build number %q", id)
+	}
+	build := i.builds[id]
+	if build == nil {
+		build = &WeeklyBuild{ID: id, Lane: lane, PR: pr}
+		i.builds[id] = build
+	} else if build.Lane != lane || (build.PR != 0 && pr != 0 && build.PR != pr) {
+		return fmt.Errorf("conflicting metadata for build %s", id)
+	}
+	if pr != 0 {
+		build.PR = pr
+	}
+	name = normalizeWeeklyTest(name)
+	if source && !slices.Contains(build.SourceTests, name) {
+		build.SourceTests = append(build.SourceTests, name)
+		slices.Sort(build.SourceTests)
+	}
+	if i.tests[name] == nil {
+		i.tests[name] = map[string]bool{}
+	}
+	i.tests[name][id] = true
+	return nil
+}
+
+var weeklySourceTotal = regexp.MustCompile(`overall[^\r\n]*∑=(\d+),`)
+var weeklySourceLane = regexp.MustCompile(`\[([^]]+)\]\([^)\r\n]+\)[^\r\n]*∑=(\d+),`)
+
+func checkWeeklySourceReport(raw []byte, result *WeeklyTriageResult) error {
+	match := weeklySourceTotal.FindSubmatch(raw)
+	if match == nil {
+		return fmt.Errorf("source Markdown has no overall failure total")
+	}
+	total, err := strconv.Atoi(string(match[1]))
+	if err != nil || total != result.TotalFailures {
+		return fmt.Errorf("source Markdown total does not match the fetched daily reports")
+	}
+	counts := map[string]int{}
+	for _, match := range weeklySourceLane.FindAllSubmatch(raw, -1) {
+		count, err := strconv.Atoi(string(match[2]))
+		if err != nil {
+			return err
+		}
+		counts[string(match[1])] = count
+	}
+	for _, lane := range result.Lanes {
+		if counts[lane.Name] != lane.Failures {
+			return fmt.Errorf("source Markdown and daily reports disagree for %s", lane.Name)
+		}
+	}
+	return nil
+}
