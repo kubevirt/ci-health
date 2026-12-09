@@ -5,7 +5,9 @@ Skills in `.claude/skills/` provide CI failure analysis, flake detection, and PR
 ## CLI Installation and Setup
 
 The diagnostic skills use the installed `ci-failures` Go CLI, not `go run`
-on every invocation. Install Go 1.26 or newer; this checkout declares Go
+on every analysis invocation. The `weekly-ci-triage` skill additionally runs
+the `flake-stats` source generator with `go run` from a `project-infra` checkout.
+Install Go 1.26 or newer; this checkout declares Go
 1.26.0 and selects toolchain go1.26.4. Go may download the selected toolchain
 automatically when toolchain switching is enabled.
 
@@ -58,9 +60,11 @@ another writable working directory, but `generate yaml` specifically requires
 Analysis downloads use public GCS, Prow, and TestGrid endpoints; they do not
 require `gcloud`, `gsutil`, or Kubernetes cluster credentials. GitHub REST
 requests can use `GITHUB_TOKEN` for authentication and higher rate limits.
-The code/issue searches in the flake skills and the `trigger-pr-jobs` skill
-additionally require the GitHub CLI (`gh`) with an authenticated account.
-Retriggering also requires permission to comment on the target PR.
+The code/issue searches in the flake skills, `weekly-ci-triage`, and
+`trigger-pr-jobs` additionally require the GitHub CLI (`gh`) with an
+authenticated account. Retriggering requires permission to comment on the
+target PR. Approved weekly triage publication requires permission to create
+issues or comment in the proposed target repositories.
 
 ### Sessions and Output
 
@@ -100,11 +104,12 @@ test the edited definitions rather than the original checkout's versions.
 
 ## Skills by Scope
 
-| Scope             | Skills                                                       | Input                 |
-| ----------------- | ------------------------------------------------------------ | --------------------- |
-| **Single build**  | `analyze-build`, `test-failure-rate`, `change-relevance`     | Prow job URL          |
-| **Single PR**     | `analyze-pr-builds`, `trigger-pr-jobs`                       | GitHub PR URL         |
-| **All recent CI** | `analyze-ci-failures`, `lane-failure-rate`, `flake-overview` | No URL / testgrid URL |
+| Scope             | Skills                                                       | Input                   |
+| ----------------- | ------------------------------------------------------------ | ----------------------- |
+| **Single build**  | `analyze-build`, `test-failure-rate`, `change-relevance`     | Prow job URL            |
+| **Single PR**     | `analyze-pr-builds`, `trigger-pr-jobs`                       | GitHub PR URL           |
+| **All recent CI** | `analyze-ci-failures`, `lane-failure-rate`, `flake-overview` | No URL / testgrid URL   |
+| **Weekly review** | `weekly-ci-triage`                                           | No URL; local checkouts |
 
 ## Skill Descriptions
 
@@ -164,12 +169,43 @@ Operational skill: finds missing or failed required checks on a PR and posts `/t
 **Input:** A GitHub pull request URL, e.g.
 `https://github.com/kubevirt/kubevirt/pull/17287`
 
+### weekly-ci-triage
+
+Weekly maintenance review driven by `project-infra`'s Markdown `flake-stats`
+report. Selects lanes contributing **more than 5% of all test failures**
+(not lane build-failure rate), excluding `-root` lanes. Investigates recurring
+failure signatures in more than five distinct builds, analyzing every matching
+completed failed build with the existing Go analyzers, and tests failing
+**more than 20% of executed runs**. The read-only `weekly-triage` CLI handles
+collection, full source/TestGrid reconciliation, exact IDs, caching, and build
+orchestration; the skill interprets the evidence rather than generating
+run-specific Python.
+
+Searches for tracking issues for every finding and prepares either an issue or
+a comment. **Publication requires explicit approval of the proposed batch.**
+After approved writes, saves and returns a meeting-ready Markdown document with
+findings, rates/counts, build evidence, actual issue/comment permalinks, and
+incomplete or unpublished items. The exhaustive build audit is delivered as
+a separate appendix, not hundreds of links in the meeting narrative.
+
+**Input:** No URL. Requires writable `ci-health` and `project-infra` checkouts,
+Go for source generation, installed `ci-failures`, and authenticated `gh`.
+Weekly is the cadence; the source command defaults to **14 daily reports**.
+This is an on-demand skill, not a scheduled job.
+
+See the [skill workflow](../.claude/skills/weekly-ci-triage/SKILL.md), its
+[meeting template](../.claude/skills/weekly-ci-triage/references/meeting-template.md),
+[dry-run validation cases](../.claude/skills/weekly-ci-triage/references/validation-cases.md),
+and [collector/cache usage](weekly-triage.md).
+
 ## How the Skills Relate
 
 ```mermaid
 graph TD
     subgraph "Project-wide"
         FO[flake-overview<br/><i>all lanes, 28d + 7d trends</i>]
+        WCT[weekly-ci-triage<br/><i>failure share, issues, meeting notes</i>]
+        WTC[weekly-triage CLI<br/><i>read-only collection and audit</i>]
     end
 
     subgraph "Lane-level"
@@ -192,6 +228,8 @@ graph TD
     end
 
     FO -- "uses lane-rate<br/>data internally" --> LFR
+    WCT -- "collects complete evidence" --> WTC
+    WCT -- "interprets cached build evidence" --> AB
     LFR -- "find problems in lane,<br/>then check cross-lane" --> TFR
     TFR -- "combine for<br/>definitive verdict" --> CR
 
@@ -210,6 +248,8 @@ graph TD
     class AB,TFR,CR,LFR,FO,APB diagnostic
     class TPJ action
     class ACF batch
+    class WCT action
+    class WTC batch
 ```
 
 ### Key Relationships
@@ -218,5 +258,6 @@ graph TD
 - **`test-failure-rate` + `change-relevance` form a decision matrix** — together they answer "is this test historically flaky?" and "did this PR touch the test's code area?" The `change-relevance` skill includes a combined verdict table mapping all combinations.
 - **`lane-failure-rate` feeds into `test-failure-rate`** — lane-failure-rate finds which tests are problematic in a lane; test-failure-rate then checks if those tests also fail across other lanes.
 - **`flake-overview` aggregates `lane-failure-rate`** — it runs lane-rate analysis across all lanes and combines it with flakefinder data to produce a project-wide quarantine-prioritized report.
-- **`trigger-pr-jobs` is the only action skill** — the others are diagnostic. It suggests running `test-failure-rate` first to decide whether retriggering is worthwhile.
+- **`trigger-pr-jobs` retriggers PR jobs** — it suggests running `test-failure-rate` first to decide whether retriggering is worthwhile.
+- **`weekly-ci-triage` coordinates the weekly review** — it combines lane and build analysis, requests approval before issue creation/comments, then produces Markdown for meeting notes. It does not retrigger jobs or quarantine tests.
 - **`analyze-ci-failures` stands alone** — it operates on all recent CI failures from `results.json` rather than a specific build or PR.
