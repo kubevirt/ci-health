@@ -5,7 +5,7 @@ description: >
     contributing more than 5% of all failures, analyze every build in recurring
     failure clusters, and investigate tests failing more than 20% of executions.
     Find tracking issues, request approval before creating issues or commenting,
-    then produce a paste-ready Markdown meeting document.
+    then produce a compact lane-by-lane Markdown meeting note with tracker pointers.
 allowed-tools:
   - Read
   - Write
@@ -115,11 +115,11 @@ from qualifying failed-build counts, even if their JUnit retains a failure.
 
 Read the exact output directory logged by the command:
 
-- `report.json`: complete source/rate cohorts, observed bounds, per-build status,
+- `report.json`: internal source/rate cohorts, observed bounds, per-build status,
   uncapped build inventories, failed JUnit text, and evidence gaps.
-- `review.md`: concise lane/rate/candidate index, **not a diagnosed meeting report**.
-- `evidence.md`: exhaustive build URLs and JUnit failure evidence, kept separate
-  from meeting notes.
+- `review.md`: the `overall` and selected-lane outline, preserving source counts,
+  shares, order, and TestGrid links. Add the reviewed notes and tracker pointers;
+  the collector does not invent them.
 - `builds/<id>/analysis.yaml` and `k8s-analysis.yaml`: the existing Go log and
   Kubernetes analyzers' results.
 
@@ -209,6 +209,11 @@ Assign each consolidated finding a stable local ID and prepare:
   counts, build/log links, completed/required analyses, confidence, and next steps.
 - Issue-search evidence and any missing data or uncertain diagnosis.
 
+Put the supporting evidence in these proposed issue bodies/comments: matching
+build URLs, log/artifact links, exact errors, counts/windows, diagnosis and
+confidence, and limits. Once approved and posted, those trackers are the durable
+evidence record. Do not generate or deliver a separate evidence document.
+
 Use the target repository's issue template for new issues where applicable.
 Include only evidence-backed ownership/labels and present any Prow label commands
 in the proposed body for approval. Operator-related tests use `/sig control-plane`,
@@ -221,8 +226,9 @@ permissions is not approval of these writes. Do not present draft URLs or an
 approval proposal as the final published meeting report.
 If no writes are proposed, skip the empty approval batch and produce the document.
 For a user-requested dry-run, save the complete unpublished bodies in
-`publication-proposals.md`, skip publication and its approval request, and produce
-the meeting preview with every proposed action clearly marked unpublished.
+internal `publication-proposals.md`, skip publication and its approval request,
+and produce only the compact meeting preview. Label unpublished additions
+`proposed`, not `new`; do not invent issue numbers or comment permalinks.
 
 ## 6. Publish only approved writes, safely
 
@@ -258,15 +264,31 @@ as `output/tmp/sessions/<session-id>/weekly-ci-triage-YYYY-MM-DD.md` in `ci-heal
 and return its complete paste-ready contents, not merely a file path or a tool
 execution summary. Never commit generated review artifacts automatically.
 
-Include every finding, including declined, pending, failed, or uncertain writes,
-with the actual publication status. Link successful creations to their issues
-and comments to their exact permalinks; never invent URLs. Group by underlying
-problem and preserve per-lane rates. Keep the meeting document concise: use
-representative primary build/log links there and deliver the collector's
-exhaustive `evidence.md` as a **separate evidence appendix**. Do not copy hundreds
-of audit links into the meeting narrative or invent a public appendix URL.
-Use confirmed/likely/unknown confidence and distinguish observations from causes.
-Do not include tool transcripts, local draft paths, or approval dialogue.
+The final document follows the original flake-stats outline, **grouped by lane**:
+
+- Start with `overall ( ∑=<total>, 100.00% )`, using the actual source values.
+- Keep each selected lane's exact name, TestGrid link, count, percentage, and
+  original descending order. Do not replace this with tables or a global
+  findings catalogue.
+- Under each lane, add only a short investigation note where needed and concise
+  tracker bullets, for example `existing: [console flood #19659](<tracker-url>)`.
+- Prefer the exact posted evidence-comment permalink to a generic issue link.
+  Use `new` only for verified issues created as part of this review; otherwise
+  use `existing`, `proposed`, or a brief `unresolved` note as appropriate.
+- Repeat a shared tracker's pointer under every affected lane, without creating
+  duplicate issues/comments. The global consolidation in step 4 still applies.
+- A single representative build link may accompany an unresolved cluster when
+  there is no suitable tracker. Do not dump full build lists or error excerpts
+  into the meeting note.
+
+Evidence and detailed reasoning belong in the approved issue bodies/comments,
+not the meeting document. No separate evidence attachment, methodology section,
+summary table, per-test rate table, or general limitations appendix is needed.
+Keep meaningful uncertainty or missing coverage to one short line under the
+affected lane. Include a rate/count only when it helps explain that lane's note.
+Do not copy illustrative counts, "every run" claims, suspected causes, or human
+attributions without verification. Return only the filled compact Markdown;
+collector data and unpublished drafts stay internal unless explicitly requested.
 
 If the user declines all writes, still provide the document with accurate
 "not published" dispositions. If investigation is blocked, return an explicitly

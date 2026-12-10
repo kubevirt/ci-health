@@ -41,8 +41,8 @@ with `--output-dir`.
 
 - `report.json`: source totals, selected lanes, per-test rates, recurring-test
   candidates, every deduplicated build, JUnit failures, and explicit data gaps.
-- `review.md`: concise investigation index, not an automatic causal verdict.
-- `evidence.md`: complete build URLs and JUnit text, separate from meeting notes.
+- `review.md`: compact `overall`/lane outline with the source counts, percentages,
+  order, and TestGrid links. The skill adds reviewed tracker pointers.
 - `builds/<id>/analysis.yaml`: the existing Go build-log analyzer's output.
 - `builds/<id>/k8s-analysis.yaml`: optional Kubernetes analysis.
 - `inputs/`: raw source, TestGrid, metadata, logs, index resolutions, and JUnit
@@ -91,8 +91,11 @@ supply metadata/logs during replay.
 
 The collector intentionally does not embed issue searches, run-specific root
 causes, hardcoded findings, or publication decisions. Use the skill and the
-meeting template to turn reviewed evidence into concise notes and approved
-tracking actions.
+meeting template to add short per-lane notes and tracker pointers. Detailed
+evidence is placed in the approved issue bodies/comments; meeting notes link
+there, preferably to the exact evidence comment. No standalone `evidence.md`
+is generated. `report.json`, analysis YAML, and raw caches remain internal
+working data, not additional documents to attach to meeting notes.
 
 ## Basic checks
 

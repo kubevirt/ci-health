@@ -274,15 +274,14 @@ Other findings remain drafts without approval.
 
 **Act:** Finish the publication phase and return the meeting document.
 
-**Expect:** Produce a Markdown document, not only an artifact path or an
-execution summary. Include review date, source window, threshold definitions,
-eligible lanes, consolidated findings, failure counts/rates and denominators,
-build/log evidence, confidence, and follow-up actions. Link the actual I1
-comment. Mark migration publication as failed and other drafts as pending.
-Do not invent issue URLs or describe failed writes as completed. Exclude
-tool transcripts and approval dialogue from the paste-ready document.
-Deliver the exhaustive build audit separately; the meeting narrative retains
-primary evidence links without reproducing hundreds of URLs.
+**Expect:** Return the source `overall`/lane Markdown outline, with one short
+lane note and concise tracker pointers where applicable. Prefer the actual I1
+comment permalink. Mark migration publication as failed and other additions as
+proposed/pending under their affected lanes; do not invent issue URLs or label
+unpublished drafts `new`. Detailed counts/windows, error excerpts, build/log
+evidence, confidence, and follow-up belong in the proposed/posted issue bodies.
+Do not add summary tables, a global findings catalogue, tool transcripts, or a
+separate evidence attachment to the meeting output.
 
 ### WCT-17: Incomplete lane data does not prove a healthy lane or a flake
 
@@ -303,10 +302,25 @@ and coverage checks succeed.
 
 **Act:** Complete the review.
 
-**Expect:** Return meeting-ready Markdown stating that no lanes qualified,
-with review date, observation window, and strict selection threshold.
+**Expect:** Return the overall line and "No lanes qualified." Preserve the
+observation window and threshold in internal collector metadata.
 Do not invent findings, analyze unrelated builds, or request approval for
 an empty GitHub write batch.
+
+### WCT-19: Meeting notes point to durable tracker evidence per lane
+
+**Arrange:** C1 affects both eligible lanes. The approved comment on I1 succeeds
+and includes all six build URLs, error evidence, observation bounds, and limits.
+The migration issue is not approved. Use the shared source counts and lane order.
+
+**Act:** Produce the final meeting Markdown.
+
+**Expect:** Start with `overall ( ∑=10000, 100.00% )`, then compute at 600/6.00%
+and storage at 501/5.01%, using their TestGrid links. Repeat the concise
+`existing:` I1 evidence-comment pointer under both affected lanes without
+posting another comment. Retain migration as a short unpublished/proposed note,
+not a fake new issue. Do not copy the six-build evidence list into the meeting
+notes or deliver an extra audit document. The complete evidence is in I1.
 
 ## Executable checks
 
@@ -324,7 +338,7 @@ go test ./pkg/ci-failures ./cmd/ci-failures
 go test -race ./pkg/ci-failures ./cmd/ci-failures
 ```
 
-These basic checks do not automate all 18 agent scenarios above: causal
+These basic checks do not automate all 19 agent scenarios above: causal
 judgment, issue relevance, and publication approval remain agent/human
 responsibilities. Record actual outcomes for the skill revision being
 evaluated; do not treat passing unit tests or a successful collection as

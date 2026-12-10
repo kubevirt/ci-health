@@ -183,10 +183,11 @@ run-specific Python.
 
 Searches for tracking issues for every finding and prepares either an issue or
 a comment. **Publication requires explicit approval of the proposed batch.**
-After approved writes, saves and returns a meeting-ready Markdown document with
-findings, rates/counts, build evidence, actual issue/comment permalinks, and
-incomplete or unpublished items. The exhaustive build audit is delivered as
-a separate appendix, not hundreds of links in the meeting narrative.
+After approved writes, saves and returns the original `overall`/lane Markdown
+outline annotated with brief lane notes and tracker pointers. Detailed evidence
+goes into the approved issue bodies/comments, not another meeting attachment.
+Prefer the exact posted evidence-comment link. Dry-run additions remain
+explicitly proposed rather than being labeled newly created.
 
 **Input:** No URL. Requires writable `ci-health` and `project-infra` checkouts,
 Go for source generation, installed `ci-failures`, and authenticated `gh`.
