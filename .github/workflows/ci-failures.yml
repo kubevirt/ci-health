@@ -9,7 +9,7 @@ on:
 jobs:
   summary-update:
     runs-on: ubuntu-latest
-    container: docker.io/golang:1.26
+    container: docker.io/golang:1.27
     steps:
       - uses: actions/checkout@v2
         with:

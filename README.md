@@ -207,7 +207,7 @@ Triggers when `results.json` changes on `main`. Generates per-SIG HTML failure r
 
 ### Requirements
 
-* Go v1.26+
+* Go v1.27+
 * A GitHub token with `public_repo` permission (required for `stats`, `batch`, and `html-report`; not needed for `ci-failures`)
 
 ### stats command
