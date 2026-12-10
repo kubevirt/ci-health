@@ -207,7 +207,7 @@ var _ = Describe("main", func() {
 			listener, err := net.Listen("tcp", "127.0.0.1:0")
 			Expect(err).ToNot(HaveOccurred())
 			addr := listener.Addr().String()
-			listener.Close()
+			Expect(listener.Close()).To(Succeed())
 
 			attempt := 0
 			getFunc := func(url string) (*http.Response, error) {

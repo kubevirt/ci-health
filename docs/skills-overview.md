@@ -5,8 +5,8 @@ Skills in `.claude/skills/` provide CI failure analysis, flake detection, and PR
 ## CLI Installation and Setup
 
 The diagnostic skills use the installed `ci-failures` Go CLI, not `go run`
-on every invocation. Install Go 1.26 or newer; this checkout declares Go
-1.26.0 and selects toolchain go1.26.4. Go may download the selected toolchain
+on every invocation. Install Go 1.27 or newer; this checkout declares Go
+1.27.0 and selects toolchain go1.27.5. Go may download the selected toolchain
 automatically when toolchain switching is enabled.
 
 Install from a local ci-health checkout. If you do not already have one,
