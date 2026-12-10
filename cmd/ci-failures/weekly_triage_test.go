@@ -28,7 +28,7 @@ func TestWeeklyTriageCommandWritesOfflineEmptyReview(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(string(raw), "No lanes qualified") || !strings.Contains(string(raw), "No issues/comments were posted") {
+	if string(raw) != "overall ( ∑=0, 0.00% )\n\nNo lanes qualified.\n" {
 		t.Fatalf("empty review is missing scope/outcome: %s", raw)
 	}
 }

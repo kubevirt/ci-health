@@ -383,9 +383,11 @@ go run ./cmd/ci-failures --session-id weekly-review-1 weekly-triage --dry-run
 ```
 
 The default window is the previous 14 UTC daily reports. Add `--with-k8s` for
-Kubernetes analysis of completed failed builds. The command writes structured
-evidence, an investigation index, and a separate exhaustive audit; root-cause
-and issue-matching judgments remain with the agent. See
+Kubernetes analysis of completed failed builds. The command keeps structured
+evidence internal and writes a compact lane outline. The skill adds tracker
+pointers; detailed findings go into approved issues/comments, not an additional
+meeting attachment. Root-cause and issue-matching judgments remain with the
+agent. See
 [weekly triage collection and offline replay](docs/weekly-triage.md).
 
 #### change-relevance

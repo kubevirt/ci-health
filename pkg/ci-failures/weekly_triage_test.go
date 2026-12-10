@@ -16,6 +16,46 @@ import (
 	"time"
 )
 
+func TestWeeklyTriageWritesCompactLaneOutlineWithoutEvidenceDocument(t *testing.T) {
+	root := t.TempDir()
+	result := &WeeklyTriageResult{
+		Mode: "read-only", TotalFailures: 795, SelectedFailures: 249,
+		WindowStart: time.Date(2026, 11, 25, 0, 0, 0, 0, time.UTC),
+		WindowEnd:   time.Date(2026, 12, 9, 0, 0, 0, 0, time.UTC),
+		Lanes: []WeeklyLane{
+			{Name: "periodic-compute", URL: "https://testgrid.k8s.io/kubevirt-periodics#periodic-compute", Failures: 206, Share: float64(206) * 100 / 795},
+			{Name: "pull-operator", URL: "https://testgrid.k8s.io/kubevirt-presubmits#pull-operator", Failures: 43, Share: float64(43) * 100 / 795},
+		},
+		Builds: []*WeeklyBuild{{
+			ID: "123", Result: "FAILURE",
+			Failures: []WeeklyJUnitFailure{{Name: "test", Text: "raw-log-evidence"}},
+		}},
+	}
+	if err := WriteWeeklyTriage(root, result); err != nil {
+		t.Fatal(err)
+	}
+	raw, err := os.ReadFile(filepath.Join(root, "review.md"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := "overall ( ∑=795, 100.00% )\n\n" +
+		"- [periodic-compute](https://testgrid.k8s.io/kubevirt-periodics#periodic-compute) ( ∑=206, 25.91% )\n" +
+		"- [pull-operator](https://testgrid.k8s.io/kubevirt-presubmits#pull-operator) ( ∑=43, 5.41% )\n"
+	if string(raw) != want {
+		t.Errorf("compact outline:\ngot:\n%s\nwant:\n%s", raw, want)
+	}
+	if _, err := os.Stat(filepath.Join(root, "evidence.md")); !os.IsNotExist(err) {
+		t.Errorf("separate evidence document must not be generated; stat error = %v", err)
+	}
+	data, err := os.ReadFile(filepath.Join(root, "report.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(data), "raw-log-evidence") {
+		t.Error("internal JSON lost the evidence needed for approved issue bodies/comments")
+	}
+}
+
 func TestWeeklyTriageOfflineReconcilesOpaqueLanesAndAbortedJUnit(t *testing.T) {
 	options := weeklyFixture(t)
 	result, err := RunWeeklyTriage(context.Background(), options)
@@ -156,7 +196,7 @@ func TestWeeklyCacheUsesReadOnlyRequestsAndOfflineNeverFetches(t *testing.T) {
 	}
 }
 
-func TestWeeklyJUnitHandlesNestedSuitesErrorsAndUntrustedMarkdown(t *testing.T) {
+func TestWeeklyJUnitHandlesNestedSuitesAndErrors(t *testing.T) {
 	raw := []byte(`<testsuites><testsuite><testsuite>
 <testcase name="a [QUARANTINE] test"><failure message="assertion">expected failed</failure><error>cleanup</error></testcase>
 <testcase name="passing"/>
@@ -170,21 +210,20 @@ func TestWeeklyJUnitHandlesNestedSuitesErrorsAndUntrustedMarkdown(t *testing.T) 
 			t.Errorf("invalid JUnit accepted: %q", raw)
 		}
 	}
+}
+
+func TestWeeklyLaneOutlineEscapesNamesAndMarksIncompleteInvestigation(t *testing.T) {
 	result := &WeeklyTriageResult{
-		WindowEnd: time.Date(2026, 12, 9, 0, 0, 0, 0, time.UTC),
-		Builds: []*WeeklyBuild{{
-			ID: "123", URL: "https://example.invalid/build/123", Result: "ABORTED",
-			Failures: []WeeklyJUnitFailure{{Name: "<script>bad</script>", Text: "```\nunsafe fence"}},
+		TotalFailures: 1,
+		Lanes: []WeeklyLane{{
+			Name: "<script>bad</script>", URL: "https://example.invalid", Failures: 1, Share: 100,
+			Error: "raw collector details",
 		}},
 	}
-	review, evidence := renderWeeklyTriage(result)
-	if !strings.Contains(review, "No lanes qualified") ||
-		strings.Contains(evidence, "<script>") || !strings.Contains(evidence, "&lt;script&gt;") ||
-		!strings.Contains(evidence, "````text") || !strings.Contains(evidence, "Excluded") {
-		t.Fatalf("unsafe or misleading Markdown:\n%s\n%s", review, evidence)
-	}
-	if table := weeklyTable([]string{"A", "B"}, [][]string{{"long", "x"}}); !strings.Contains(table, "| long | x |") {
-		t.Errorf("unexpected table: %s", table)
+	out := renderWeeklyTriage(result)
+	if strings.Contains(out, "<script>") || !strings.Contains(out, "&lt;script&gt;") ||
+		!strings.Contains(out, "investigation incomplete") || strings.Contains(out, "raw collector details") {
+		t.Fatalf("unsafe or excessively detailed outline:\n%s", out)
 	}
 }
 
