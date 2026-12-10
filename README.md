@@ -12,6 +12,7 @@ based on Prow.
 * [Commands](#commands) and [local execution](#local-execution)
 * [Automation and workflows](#automation--workflows)
 * [CI analysis skills and CLI setup](docs/skills-overview.md)
+* [Weekly triage collection and offline replay](docs/weekly-triage.md)
 
 ## Definitions
 
@@ -371,6 +372,23 @@ Flags:
 * `--days`: analysis window in days (default 14).
 * `--filter-lane-regex`: regex for lanes to exclude (default `.*-root$`).
 * `--concurrency`: parallel testgrid fetches (default 6).
+
+#### weekly-triage
+
+Collect the weekly review's full source/TestGrid inventory, rates, build logs,
+and JUnit without publishing to GitHub:
+
+```bash
+go run ./cmd/ci-failures --session-id weekly-review-1 weekly-triage --dry-run
+```
+
+The default window is the previous 14 UTC daily reports. Add `--with-k8s` for
+Kubernetes analysis of completed failed builds. The command keeps structured
+evidence internal and writes a compact lane outline. The skill adds tracker
+pointers; detailed findings go into approved issues/comments, not an additional
+meeting attachment. Root-cause and issue-matching judgments remain with the
+agent. See
+[weekly triage collection and offline replay](docs/weekly-triage.md).
 
 #### change-relevance
 
