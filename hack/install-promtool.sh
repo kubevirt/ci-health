@@ -3,7 +3,7 @@
 set -eu
 
 destination=${1:?usage: install-promtool.sh DESTINATION_DIRECTORY}
-version=3.5.0
+version=3.5.5
 platform="$(uname -s | tr '[:upper:]' '[:lower:]')"
 case "$(uname -m)" in
     x86_64) arch=amd64 ;;
@@ -11,10 +11,10 @@ case "$(uname -m)" in
     *) echo "unsupported architecture" >&2; exit 1 ;;
 esac
 case "$platform-$arch" in
-    linux-amd64) checksum=e811827af26d822afb09a4f28314f61b618b12cff5369835a67f674d8b46f39a ;;
-    linux-arm64) checksum=173389cc42bf09c4e6e54cb53fa07a5a835d7c261e14775d2183181d6e385d1c ;;
-    darwin-amd64) checksum=5856d0c306e7d852d9a79788b20acb630501b3fab120b69f5317d6b0732dea57 ;;
-    darwin-arm64) checksum=c17bc2c992f0b5515eebe2b4ccd626214f8e309a0fe6ec40ed13c42ec13d05fb ;;
+    linux-amd64) checksum=64d0beab873272b861a91df41668bc852c7e2e5b23f75c16059fb15b5630c577 ;;
+    linux-arm64) checksum=b4676dba3271deea2a92a3e85ac31cde67be707fdff54c5dbf48c9f2ecac5085 ;;
+    darwin-amd64) checksum=f6c86defa025de8e5fd79bcf45a098b193aaca60164564d4cae897032c9943be ;;
+    darwin-arm64) checksum=20543aaa193abfa8ecaa71a980f264f541bfffd138892edc9edc039afb17b812 ;;
     *) echo "unsupported platform: $platform" >&2; exit 1 ;;
 esac
 

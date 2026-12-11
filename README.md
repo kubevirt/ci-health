@@ -168,13 +168,14 @@ go build ./...
 golangci-lint run ./...
 ```
 
-The cost query tests require **promtool 3.5.0** (from Prometheus), installed by
+The cost query tests require **promtool 3.5.5** (from Prometheus), installed by
 the script above with pinned archive checksums. The installer requires `curl`,
 `tar`, and `sha256sum` (or `shasum` on macOS), and supports Linux and macOS on
 amd64 and arm64. CI installs the same version before running the tests. Once
 installed, `go test ./pkg/cost -run TestCostPromQL -v` needs no network access,
 cluster, or credentials; a missing tool fails the tests instead of skipping
-validation.
+validation. The suite runs local rule fixtures; it does not start a Prometheus
+server or connect to a running one.
 
 These tests capture all six actual HTTP query strings from `GetClusterCapacity`
 and `GetJobMetrics`, then use Prometheus's parser and engine through
