@@ -19,7 +19,7 @@
 ## per day [⬆](#top)
 
 
-### 2026-12-11 (1x / 33.33%)
+### 2026-12-11 (1x / 50.00%)
 
 
 #### external (1x / 100.00%)
@@ -90,7 +90,7 @@ make: *** [Makefile:202: cluster-sync] Error 125
 <hr/>
 </details>
 
-### 2026-12-10 (1x / 33.33%)
+### 2026-12-10 (1x / 50.00%)
 
 
 #### external (1x / 100.00%)
@@ -147,164 +147,15 @@ make: *** [Makefile:202: cluster-sync] Error 125
 <hr/>
 </details>
 
-### 2026-12-05 (1x / 33.33%)
-
-
-#### needs-investigation (1x / 100.00%)
-
-<details>
-<summary> no matching pattern (1x / 100.00%) </summary>
-
-<hr/>
-
-**1x**: _2026-12-05 03:41:23 &#43;0000 UTC_: <code>03:50:03: Error during deploy: deploying images: Patch &#34;http://localhost:43129/v2/kubevirt/alpine-ext-kernel-boot-demo/blobs/uploads/86b4a9cf-9d92-4179-9eb8-0d8bd1f5472d?_state=i19Vq3Lo56r08A2I6lIRPIYcUNbdG1v4D6bs0f04Lvx7Ik5hbWUiOiJrdWJldmlydC9hbHBpbmUtZXh0LWtlcm5lbC1ib290LWRlbW8iLCJVVUlEIjoiODZiNGE5Y2YtOWQ5Mi00MTc5LTllYjgtMGQ4YmQxZjU0NzJkIiwiT2Zmc2V0IjowLCJTdGFydGVkQXQiOiIyMDI2LTEyLTA1VDAzOjUwOjAyLjM0NjAxMzIyNloifQ%3D%3D&#34;: readfrom tcp 127.0.0.1:57388-&gt;127.0.0.1:43129: unexpected EOF</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19814/pull-kubevirt-e2e-k8s-1.37-sig-compute-migrations/2129058384819785728#1:build-log.txt%3A1562)
-<details>
-<summary>all...</summary>
-
-* _2026-12-05 03:41:23 &#43;0000 UTC_: <code>03:50:03: Error during deploy: deploying images: Patch &#34;http://localhost:43129/v2/kubevirt/alpine-ext-kernel-boot-demo/blobs/uploads/86b4a9cf-9d92-4179-9eb8-0d8bd1f5472d?_state=i19Vq3Lo56r08A2I6lIRPIYcUNbdG1v4D6bs0f04Lvx7Ik5hbWUiOiJrdWJldmlydC9hbHBpbmUtZXh0LWtlcm5lbC1ib290LWRlbW8iLCJVVUlEIjoiODZiNGE5Y2YtOWQ5Mi00MTc5LTllYjgtMGQ4YmQxZjU0NzJkIiwiT2Zmc2V0IjowLCJTdGFydGVkQXQiOiIyMDI2LTEyLTA1VDAzOjUwOjAyLjM0NjAxMzIyNloifQ%3D%3D&#34;: readfrom tcp 127.0.0.1:57388-&gt;127.0.0.1:43129: unexpected EOF</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19814/pull-kubevirt-e2e-k8s-1.37-sig-compute-migrations/2129058384819785728#1:build-log.txt%3A1562)
-
-
-<details>
-<summary>secondary evidence</summary>
-
-
-* <strong>diagnostic</strong>: <code>03:41:59: I1205 03:41:59.904411    1938 request.go:1502] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19814/pull-kubevirt-e2e-k8s-1.37-sig-compute-migrations/2129058384819785728#1:build-log.txt%3A667)
-
-<details><summary>context</summary>
-<pre>03:41:58: [control-plane-check] kube-scheduler is healthy after 8.962942ms
-03:41:58: [control-plane-check] kube-controller-manager is healthy after 10.281151ms
-03:41:59: I1205 03:41:59.423344    1938 wait.go:283] kube-apiserver check failed at https://192.168.66.101:6443/livez: forbidden: User &#34;kubernetes-admin&#34; cannot get path &#34;/livez&#34;: rbac: RBAC: clusterrole.rbac.authorization.k8s.io &#34;cluster-admin&#34; not found
-03:41:59: I1205 03:41:59.904411    1938 request.go:1502] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;
-03:41:59: I1205 03:41:59.904478    1938 wait.go:283] kube-apiserver check failed at https://192.168.66.101:6443/livez: an error on the server (&#34;[&#43;]ping ok\n[&#43;]log ok\n[&#43;]loopback-serving-certificate ok\n[&#43;]etcd ok\n[&#43;]poststarthook/start-apiserver-admission-initializer ok\n[&#43;]poststarthook/generic-apiserver-start-informers ok\n[&#43;]poststarthook/priority-and-fairness-config-consumer ok\n[&#43;]poststarthook/priority-and-fairness-filter ok\n[&#43;]poststarthook/storage-object-count-tracker-hook ok\n[&#43;]poststarthook/start-apiextensions-informers ok\n[&#43;]poststarthook/start-apiextensions-controllers ok\n[&#43;]poststarthook/crd-informer-synced ok\n[&#43;]poststarthook/start-system-namespaces-controller ok\n[&#43;]poststarthook/peer-endpoint-reconciler-controller ok\n[&#43;]poststarthook/start-cluster-authentication-info-controller ok\n[&#43;]poststarthook/start-kube-apiserver-identity-lease-controller ok\n[&#43;]poststarthook/start-kube-apiserver-identity-lease-garbage-collector ok\n[&#43;]poststarthook/storage-readiness ok\n[&#43;]poststarthook/start-legacy-token-tracking-controller ok\n[&#43;]poststarthook/start-service-ip-repair-controllers ok\n[-]poststarthook/rbac/bootstrap-roles failed: reason withheld\n[&#43;]poststarthook/scheduling/bootstrap-system-priority-classes ok\n[&#43;]poststarthook/priority-and-fairness-config-producer ok\n[&#43;]poststarthook/bootstrap-controller ok\n[&#43;]poststarthook/start-kubernetes-service-cidr-controller ok\n[&#43;]poststarthook/aggregator-reload-proxy-client-cert ok\n[&#43;]poststarthook/start-kube-aggregator-informers ok\n[&#43;]poststarthook/apiservice-status-local-available-controller ok\n[&#43;]poststarthook/apiservice-status-remote-available-controller ok\n[&#43;]poststarthook/apiservice-registration-controller ok\n[&#43;]poststarthook/apiservice-discovery-controller ok\n[&#43;]poststarthook/kube-apiserver-autoregistration ok\n[&#43;]autoregister-completion ok\n[&#43;]poststarthook/apiservice-openapi-controller ok\n[&#43;]poststarthook/apiservice-openapiv3-controller ok\nlivez check failed&#34;) has prevented the request from succeeding
-03:42:00: [control-plane-check] kube-apiserver is healthy after 1.502885479s
-03:42:00: [upload-config] Storing the configuration used in ConfigMap &#34;kubeadm-config&#34; in the &#34;kube-system&#34; Namespace</pre>
-</details>
-
-
-
-* <strong>secondary</strong>: <code>make: *** [Makefile:202: cluster-sync] Error 1</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19814/pull-kubevirt-e2e-k8s-1.37-sig-compute-migrations/2129058384819785728#1:build-log.txt%3A1564)
-
-<details><summary>context</summary>
-<pre>03:49:53: INFO: Running command line: bazel-bin/push-alpine-ext-kernel-boot-demo.exe &lt;args omitted&gt;
-03:50:03: Error during deploy: deploying images: Patch &#34;http://localhost:43129/v2/kubevirt/alpine-ext-kernel-boot-demo/blobs/uploads/86b4a9cf-9d92-4179-9eb8-0d8bd1f5472d?_state=i19Vq3Lo56r08A2I6lIRPIYcUNbdG1v4D6bs0f04Lvx7Ik5hbWUiOiJrdWJldmlydC9hbHBpbmUtZXh0LWtlcm5lbC1ib290LWRlbW8iLCJVVUlEIjoiODZiNGE5Y2YtOWQ5Mi00MTc5LTllYjgtMGQ4YmQxZjU0NzJkIiwiT2Zmc2V0IjowLCJTdGFydGVkQXQiOiIyMDI2LTEyLTA1VDAzOjUwOjAyLjM0NjAxMzIyNloifQ%3D%3D&#34;: readfrom tcp 127.0.0.1:57388-&gt;127.0.0.1:43129: unexpected EOF
-03:50:05: &#43; rm -f /tmp/kubevirt.deploy.jUBb
-make: *** [Makefile:202: cluster-sync] Error 1
-&#43; ret=2
-&#43; check_for_panics
-&#43; set &#43;x</pre>
-</details>
-
-
-
-* <strong>cleanup</strong>: <code>make: *** [Makefile:190: cluster-down] Error 1</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19814/pull-kubevirt-e2e-k8s-1.37-sig-compute-migrations/2129058384819785728#1:build-log.txt%3A1573)
-
-<details><summary>context</summary>
-<pre>./kubevirtci/cluster-up/down.sh
-03:50:06: selecting podman as container runtime
-03:50:47: Error response from daemon: volume pull-kubevirt-e2e-k8s-1.37-sig-compute-migrations is being used by the following container(s): 3b310f0b5b8b0025a05348227c3e6adf8b0bb5ac91e186002f82819b24ba8378: volume is being used
-make: *** [Makefile:190: cluster-down] Error 1
-&#43; true
-&#43; exit 2
-&#43; EXIT_VALUE=2</pre>
-</details>
-
-
-</details>
-
-
-
-</details>
-
-<hr/>
-</details>
-
 <a id="per-error-category"></a>
 
 ## per error category [⬆](#top)
 
 
-### needs-investigation (1x / 33.33%)
+### external (2x / 100.00%)
 
 <details>
-<summary> no matching pattern (1x / 33.33%) </summary>
-
-<hr/>
-
-**1x**: _2026-12-05 03:41:23 &#43;0000 UTC_: <code>03:50:03: Error during deploy: deploying images: Patch &#34;http://localhost:43129/v2/kubevirt/alpine-ext-kernel-boot-demo/blobs/uploads/86b4a9cf-9d92-4179-9eb8-0d8bd1f5472d?_state=i19Vq3Lo56r08A2I6lIRPIYcUNbdG1v4D6bs0f04Lvx7Ik5hbWUiOiJrdWJldmlydC9hbHBpbmUtZXh0LWtlcm5lbC1ib290LWRlbW8iLCJVVUlEIjoiODZiNGE5Y2YtOWQ5Mi00MTc5LTllYjgtMGQ4YmQxZjU0NzJkIiwiT2Zmc2V0IjowLCJTdGFydGVkQXQiOiIyMDI2LTEyLTA1VDAzOjUwOjAyLjM0NjAxMzIyNloifQ%3D%3D&#34;: readfrom tcp 127.0.0.1:57388-&gt;127.0.0.1:43129: unexpected EOF</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19814/pull-kubevirt-e2e-k8s-1.37-sig-compute-migrations/2129058384819785728#1:build-log.txt%3A1562)
-<details>
-<summary>all...</summary>
-
-* _2026-12-05 03:41:23 &#43;0000 UTC_: <code>03:50:03: Error during deploy: deploying images: Patch &#34;http://localhost:43129/v2/kubevirt/alpine-ext-kernel-boot-demo/blobs/uploads/86b4a9cf-9d92-4179-9eb8-0d8bd1f5472d?_state=i19Vq3Lo56r08A2I6lIRPIYcUNbdG1v4D6bs0f04Lvx7Ik5hbWUiOiJrdWJldmlydC9hbHBpbmUtZXh0LWtlcm5lbC1ib290LWRlbW8iLCJVVUlEIjoiODZiNGE5Y2YtOWQ5Mi00MTc5LTllYjgtMGQ4YmQxZjU0NzJkIiwiT2Zmc2V0IjowLCJTdGFydGVkQXQiOiIyMDI2LTEyLTA1VDAzOjUwOjAyLjM0NjAxMzIyNloifQ%3D%3D&#34;: readfrom tcp 127.0.0.1:57388-&gt;127.0.0.1:43129: unexpected EOF</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19814/pull-kubevirt-e2e-k8s-1.37-sig-compute-migrations/2129058384819785728#1:build-log.txt%3A1562)
-<details><summary>context</summary>
-<pre>03:49:53: INFO: 17 processes: 4 remote cache hit, 13 internal.
-03:49:53: INFO: Build completed successfully, 17 total actions
-03:49:53: INFO: Running command line: bazel-bin/push-alpine-ext-kernel-boot-demo.exe &lt;args omitted&gt;
-03:50:03: Error during deploy: deploying images: Patch &#34;http://localhost:43129/v2/kubevirt/alpine-ext-kernel-boot-demo/blobs/uploads/86b4a9cf-9d92-4179-9eb8-0d8bd1f5472d?_state=i19Vq3Lo56r08A2I6lIRPIYcUNbdG1v4D6bs0f04Lvx7Ik5hbWUiOiJrdWJldmlydC9hbHBpbmUtZXh0LWtlcm5lbC1ib290LWRlbW8iLCJVVUlEIjoiODZiNGE5Y2YtOWQ5Mi00MTc5LTllYjgtMGQ4YmQxZjU0NzJkIiwiT2Zmc2V0IjowLCJTdGFydGVkQXQiOiIyMDI2LTEyLTA1VDAzOjUwOjAyLjM0NjAxMzIyNloifQ%3D%3D&#34;: readfrom tcp 127.0.0.1:57388-&gt;127.0.0.1:43129: unexpected EOF
-03:50:05: &#43; rm -f /tmp/kubevirt.deploy.jUBb
-make: *** [Makefile:202: cluster-sync] Error 1
-&#43; ret=2</pre>
-</details>
-
-
-
-<details>
-<summary>secondary evidence</summary>
-
-
-* <strong>diagnostic</strong>: <code>03:41:59: I1205 03:41:59.904411    1938 request.go:1502] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19814/pull-kubevirt-e2e-k8s-1.37-sig-compute-migrations/2129058384819785728#1:build-log.txt%3A667)
-
-<details><summary>context</summary>
-<pre>03:41:58: [control-plane-check] kube-scheduler is healthy after 8.962942ms
-03:41:58: [control-plane-check] kube-controller-manager is healthy after 10.281151ms
-03:41:59: I1205 03:41:59.423344    1938 wait.go:283] kube-apiserver check failed at https://192.168.66.101:6443/livez: forbidden: User &#34;kubernetes-admin&#34; cannot get path &#34;/livez&#34;: rbac: RBAC: clusterrole.rbac.authorization.k8s.io &#34;cluster-admin&#34; not found
-03:41:59: I1205 03:41:59.904411    1938 request.go:1502] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;
-03:41:59: I1205 03:41:59.904478    1938 wait.go:283] kube-apiserver check failed at https://192.168.66.101:6443/livez: an error on the server (&#34;[&#43;]ping ok\n[&#43;]log ok\n[&#43;]loopback-serving-certificate ok\n[&#43;]etcd ok\n[&#43;]poststarthook/start-apiserver-admission-initializer ok\n[&#43;]poststarthook/generic-apiserver-start-informers ok\n[&#43;]poststarthook/priority-and-fairness-config-consumer ok\n[&#43;]poststarthook/priority-and-fairness-filter ok\n[&#43;]poststarthook/storage-object-count-tracker-hook ok\n[&#43;]poststarthook/start-apiextensions-informers ok\n[&#43;]poststarthook/start-apiextensions-controllers ok\n[&#43;]poststarthook/crd-informer-synced ok\n[&#43;]poststarthook/start-system-namespaces-controller ok\n[&#43;]poststarthook/peer-endpoint-reconciler-controller ok\n[&#43;]poststarthook/start-cluster-authentication-info-controller ok\n[&#43;]poststarthook/start-kube-apiserver-identity-lease-controller ok\n[&#43;]poststarthook/start-kube-apiserver-identity-lease-garbage-collector ok\n[&#43;]poststarthook/storage-readiness ok\n[&#43;]poststarthook/start-legacy-token-tracking-controller ok\n[&#43;]poststarthook/start-service-ip-repair-controllers ok\n[-]poststarthook/rbac/bootstrap-roles failed: reason withheld\n[&#43;]poststarthook/scheduling/bootstrap-system-priority-classes ok\n[&#43;]poststarthook/priority-and-fairness-config-producer ok\n[&#43;]poststarthook/bootstrap-controller ok\n[&#43;]poststarthook/start-kubernetes-service-cidr-controller ok\n[&#43;]poststarthook/aggregator-reload-proxy-client-cert ok\n[&#43;]poststarthook/start-kube-aggregator-informers ok\n[&#43;]poststarthook/apiservice-status-local-available-controller ok\n[&#43;]poststarthook/apiservice-status-remote-available-controller ok\n[&#43;]poststarthook/apiservice-registration-controller ok\n[&#43;]poststarthook/apiservice-discovery-controller ok\n[&#43;]poststarthook/kube-apiserver-autoregistration ok\n[&#43;]autoregister-completion ok\n[&#43;]poststarthook/apiservice-openapi-controller ok\n[&#43;]poststarthook/apiservice-openapiv3-controller ok\nlivez check failed&#34;) has prevented the request from succeeding
-03:42:00: [control-plane-check] kube-apiserver is healthy after 1.502885479s
-03:42:00: [upload-config] Storing the configuration used in ConfigMap &#34;kubeadm-config&#34; in the &#34;kube-system&#34; Namespace</pre>
-</details>
-
-
-
-* <strong>secondary</strong>: <code>make: *** [Makefile:202: cluster-sync] Error 1</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19814/pull-kubevirt-e2e-k8s-1.37-sig-compute-migrations/2129058384819785728#1:build-log.txt%3A1564)
-
-<details><summary>context</summary>
-<pre>03:49:53: INFO: Running command line: bazel-bin/push-alpine-ext-kernel-boot-demo.exe &lt;args omitted&gt;
-03:50:03: Error during deploy: deploying images: Patch &#34;http://localhost:43129/v2/kubevirt/alpine-ext-kernel-boot-demo/blobs/uploads/86b4a9cf-9d92-4179-9eb8-0d8bd1f5472d?_state=i19Vq3Lo56r08A2I6lIRPIYcUNbdG1v4D6bs0f04Lvx7Ik5hbWUiOiJrdWJldmlydC9hbHBpbmUtZXh0LWtlcm5lbC1ib290LWRlbW8iLCJVVUlEIjoiODZiNGE5Y2YtOWQ5Mi00MTc5LTllYjgtMGQ4YmQxZjU0NzJkIiwiT2Zmc2V0IjowLCJTdGFydGVkQXQiOiIyMDI2LTEyLTA1VDAzOjUwOjAyLjM0NjAxMzIyNloifQ%3D%3D&#34;: readfrom tcp 127.0.0.1:57388-&gt;127.0.0.1:43129: unexpected EOF
-03:50:05: &#43; rm -f /tmp/kubevirt.deploy.jUBb
-make: *** [Makefile:202: cluster-sync] Error 1
-&#43; ret=2
-&#43; check_for_panics
-&#43; set &#43;x</pre>
-</details>
-
-
-
-* <strong>cleanup</strong>: <code>make: *** [Makefile:190: cluster-down] Error 1</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19814/pull-kubevirt-e2e-k8s-1.37-sig-compute-migrations/2129058384819785728#1:build-log.txt%3A1573)
-
-<details><summary>context</summary>
-<pre>./kubevirtci/cluster-up/down.sh
-03:50:06: selecting podman as container runtime
-03:50:47: Error response from daemon: volume pull-kubevirt-e2e-k8s-1.37-sig-compute-migrations is being used by the following container(s): 3b310f0b5b8b0025a05348227c3e6adf8b0bb5ac91e186002f82819b24ba8378: volume is being used
-make: *** [Makefile:190: cluster-down] Error 1
-&#43; true
-&#43; exit 2
-&#43; EXIT_VALUE=2</pre>
-</details>
-
-
-</details>
-
-
-
-</details>
-
-<hr/>
-</details>
-
-### external (2x / 66.67%)
-
-<details>
-<summary> container image pull failure (2x / 66.67%) </summary>
+<summary> container image pull failure (2x / 100.00%) </summary>
 
 <hr/>
 
@@ -440,81 +291,13 @@ make: *** [Makefile:202: cluster-sync] Error 125
 ## per branch [⬆](#top)
 
 
-### main (3x / 100.00%)
+### main (2x / 100.00%)
 
 
-#### needs-investigation (1x / 33.33%)
-
-<details>
-<summary> no matching pattern (1x / 33.33%) </summary>
-
-<hr/>
-
-**1x**: _2026-12-05 03:41:23 &#43;0000 UTC_: <code>03:50:03: Error during deploy: deploying images: Patch &#34;http://localhost:43129/v2/kubevirt/alpine-ext-kernel-boot-demo/blobs/uploads/86b4a9cf-9d92-4179-9eb8-0d8bd1f5472d?_state=i19Vq3Lo56r08A2I6lIRPIYcUNbdG1v4D6bs0f04Lvx7Ik5hbWUiOiJrdWJldmlydC9hbHBpbmUtZXh0LWtlcm5lbC1ib290LWRlbW8iLCJVVUlEIjoiODZiNGE5Y2YtOWQ5Mi00MTc5LTllYjgtMGQ4YmQxZjU0NzJkIiwiT2Zmc2V0IjowLCJTdGFydGVkQXQiOiIyMDI2LTEyLTA1VDAzOjUwOjAyLjM0NjAxMzIyNloifQ%3D%3D&#34;: readfrom tcp 127.0.0.1:57388-&gt;127.0.0.1:43129: unexpected EOF</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19814/pull-kubevirt-e2e-k8s-1.37-sig-compute-migrations/2129058384819785728#1:build-log.txt%3A1562)
-<details>
-<summary>all...</summary>
-
-* _2026-12-05 03:41:23 &#43;0000 UTC_: <code>03:50:03: Error during deploy: deploying images: Patch &#34;http://localhost:43129/v2/kubevirt/alpine-ext-kernel-boot-demo/blobs/uploads/86b4a9cf-9d92-4179-9eb8-0d8bd1f5472d?_state=i19Vq3Lo56r08A2I6lIRPIYcUNbdG1v4D6bs0f04Lvx7Ik5hbWUiOiJrdWJldmlydC9hbHBpbmUtZXh0LWtlcm5lbC1ib290LWRlbW8iLCJVVUlEIjoiODZiNGE5Y2YtOWQ5Mi00MTc5LTllYjgtMGQ4YmQxZjU0NzJkIiwiT2Zmc2V0IjowLCJTdGFydGVkQXQiOiIyMDI2LTEyLTA1VDAzOjUwOjAyLjM0NjAxMzIyNloifQ%3D%3D&#34;: readfrom tcp 127.0.0.1:57388-&gt;127.0.0.1:43129: unexpected EOF</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19814/pull-kubevirt-e2e-k8s-1.37-sig-compute-migrations/2129058384819785728#1:build-log.txt%3A1562)
-
+#### external (2x / 100.00%)
 
 <details>
-<summary>secondary evidence</summary>
-
-
-* <strong>diagnostic</strong>: <code>03:41:59: I1205 03:41:59.904411    1938 request.go:1502] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19814/pull-kubevirt-e2e-k8s-1.37-sig-compute-migrations/2129058384819785728#1:build-log.txt%3A667)
-
-<details><summary>context</summary>
-<pre>03:41:58: [control-plane-check] kube-scheduler is healthy after 8.962942ms
-03:41:58: [control-plane-check] kube-controller-manager is healthy after 10.281151ms
-03:41:59: I1205 03:41:59.423344    1938 wait.go:283] kube-apiserver check failed at https://192.168.66.101:6443/livez: forbidden: User &#34;kubernetes-admin&#34; cannot get path &#34;/livez&#34;: rbac: RBAC: clusterrole.rbac.authorization.k8s.io &#34;cluster-admin&#34; not found
-03:41:59: I1205 03:41:59.904411    1938 request.go:1502] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;
-03:41:59: I1205 03:41:59.904478    1938 wait.go:283] kube-apiserver check failed at https://192.168.66.101:6443/livez: an error on the server (&#34;[&#43;]ping ok\n[&#43;]log ok\n[&#43;]loopback-serving-certificate ok\n[&#43;]etcd ok\n[&#43;]poststarthook/start-apiserver-admission-initializer ok\n[&#43;]poststarthook/generic-apiserver-start-informers ok\n[&#43;]poststarthook/priority-and-fairness-config-consumer ok\n[&#43;]poststarthook/priority-and-fairness-filter ok\n[&#43;]poststarthook/storage-object-count-tracker-hook ok\n[&#43;]poststarthook/start-apiextensions-informers ok\n[&#43;]poststarthook/start-apiextensions-controllers ok\n[&#43;]poststarthook/crd-informer-synced ok\n[&#43;]poststarthook/start-system-namespaces-controller ok\n[&#43;]poststarthook/peer-endpoint-reconciler-controller ok\n[&#43;]poststarthook/start-cluster-authentication-info-controller ok\n[&#43;]poststarthook/start-kube-apiserver-identity-lease-controller ok\n[&#43;]poststarthook/start-kube-apiserver-identity-lease-garbage-collector ok\n[&#43;]poststarthook/storage-readiness ok\n[&#43;]poststarthook/start-legacy-token-tracking-controller ok\n[&#43;]poststarthook/start-service-ip-repair-controllers ok\n[-]poststarthook/rbac/bootstrap-roles failed: reason withheld\n[&#43;]poststarthook/scheduling/bootstrap-system-priority-classes ok\n[&#43;]poststarthook/priority-and-fairness-config-producer ok\n[&#43;]poststarthook/bootstrap-controller ok\n[&#43;]poststarthook/start-kubernetes-service-cidr-controller ok\n[&#43;]poststarthook/aggregator-reload-proxy-client-cert ok\n[&#43;]poststarthook/start-kube-aggregator-informers ok\n[&#43;]poststarthook/apiservice-status-local-available-controller ok\n[&#43;]poststarthook/apiservice-status-remote-available-controller ok\n[&#43;]poststarthook/apiservice-registration-controller ok\n[&#43;]poststarthook/apiservice-discovery-controller ok\n[&#43;]poststarthook/kube-apiserver-autoregistration ok\n[&#43;]autoregister-completion ok\n[&#43;]poststarthook/apiservice-openapi-controller ok\n[&#43;]poststarthook/apiservice-openapiv3-controller ok\nlivez check failed&#34;) has prevented the request from succeeding
-03:42:00: [control-plane-check] kube-apiserver is healthy after 1.502885479s
-03:42:00: [upload-config] Storing the configuration used in ConfigMap &#34;kubeadm-config&#34; in the &#34;kube-system&#34; Namespace</pre>
-</details>
-
-
-
-* <strong>secondary</strong>: <code>make: *** [Makefile:202: cluster-sync] Error 1</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19814/pull-kubevirt-e2e-k8s-1.37-sig-compute-migrations/2129058384819785728#1:build-log.txt%3A1564)
-
-<details><summary>context</summary>
-<pre>03:49:53: INFO: Running command line: bazel-bin/push-alpine-ext-kernel-boot-demo.exe &lt;args omitted&gt;
-03:50:03: Error during deploy: deploying images: Patch &#34;http://localhost:43129/v2/kubevirt/alpine-ext-kernel-boot-demo/blobs/uploads/86b4a9cf-9d92-4179-9eb8-0d8bd1f5472d?_state=i19Vq3Lo56r08A2I6lIRPIYcUNbdG1v4D6bs0f04Lvx7Ik5hbWUiOiJrdWJldmlydC9hbHBpbmUtZXh0LWtlcm5lbC1ib290LWRlbW8iLCJVVUlEIjoiODZiNGE5Y2YtOWQ5Mi00MTc5LTllYjgtMGQ4YmQxZjU0NzJkIiwiT2Zmc2V0IjowLCJTdGFydGVkQXQiOiIyMDI2LTEyLTA1VDAzOjUwOjAyLjM0NjAxMzIyNloifQ%3D%3D&#34;: readfrom tcp 127.0.0.1:57388-&gt;127.0.0.1:43129: unexpected EOF
-03:50:05: &#43; rm -f /tmp/kubevirt.deploy.jUBb
-make: *** [Makefile:202: cluster-sync] Error 1
-&#43; ret=2
-&#43; check_for_panics
-&#43; set &#43;x</pre>
-</details>
-
-
-
-* <strong>cleanup</strong>: <code>make: *** [Makefile:190: cluster-down] Error 1</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19814/pull-kubevirt-e2e-k8s-1.37-sig-compute-migrations/2129058384819785728#1:build-log.txt%3A1573)
-
-<details><summary>context</summary>
-<pre>./kubevirtci/cluster-up/down.sh
-03:50:06: selecting podman as container runtime
-03:50:47: Error response from daemon: volume pull-kubevirt-e2e-k8s-1.37-sig-compute-migrations is being used by the following container(s): 3b310f0b5b8b0025a05348227c3e6adf8b0bb5ac91e186002f82819b24ba8378: volume is being used
-make: *** [Makefile:190: cluster-down] Error 1
-&#43; true
-&#43; exit 2
-&#43; EXIT_VALUE=2</pre>
-</details>
-
-
-</details>
-
-
-
-</details>
-
-<hr/>
-</details>
-
-#### external (2x / 66.67%)
-
-<details>
-<summary> container image pull failure (2x / 66.67%) </summary>
+<summary> container image pull failure (2x / 100.00%) </summary>
 
 <hr/>
 
@@ -630,13 +413,13 @@ make: *** [Makefile:202: cluster-sync] Error 125
 ## per SIG [⬆](#top)
 
 
-### sig-compute (3x / 100.00%)
+### sig-compute (2x / 100.00%)
 
 
-#### external (2x / 66.67%)
+#### external (2x / 100.00%)
 
 <details>
-<summary> container image pull failure (2x / 66.67%) </summary>
+<summary> container image pull failure (2x / 100.00%) </summary>
 
 <hr/>
 
@@ -747,72 +530,4 @@ make: *** [Makefile:202: cluster-sync] Error 125
 <hr/>
 </details>
 
-#### needs-investigation (1x / 33.33%)
-
-<details>
-<summary> no matching pattern (1x / 33.33%) </summary>
-
-<hr/>
-
-**1x**: _2026-12-05 03:41:23 &#43;0000 UTC_: <code>03:50:03: Error during deploy: deploying images: Patch &#34;http://localhost:43129/v2/kubevirt/alpine-ext-kernel-boot-demo/blobs/uploads/86b4a9cf-9d92-4179-9eb8-0d8bd1f5472d?_state=i19Vq3Lo56r08A2I6lIRPIYcUNbdG1v4D6bs0f04Lvx7Ik5hbWUiOiJrdWJldmlydC9hbHBpbmUtZXh0LWtlcm5lbC1ib290LWRlbW8iLCJVVUlEIjoiODZiNGE5Y2YtOWQ5Mi00MTc5LTllYjgtMGQ4YmQxZjU0NzJkIiwiT2Zmc2V0IjowLCJTdGFydGVkQXQiOiIyMDI2LTEyLTA1VDAzOjUwOjAyLjM0NjAxMzIyNloifQ%3D%3D&#34;: readfrom tcp 127.0.0.1:57388-&gt;127.0.0.1:43129: unexpected EOF</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19814/pull-kubevirt-e2e-k8s-1.37-sig-compute-migrations/2129058384819785728#1:build-log.txt%3A1562)
-<details>
-<summary>all...</summary>
-
-* _2026-12-05 03:41:23 &#43;0000 UTC_: <code>03:50:03: Error during deploy: deploying images: Patch &#34;http://localhost:43129/v2/kubevirt/alpine-ext-kernel-boot-demo/blobs/uploads/86b4a9cf-9d92-4179-9eb8-0d8bd1f5472d?_state=i19Vq3Lo56r08A2I6lIRPIYcUNbdG1v4D6bs0f04Lvx7Ik5hbWUiOiJrdWJldmlydC9hbHBpbmUtZXh0LWtlcm5lbC1ib290LWRlbW8iLCJVVUlEIjoiODZiNGE5Y2YtOWQ5Mi00MTc5LTllYjgtMGQ4YmQxZjU0NzJkIiwiT2Zmc2V0IjowLCJTdGFydGVkQXQiOiIyMDI2LTEyLTA1VDAzOjUwOjAyLjM0NjAxMzIyNloifQ%3D%3D&#34;: readfrom tcp 127.0.0.1:57388-&gt;127.0.0.1:43129: unexpected EOF</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19814/pull-kubevirt-e2e-k8s-1.37-sig-compute-migrations/2129058384819785728#1:build-log.txt%3A1562)
-
-
-<details>
-<summary>secondary evidence</summary>
-
-
-* <strong>diagnostic</strong>: <code>03:41:59: I1205 03:41:59.904411    1938 request.go:1502] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19814/pull-kubevirt-e2e-k8s-1.37-sig-compute-migrations/2129058384819785728#1:build-log.txt%3A667)
-
-<details><summary>context</summary>
-<pre>03:41:58: [control-plane-check] kube-scheduler is healthy after 8.962942ms
-03:41:58: [control-plane-check] kube-controller-manager is healthy after 10.281151ms
-03:41:59: I1205 03:41:59.423344    1938 wait.go:283] kube-apiserver check failed at https://192.168.66.101:6443/livez: forbidden: User &#34;kubernetes-admin&#34; cannot get path &#34;/livez&#34;: rbac: RBAC: clusterrole.rbac.authorization.k8s.io &#34;cluster-admin&#34; not found
-03:41:59: I1205 03:41:59.904411    1938 request.go:1502] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;
-03:41:59: I1205 03:41:59.904478    1938 wait.go:283] kube-apiserver check failed at https://192.168.66.101:6443/livez: an error on the server (&#34;[&#43;]ping ok\n[&#43;]log ok\n[&#43;]loopback-serving-certificate ok\n[&#43;]etcd ok\n[&#43;]poststarthook/start-apiserver-admission-initializer ok\n[&#43;]poststarthook/generic-apiserver-start-informers ok\n[&#43;]poststarthook/priority-and-fairness-config-consumer ok\n[&#43;]poststarthook/priority-and-fairness-filter ok\n[&#43;]poststarthook/storage-object-count-tracker-hook ok\n[&#43;]poststarthook/start-apiextensions-informers ok\n[&#43;]poststarthook/start-apiextensions-controllers ok\n[&#43;]poststarthook/crd-informer-synced ok\n[&#43;]poststarthook/start-system-namespaces-controller ok\n[&#43;]poststarthook/peer-endpoint-reconciler-controller ok\n[&#43;]poststarthook/start-cluster-authentication-info-controller ok\n[&#43;]poststarthook/start-kube-apiserver-identity-lease-controller ok\n[&#43;]poststarthook/start-kube-apiserver-identity-lease-garbage-collector ok\n[&#43;]poststarthook/storage-readiness ok\n[&#43;]poststarthook/start-legacy-token-tracking-controller ok\n[&#43;]poststarthook/start-service-ip-repair-controllers ok\n[-]poststarthook/rbac/bootstrap-roles failed: reason withheld\n[&#43;]poststarthook/scheduling/bootstrap-system-priority-classes ok\n[&#43;]poststarthook/priority-and-fairness-config-producer ok\n[&#43;]poststarthook/bootstrap-controller ok\n[&#43;]poststarthook/start-kubernetes-service-cidr-controller ok\n[&#43;]poststarthook/aggregator-reload-proxy-client-cert ok\n[&#43;]poststarthook/start-kube-aggregator-informers ok\n[&#43;]poststarthook/apiservice-status-local-available-controller ok\n[&#43;]poststarthook/apiservice-status-remote-available-controller ok\n[&#43;]poststarthook/apiservice-registration-controller ok\n[&#43;]poststarthook/apiservice-discovery-controller ok\n[&#43;]poststarthook/kube-apiserver-autoregistration ok\n[&#43;]autoregister-completion ok\n[&#43;]poststarthook/apiservice-openapi-controller ok\n[&#43;]poststarthook/apiservice-openapiv3-controller ok\nlivez check failed&#34;) has prevented the request from succeeding
-03:42:00: [control-plane-check] kube-apiserver is healthy after 1.502885479s
-03:42:00: [upload-config] Storing the configuration used in ConfigMap &#34;kubeadm-config&#34; in the &#34;kube-system&#34; Namespace</pre>
-</details>
-
-
-
-* <strong>secondary</strong>: <code>make: *** [Makefile:202: cluster-sync] Error 1</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19814/pull-kubevirt-e2e-k8s-1.37-sig-compute-migrations/2129058384819785728#1:build-log.txt%3A1564)
-
-<details><summary>context</summary>
-<pre>03:49:53: INFO: Running command line: bazel-bin/push-alpine-ext-kernel-boot-demo.exe &lt;args omitted&gt;
-03:50:03: Error during deploy: deploying images: Patch &#34;http://localhost:43129/v2/kubevirt/alpine-ext-kernel-boot-demo/blobs/uploads/86b4a9cf-9d92-4179-9eb8-0d8bd1f5472d?_state=i19Vq3Lo56r08A2I6lIRPIYcUNbdG1v4D6bs0f04Lvx7Ik5hbWUiOiJrdWJldmlydC9hbHBpbmUtZXh0LWtlcm5lbC1ib290LWRlbW8iLCJVVUlEIjoiODZiNGE5Y2YtOWQ5Mi00MTc5LTllYjgtMGQ4YmQxZjU0NzJkIiwiT2Zmc2V0IjowLCJTdGFydGVkQXQiOiIyMDI2LTEyLTA1VDAzOjUwOjAyLjM0NjAxMzIyNloifQ%3D%3D&#34;: readfrom tcp 127.0.0.1:57388-&gt;127.0.0.1:43129: unexpected EOF
-03:50:05: &#43; rm -f /tmp/kubevirt.deploy.jUBb
-make: *** [Makefile:202: cluster-sync] Error 1
-&#43; ret=2
-&#43; check_for_panics
-&#43; set &#43;x</pre>
-</details>
-
-
-
-* <strong>cleanup</strong>: <code>make: *** [Makefile:190: cluster-down] Error 1</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19814/pull-kubevirt-e2e-k8s-1.37-sig-compute-migrations/2129058384819785728#1:build-log.txt%3A1573)
-
-<details><summary>context</summary>
-<pre>./kubevirtci/cluster-up/down.sh
-03:50:06: selecting podman as container runtime
-03:50:47: Error response from daemon: volume pull-kubevirt-e2e-k8s-1.37-sig-compute-migrations is being used by the following container(s): 3b310f0b5b8b0025a05348227c3e6adf8b0bb5ac91e186002f82819b24ba8378: volume is being used
-make: *** [Makefile:190: cluster-down] Error 1
-&#43; true
-&#43; exit 2
-&#43; EXIT_VALUE=2</pre>
-</details>
-
-
-</details>
-
-
-
-</details>
-
-<hr/>
-</details>
-
-Last updated: 2026-12-12 03:13:04
+Last updated: 2026-12-12 06:12:27
