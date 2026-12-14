@@ -19,7 +19,7 @@
 ## per day [⬆](#top)
 
 
-### 2026-12-13 (1x / 33.33%)
+### 2026-12-13 (1x / 25.00%)
 
 
 #### internal (1x / 100.00%)
@@ -76,7 +76,7 @@ make: *** [Makefile:187: cluster-up] Error 1
 <hr/>
 </details>
 
-### 2026-12-11 (1x / 33.33%)
+### 2026-12-11 (1x / 25.00%)
 
 
 #### external (1x / 100.00%)
@@ -147,13 +147,59 @@ make: *** [Makefile:202: cluster-sync] Error 125
 <hr/>
 </details>
 
-### 2026-12-10 (1x / 33.33%)
+### 2026-12-10 (2x / 50.00%)
 
 
-#### external (1x / 100.00%)
+#### external (2x / 100.00%)
 
 <details>
-<summary> container image pull failure (1x / 100.00%) </summary>
+<summary> container image pull failure (2x / 100.00%) </summary>
+
+<hr/>
+
+**1x**: _2026-12-10 13:02:07 &#43;0000 UTC_: <code>13:05:57: Error: unable to copy from source docker://quay.io/kubevirt/builder-cs10:2611241251-d915219750: copying system image from manifest list: writing blob: storing blob to file &#34;/var/tmp/container_images_storage2189905114/3&#34;: happened during read: unexpected EOF (while reconnecting: Get &#34;https://cdn01.quay.io/quayio-production-s3/sha256/2a/2a65a4bd230faff3025e902aae4d8ace9056a1805ff6d15e2a09c9ef95c76d15?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIATAAF2YHTO35RHSCY%2F20261210%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261210T130545Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=21ce2aa1ffd97e887a73c0f86e0dc7dc8880276da31aabce7cb9712fafb7a262&amp;region=us-east-1&amp;namespace=kubevirt&amp;repo_name=builder-cs10&amp;akamai_signature=exp=1796908845~hmac=a7a6f234bd6fed0474cccc575fefe2d739efdd65e97a2c59beb45836c0ede2cd&#34;: EOF)</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19665/pull-kubevirt-e2e-k8s-1.37-sig-storage/2131009110651441152#1:build-log.txt%3A1072)
+<details>
+<summary>all...</summary>
+
+* _2026-12-10 13:02:07 &#43;0000 UTC_: <code>13:05:57: Error: unable to copy from source docker://quay.io/kubevirt/builder-cs10:2611241251-d915219750: copying system image from manifest list: writing blob: storing blob to file &#34;/var/tmp/container_images_storage2189905114/3&#34;: happened during read: unexpected EOF (while reconnecting: Get &#34;https://cdn01.quay.io/quayio-production-s3/sha256/2a/2a65a4bd230faff3025e902aae4d8ace9056a1805ff6d15e2a09c9ef95c76d15?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIATAAF2YHTO35RHSCY%2F20261210%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261210T130545Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=21ce2aa1ffd97e887a73c0f86e0dc7dc8880276da31aabce7cb9712fafb7a262&amp;region=us-east-1&amp;namespace=kubevirt&amp;repo_name=builder-cs10&amp;akamai_signature=exp=1796908845~hmac=a7a6f234bd6fed0474cccc575fefe2d739efdd65e97a2c59beb45836c0ede2cd&#34;: EOF)</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19665/pull-kubevirt-e2e-k8s-1.37-sig-storage/2131009110651441152#1:build-log.txt%3A1072)
+
+
+<details>
+<summary>secondary evidence</summary>
+
+
+* <strong>diagnostic</strong>: <code>13:02:44: I1210 13:02:43.956339    1928 request.go:1502] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19665/pull-kubevirt-e2e-k8s-1.37-sig-storage/2131009110651441152#1:build-log.txt%3A624)
+
+<details><summary>context</summary>
+<pre>13:02:43: [control-plane-check] kube-scheduler is healthy after 4.843075ms
+13:02:43: [control-plane-check] kube-controller-manager is healthy after 5.637387ms
+13:02:43: I1210 13:02:43.457060    1928 wait.go:283] kube-apiserver check failed at https://192.168.66.101:6443/livez: forbidden: User &#34;kubernetes-admin&#34; cannot get path &#34;/livez&#34;: rbac: RBAC: clusterrole.rbac.authorization.k8s.io &#34;cluster-admin&#34; not found
+13:02:44: I1210 13:02:43.956339    1928 request.go:1502] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;
+13:02:44: I1210 13:02:43.956397    1928 wait.go:283] kube-apiserver check failed at https://192.168.66.101:6443/livez: an error on the server (&#34;[&#43;]ping ok\n[&#43;]log ok\n[&#43;]loopback-serving-certificate ok\n[&#43;]etcd ok\n[&#43;]poststarthook/start-apiserver-admission-initializer ok\n[&#43;]poststarthook/generic-apiserver-start-informers ok\n[&#43;]poststarthook/priority-and-fairness-config-consumer ok\n[&#43;]poststarthook/priority-and-fairness-filter ok\n[&#43;]poststarthook/storage-object-count-tracker-hook ok\n[&#43;]poststarthook/start-apiextensions-informers ok\n[&#43;]poststarthook/start-apiextensions-controllers ok\n[&#43;]poststarthook/crd-informer-synced ok\n[&#43;]poststarthook/start-system-namespaces-controller ok\n[&#43;]poststarthook/peer-endpoint-reconciler-controller ok\n[&#43;]poststarthook/start-cluster-authentication-info-controller ok\n[&#43;]poststarthook/start-kube-apiserver-identity-lease-controller ok\n[&#43;]poststarthook/start-kube-apiserver-identity-lease-garbage-collector ok\n[&#43;]poststarthook/storage-readiness ok\n[&#43;]poststarthook/start-legacy-token-tracking-controller ok\n[&#43;]poststarthook/start-service-ip-repair-controllers ok\n[-]poststarthook/rbac/bootstrap-roles failed: reason withheld\n[&#43;]poststarthook/scheduling/bootstrap-system-priority-classes ok\n[&#43;]poststarthook/priority-and-fairness-config-producer ok\n[&#43;]poststarthook/bootstrap-controller ok\n[&#43;]poststarthook/start-kubernetes-service-cidr-controller ok\n[&#43;]poststarthook/aggregator-reload-proxy-client-cert ok\n[&#43;]poststarthook/start-kube-aggregator-informers ok\n[&#43;]poststarthook/apiservice-status-local-available-controller ok\n[&#43;]poststarthook/apiservice-status-remote-available-controller ok\n[&#43;]poststarthook/apiservice-registration-controller ok\n[&#43;]poststarthook/apiservice-discovery-controller ok\n[&#43;]poststarthook/kube-apiserver-autoregistration ok\n[&#43;]autoregister-completion ok\n[&#43;]poststarthook/apiservice-openapi-controller ok\n[&#43;]poststarthook/apiservice-openapiv3-controller ok\nlivez check failed&#34;) has prevented the request from succeeding
+13:02:44: I1210 13:02:44.457808    1928 uploadconfig.go:109] [upload-config] Uploading the kubeadm ClusterConfiguration to a ConfigMap
+13:02:44: [control-plane-check] kube-apiserver is healthy after 1.504898061s</pre>
+</details>
+
+
+
+* <strong>secondary</strong>: <code>make: *** [Makefile:202: cluster-sync] Error 125</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19665/pull-kubevirt-e2e-k8s-1.37-sig-storage/2131009110651441152#1:build-log.txt%3A1074)
+
+<details><summary>context</summary>
+<pre>13:05:48: Copying blob sha256:5f85de36ee7e99bcdece377493a7a1e22ed3de53a594a882b7aaeddc6bb92d47
+13:05:57: Error: unable to copy from source docker://quay.io/kubevirt/builder-cs10:2611241251-d915219750: copying system image from manifest list: writing blob: storing blob to file &#34;/var/tmp/container_images_storage2189905114/3&#34;: happened during read: unexpected EOF (while reconnecting: Get &#34;https://cdn01.quay.io/quayio-production-s3/sha256/2a/2a65a4bd230faff3025e902aae4d8ace9056a1805ff6d15e2a09c9ef95c76d15?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIATAAF2YHTO35RHSCY%2F20261210%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261210T130545Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=21ce2aa1ffd97e887a73c0f86e0dc7dc8880276da31aabce7cb9712fafb7a262&amp;region=us-east-1&amp;namespace=kubevirt&amp;repo_name=builder-cs10&amp;akamai_signature=exp=1796908845~hmac=a7a6f234bd6fed0474cccc575fefe2d739efdd65e97a2c59beb45836c0ede2cd&#34;: EOF)
+13:05:57: &#43; rm -f /tmp/kubevirt.deploy.Wk4K
+make: *** [Makefile:202: cluster-sync] Error 125
+&#43; ret=2
+&#43; check_for_panics
+&#43; set &#43;x</pre>
+</details>
+
+
+</details>
+
+
+
+</details>
 
 <hr/>
 
@@ -209,10 +255,74 @@ make: *** [Makefile:202: cluster-sync] Error 125
 ## per error category [⬆](#top)
 
 
-### external (2x / 66.67%)
+### internal (1x / 25.00%)
 
 <details>
-<summary> container image pull failure (2x / 66.67%) </summary>
+<summary> VM SSH connection timeout during cluster provisioning (1x / 25.00%) </summary>
+
+<hr/>
+
+**1x**: _2026-12-13 10:14:40 &#43;0000 UTC_: <code>10:28:19: could not establish a connection to the node after a generous timeout: ssh.sh echo VM is up failed</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20305/pull-kubevirt-e2e-k8s-1.37-sig-network/2132056448413208576#1:build-log.txt%3A1710)
+<details>
+<summary>all...</summary>
+
+* _2026-12-13 10:14:40 &#43;0000 UTC_: <code>10:28:19: could not establish a connection to the node after a generous timeout: ssh.sh echo VM is up failed</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20305/pull-kubevirt-e2e-k8s-1.37-sig-network/2132056448413208576#1:build-log.txt%3A1710)
+<details><summary>context</summary>
+<pre>10:27:58: &#43; [[ -n &#39;&#39; ]]
+10:27:58: 
+10:27:58: &#43; wait 94
+10:28:19: could not establish a connection to the node after a generous timeout: ssh.sh echo VM is up failed
+make: *** [Makefile:187: cluster-up] Error 1
+&#43;&#43; collect_debug_logs
+&#43;&#43; local containers</pre>
+</details>
+
+
+
+<details>
+<summary>secondary evidence</summary>
+
+
+* <strong>diagnostic</strong>: <code>10:16:47: I1213 10:16:47.051480    1988 request.go:1502] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20305/pull-kubevirt-e2e-k8s-1.37-sig-network/2132056448413208576#1:build-log.txt%3A657)
+
+<details><summary>context</summary>
+<pre>10:16:46: [control-plane-check] kube-scheduler is healthy after 4.991774ms
+10:16:46: [control-plane-check] kube-controller-manager is healthy after 5.320329ms
+10:16:46: I1213 10:16:46.555301    1988 wait.go:283] kube-apiserver check failed at https://192.168.66.101:6443/livez: forbidden: User &#34;kubernetes-admin&#34; cannot get path &#34;/livez&#34;: rbac: RBAC: clusterrole.rbac.authorization.k8s.io &#34;cluster-admin&#34; not found
+10:16:47: I1213 10:16:47.051480    1988 request.go:1502] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;
+10:16:47: I1213 10:16:47.051536    1988 wait.go:283] kube-apiserver check failed at https://192.168.66.101:6443/livez: an error on the server (&#34;[&#43;]ping ok\n[&#43;]log ok\n[&#43;]loopback-serving-certificate ok\n[&#43;]etcd ok\n[&#43;]poststarthook/start-apiserver-admission-initializer ok\n[&#43;]poststarthook/generic-apiserver-start-informers ok\n[&#43;]poststarthook/priority-and-fairness-config-consumer ok\n[&#43;]poststarthook/priority-and-fairness-filter ok\n[&#43;]poststarthook/storage-object-count-tracker-hook ok\n[&#43;]poststarthook/start-apiextensions-informers ok\n[&#43;]poststarthook/start-apiextensions-controllers ok\n[&#43;]poststarthook/crd-informer-synced ok\n[&#43;]poststarthook/start-system-namespaces-controller ok\n[&#43;]poststarthook/peer-endpoint-reconciler-controller ok\n[&#43;]poststarthook/start-cluster-authentication-info-controller ok\n[&#43;]poststarthook/start-kube-apiserver-identity-lease-controller ok\n[&#43;]poststarthook/start-kube-apiserver-identity-lease-garbage-collector ok\n[&#43;]poststarthook/storage-readiness ok\n[&#43;]poststarthook/start-legacy-token-tracking-controller ok\n[&#43;]poststarthook/start-service-ip-repair-controllers ok\n[-]poststarthook/rbac/bootstrap-roles failed: reason withheld\n[&#43;]poststarthook/scheduling/bootstrap-system-priority-classes ok\n[&#43;]poststarthook/priority-and-fairness-config-producer ok\n[&#43;]poststarthook/bootstrap-controller ok\n[&#43;]poststarthook/start-kubernetes-service-cidr-controller ok\n[&#43;]poststarthook/aggregator-reload-proxy-client-cert ok\n[&#43;]poststarthook/start-kube-aggregator-informers ok\n[&#43;]poststarthook/apiservice-status-local-available-controller ok\n[&#43;]poststarthook/apiservice-status-remote-available-controller ok\n[&#43;]poststarthook/apiservice-registration-controller ok\n[&#43;]poststarthook/apiservice-discovery-controller ok\n[&#43;]poststarthook/kube-apiserver-autoregistration ok\n[&#43;]autoregister-completion ok\n[&#43;]poststarthook/apiservice-openapi-controller ok\n[&#43;]poststarthook/apiservice-openapiv3-controller ok\nlivez check failed&#34;) has prevented the request from succeeding
+10:16:47: [control-plane-check] kube-apiserver is healthy after 1.502773601s
+10:16:47: [upload-config] Storing the configuration used in ConfigMap &#34;kubeadm-config&#34; in the &#34;kube-system&#34; Namespace</pre>
+</details>
+
+
+
+* <strong>secondary</strong>: <code>make: *** [Makefile:187: cluster-up] Error 1</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20305/pull-kubevirt-e2e-k8s-1.37-sig-network/2132056448413208576#1:build-log.txt%3A1711)
+
+<details><summary>context</summary>
+<pre>10:27:58: 
+10:27:58: &#43; wait 94
+10:28:19: could not establish a connection to the node after a generous timeout: ssh.sh echo VM is up failed
+make: *** [Makefile:187: cluster-up] Error 1
+&#43;&#43; collect_debug_logs
+&#43;&#43; local containers
+&#43;&#43;&#43; determine_cri_bin</pre>
+</details>
+
+
+</details>
+
+
+
+</details>
+
+<hr/>
+</details>
+
+### external (3x / 75.00%)
+
+<details>
+<summary> container image pull failure (3x / 75.00%) </summary>
 
 <hr/>
 
@@ -286,6 +396,62 @@ make: *** [Makefile:202: cluster-sync] Error 125
 
 <hr/>
 
+**1x**: _2026-12-10 13:02:07 &#43;0000 UTC_: <code>13:05:57: Error: unable to copy from source docker://quay.io/kubevirt/builder-cs10:2611241251-d915219750: copying system image from manifest list: writing blob: storing blob to file &#34;/var/tmp/container_images_storage2189905114/3&#34;: happened during read: unexpected EOF (while reconnecting: Get &#34;https://cdn01.quay.io/quayio-production-s3/sha256/2a/2a65a4bd230faff3025e902aae4d8ace9056a1805ff6d15e2a09c9ef95c76d15?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIATAAF2YHTO35RHSCY%2F20261210%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261210T130545Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=21ce2aa1ffd97e887a73c0f86e0dc7dc8880276da31aabce7cb9712fafb7a262&amp;region=us-east-1&amp;namespace=kubevirt&amp;repo_name=builder-cs10&amp;akamai_signature=exp=1796908845~hmac=a7a6f234bd6fed0474cccc575fefe2d739efdd65e97a2c59beb45836c0ede2cd&#34;: EOF)</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19665/pull-kubevirt-e2e-k8s-1.37-sig-storage/2131009110651441152#1:build-log.txt%3A1072)
+<details>
+<summary>all...</summary>
+
+* _2026-12-10 13:02:07 &#43;0000 UTC_: <code>13:05:57: Error: unable to copy from source docker://quay.io/kubevirt/builder-cs10:2611241251-d915219750: copying system image from manifest list: writing blob: storing blob to file &#34;/var/tmp/container_images_storage2189905114/3&#34;: happened during read: unexpected EOF (while reconnecting: Get &#34;https://cdn01.quay.io/quayio-production-s3/sha256/2a/2a65a4bd230faff3025e902aae4d8ace9056a1805ff6d15e2a09c9ef95c76d15?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIATAAF2YHTO35RHSCY%2F20261210%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261210T130545Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=21ce2aa1ffd97e887a73c0f86e0dc7dc8880276da31aabce7cb9712fafb7a262&amp;region=us-east-1&amp;namespace=kubevirt&amp;repo_name=builder-cs10&amp;akamai_signature=exp=1796908845~hmac=a7a6f234bd6fed0474cccc575fefe2d739efdd65e97a2c59beb45836c0ede2cd&#34;: EOF)</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19665/pull-kubevirt-e2e-k8s-1.37-sig-storage/2131009110651441152#1:build-log.txt%3A1072)
+<details><summary>context</summary>
+<pre>13:05:48: Copying blob sha256:013a87d40f12dde3f11fbbf7080072cd6f000ee8d8eef76af234d750b6f5d29f
+13:05:48: Copying blob sha256:2e71045c36d028769c03a044d0f22947b5dab98579029b682c6b2c66996dc043
+13:05:48: Copying blob sha256:5f85de36ee7e99bcdece377493a7a1e22ed3de53a594a882b7aaeddc6bb92d47
+13:05:57: Error: unable to copy from source docker://quay.io/kubevirt/builder-cs10:2611241251-d915219750: copying system image from manifest list: writing blob: storing blob to file &#34;/var/tmp/container_images_storage2189905114/3&#34;: happened during read: unexpected EOF (while reconnecting: Get &#34;https://cdn01.quay.io/quayio-production-s3/sha256/2a/2a65a4bd230faff3025e902aae4d8ace9056a1805ff6d15e2a09c9ef95c76d15?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIATAAF2YHTO35RHSCY%2F20261210%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261210T130545Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=21ce2aa1ffd97e887a73c0f86e0dc7dc8880276da31aabce7cb9712fafb7a262&amp;region=us-east-1&amp;namespace=kubevirt&amp;repo_name=builder-cs10&amp;akamai_signature=exp=1796908845~hmac=a7a6f234bd6fed0474cccc575fefe2d739efdd65e97a2c59beb45836c0ede2cd&#34;: EOF)
+13:05:57: &#43; rm -f /tmp/kubevirt.deploy.Wk4K
+make: *** [Makefile:202: cluster-sync] Error 125
+&#43; ret=2</pre>
+</details>
+
+
+
+<details>
+<summary>secondary evidence</summary>
+
+
+* <strong>diagnostic</strong>: <code>13:02:44: I1210 13:02:43.956339    1928 request.go:1502] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19665/pull-kubevirt-e2e-k8s-1.37-sig-storage/2131009110651441152#1:build-log.txt%3A624)
+
+<details><summary>context</summary>
+<pre>13:02:43: [control-plane-check] kube-scheduler is healthy after 4.843075ms
+13:02:43: [control-plane-check] kube-controller-manager is healthy after 5.637387ms
+13:02:43: I1210 13:02:43.457060    1928 wait.go:283] kube-apiserver check failed at https://192.168.66.101:6443/livez: forbidden: User &#34;kubernetes-admin&#34; cannot get path &#34;/livez&#34;: rbac: RBAC: clusterrole.rbac.authorization.k8s.io &#34;cluster-admin&#34; not found
+13:02:44: I1210 13:02:43.956339    1928 request.go:1502] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;
+13:02:44: I1210 13:02:43.956397    1928 wait.go:283] kube-apiserver check failed at https://192.168.66.101:6443/livez: an error on the server (&#34;[&#43;]ping ok\n[&#43;]log ok\n[&#43;]loopback-serving-certificate ok\n[&#43;]etcd ok\n[&#43;]poststarthook/start-apiserver-admission-initializer ok\n[&#43;]poststarthook/generic-apiserver-start-informers ok\n[&#43;]poststarthook/priority-and-fairness-config-consumer ok\n[&#43;]poststarthook/priority-and-fairness-filter ok\n[&#43;]poststarthook/storage-object-count-tracker-hook ok\n[&#43;]poststarthook/start-apiextensions-informers ok\n[&#43;]poststarthook/start-apiextensions-controllers ok\n[&#43;]poststarthook/crd-informer-synced ok\n[&#43;]poststarthook/start-system-namespaces-controller ok\n[&#43;]poststarthook/peer-endpoint-reconciler-controller ok\n[&#43;]poststarthook/start-cluster-authentication-info-controller ok\n[&#43;]poststarthook/start-kube-apiserver-identity-lease-controller ok\n[&#43;]poststarthook/start-kube-apiserver-identity-lease-garbage-collector ok\n[&#43;]poststarthook/storage-readiness ok\n[&#43;]poststarthook/start-legacy-token-tracking-controller ok\n[&#43;]poststarthook/start-service-ip-repair-controllers ok\n[-]poststarthook/rbac/bootstrap-roles failed: reason withheld\n[&#43;]poststarthook/scheduling/bootstrap-system-priority-classes ok\n[&#43;]poststarthook/priority-and-fairness-config-producer ok\n[&#43;]poststarthook/bootstrap-controller ok\n[&#43;]poststarthook/start-kubernetes-service-cidr-controller ok\n[&#43;]poststarthook/aggregator-reload-proxy-client-cert ok\n[&#43;]poststarthook/start-kube-aggregator-informers ok\n[&#43;]poststarthook/apiservice-status-local-available-controller ok\n[&#43;]poststarthook/apiservice-status-remote-available-controller ok\n[&#43;]poststarthook/apiservice-registration-controller ok\n[&#43;]poststarthook/apiservice-discovery-controller ok\n[&#43;]poststarthook/kube-apiserver-autoregistration ok\n[&#43;]autoregister-completion ok\n[&#43;]poststarthook/apiservice-openapi-controller ok\n[&#43;]poststarthook/apiservice-openapiv3-controller ok\nlivez check failed&#34;) has prevented the request from succeeding
+13:02:44: I1210 13:02:44.457808    1928 uploadconfig.go:109] [upload-config] Uploading the kubeadm ClusterConfiguration to a ConfigMap
+13:02:44: [control-plane-check] kube-apiserver is healthy after 1.504898061s</pre>
+</details>
+
+
+
+* <strong>secondary</strong>: <code>make: *** [Makefile:202: cluster-sync] Error 125</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19665/pull-kubevirt-e2e-k8s-1.37-sig-storage/2131009110651441152#1:build-log.txt%3A1074)
+
+<details><summary>context</summary>
+<pre>13:05:48: Copying blob sha256:5f85de36ee7e99bcdece377493a7a1e22ed3de53a594a882b7aaeddc6bb92d47
+13:05:57: Error: unable to copy from source docker://quay.io/kubevirt/builder-cs10:2611241251-d915219750: copying system image from manifest list: writing blob: storing blob to file &#34;/var/tmp/container_images_storage2189905114/3&#34;: happened during read: unexpected EOF (while reconnecting: Get &#34;https://cdn01.quay.io/quayio-production-s3/sha256/2a/2a65a4bd230faff3025e902aae4d8ace9056a1805ff6d15e2a09c9ef95c76d15?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIATAAF2YHTO35RHSCY%2F20261210%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261210T130545Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=21ce2aa1ffd97e887a73c0f86e0dc7dc8880276da31aabce7cb9712fafb7a262&amp;region=us-east-1&amp;namespace=kubevirt&amp;repo_name=builder-cs10&amp;akamai_signature=exp=1796908845~hmac=a7a6f234bd6fed0474cccc575fefe2d739efdd65e97a2c59beb45836c0ede2cd&#34;: EOF)
+13:05:57: &#43; rm -f /tmp/kubevirt.deploy.Wk4K
+make: *** [Makefile:202: cluster-sync] Error 125
+&#43; ret=2
+&#43; check_for_panics
+&#43; set &#43;x</pre>
+</details>
+
+
+</details>
+
+
+
+</details>
+
+<hr/>
+
 **1x**: _2026-12-10 09:31:30 &#43;0000 UTC_: <code>09:33:30: Error: unable to copy from source docker://quay.io/kubevirt/builder-cs10:2611241251-d915219750: copying system image from manifest list: writing blob: storing blob to file &#34;/var/tmp/container_images_storage109828694/2&#34;: happened during read: unexpected EOF (while reconnecting: Get &#34;https://cdn01.quay.io/quayio-production-s3/sha256/2a/2a65a4bd230faff3025e902aae4d8ace9056a1805ff6d15e2a09c9ef95c76d15?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIATAAF2YHTO35RHSCY%2F20261210%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261210T093318Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=8ac27b6d94a7e5f969a652a17f1cf8c42d40a0f26122e64f33489176b26d4924&amp;region=us-east-1&amp;namespace=kubevirt&amp;repo_name=builder-cs10&amp;akamai_signature=exp=1796896098~hmac=79f09ea6bf6f4d80ce610f19864df37cb6bd87e88e603d48b56e5fd4147f1ea9&#34;: EOF)</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20133/pull-kubevirt-e2e-k8s-1.37-sig-compute/2130958439080267776#1:build-log.txt%3A935)
 <details>
 <summary>all...</summary>
@@ -343,82 +509,18 @@ make: *** [Makefile:202: cluster-sync] Error 125
 <hr/>
 </details>
 
-### internal (1x / 33.33%)
-
-<details>
-<summary> VM SSH connection timeout during cluster provisioning (1x / 33.33%) </summary>
-
-<hr/>
-
-**1x**: _2026-12-13 10:14:40 &#43;0000 UTC_: <code>10:28:19: could not establish a connection to the node after a generous timeout: ssh.sh echo VM is up failed</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20305/pull-kubevirt-e2e-k8s-1.37-sig-network/2132056448413208576#1:build-log.txt%3A1710)
-<details>
-<summary>all...</summary>
-
-* _2026-12-13 10:14:40 &#43;0000 UTC_: <code>10:28:19: could not establish a connection to the node after a generous timeout: ssh.sh echo VM is up failed</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20305/pull-kubevirt-e2e-k8s-1.37-sig-network/2132056448413208576#1:build-log.txt%3A1710)
-<details><summary>context</summary>
-<pre>10:27:58: &#43; [[ -n &#39;&#39; ]]
-10:27:58: 
-10:27:58: &#43; wait 94
-10:28:19: could not establish a connection to the node after a generous timeout: ssh.sh echo VM is up failed
-make: *** [Makefile:187: cluster-up] Error 1
-&#43;&#43; collect_debug_logs
-&#43;&#43; local containers</pre>
-</details>
-
-
-
-<details>
-<summary>secondary evidence</summary>
-
-
-* <strong>diagnostic</strong>: <code>10:16:47: I1213 10:16:47.051480    1988 request.go:1502] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20305/pull-kubevirt-e2e-k8s-1.37-sig-network/2132056448413208576#1:build-log.txt%3A657)
-
-<details><summary>context</summary>
-<pre>10:16:46: [control-plane-check] kube-scheduler is healthy after 4.991774ms
-10:16:46: [control-plane-check] kube-controller-manager is healthy after 5.320329ms
-10:16:46: I1213 10:16:46.555301    1988 wait.go:283] kube-apiserver check failed at https://192.168.66.101:6443/livez: forbidden: User &#34;kubernetes-admin&#34; cannot get path &#34;/livez&#34;: rbac: RBAC: clusterrole.rbac.authorization.k8s.io &#34;cluster-admin&#34; not found
-10:16:47: I1213 10:16:47.051480    1988 request.go:1502] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;
-10:16:47: I1213 10:16:47.051536    1988 wait.go:283] kube-apiserver check failed at https://192.168.66.101:6443/livez: an error on the server (&#34;[&#43;]ping ok\n[&#43;]log ok\n[&#43;]loopback-serving-certificate ok\n[&#43;]etcd ok\n[&#43;]poststarthook/start-apiserver-admission-initializer ok\n[&#43;]poststarthook/generic-apiserver-start-informers ok\n[&#43;]poststarthook/priority-and-fairness-config-consumer ok\n[&#43;]poststarthook/priority-and-fairness-filter ok\n[&#43;]poststarthook/storage-object-count-tracker-hook ok\n[&#43;]poststarthook/start-apiextensions-informers ok\n[&#43;]poststarthook/start-apiextensions-controllers ok\n[&#43;]poststarthook/crd-informer-synced ok\n[&#43;]poststarthook/start-system-namespaces-controller ok\n[&#43;]poststarthook/peer-endpoint-reconciler-controller ok\n[&#43;]poststarthook/start-cluster-authentication-info-controller ok\n[&#43;]poststarthook/start-kube-apiserver-identity-lease-controller ok\n[&#43;]poststarthook/start-kube-apiserver-identity-lease-garbage-collector ok\n[&#43;]poststarthook/storage-readiness ok\n[&#43;]poststarthook/start-legacy-token-tracking-controller ok\n[&#43;]poststarthook/start-service-ip-repair-controllers ok\n[-]poststarthook/rbac/bootstrap-roles failed: reason withheld\n[&#43;]poststarthook/scheduling/bootstrap-system-priority-classes ok\n[&#43;]poststarthook/priority-and-fairness-config-producer ok\n[&#43;]poststarthook/bootstrap-controller ok\n[&#43;]poststarthook/start-kubernetes-service-cidr-controller ok\n[&#43;]poststarthook/aggregator-reload-proxy-client-cert ok\n[&#43;]poststarthook/start-kube-aggregator-informers ok\n[&#43;]poststarthook/apiservice-status-local-available-controller ok\n[&#43;]poststarthook/apiservice-status-remote-available-controller ok\n[&#43;]poststarthook/apiservice-registration-controller ok\n[&#43;]poststarthook/apiservice-discovery-controller ok\n[&#43;]poststarthook/kube-apiserver-autoregistration ok\n[&#43;]autoregister-completion ok\n[&#43;]poststarthook/apiservice-openapi-controller ok\n[&#43;]poststarthook/apiservice-openapiv3-controller ok\nlivez check failed&#34;) has prevented the request from succeeding
-10:16:47: [control-plane-check] kube-apiserver is healthy after 1.502773601s
-10:16:47: [upload-config] Storing the configuration used in ConfigMap &#34;kubeadm-config&#34; in the &#34;kube-system&#34; Namespace</pre>
-</details>
-
-
-
-* <strong>secondary</strong>: <code>make: *** [Makefile:187: cluster-up] Error 1</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20305/pull-kubevirt-e2e-k8s-1.37-sig-network/2132056448413208576#1:build-log.txt%3A1711)
-
-<details><summary>context</summary>
-<pre>10:27:58: 
-10:27:58: &#43; wait 94
-10:28:19: could not establish a connection to the node after a generous timeout: ssh.sh echo VM is up failed
-make: *** [Makefile:187: cluster-up] Error 1
-&#43;&#43; collect_debug_logs
-&#43;&#43; local containers
-&#43;&#43;&#43; determine_cri_bin</pre>
-</details>
-
-
-</details>
-
-
-
-</details>
-
-<hr/>
-</details>
-
 <a id="per-branch"></a>
 
 ## per branch [⬆](#top)
 
 
-### main (3x / 100.00%)
+### main (4x / 100.00%)
 
 
-#### external (2x / 66.67%)
+#### external (3x / 75.00%)
 
 <details>
-<summary> container image pull failure (2x / 66.67%) </summary>
+<summary> container image pull failure (3x / 75.00%) </summary>
 
 <hr/>
 
@@ -482,6 +584,52 @@ make: *** [Makefile:202: cluster-sync] Error 125
 
 <hr/>
 
+**1x**: _2026-12-10 13:02:07 &#43;0000 UTC_: <code>13:05:57: Error: unable to copy from source docker://quay.io/kubevirt/builder-cs10:2611241251-d915219750: copying system image from manifest list: writing blob: storing blob to file &#34;/var/tmp/container_images_storage2189905114/3&#34;: happened during read: unexpected EOF (while reconnecting: Get &#34;https://cdn01.quay.io/quayio-production-s3/sha256/2a/2a65a4bd230faff3025e902aae4d8ace9056a1805ff6d15e2a09c9ef95c76d15?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIATAAF2YHTO35RHSCY%2F20261210%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261210T130545Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=21ce2aa1ffd97e887a73c0f86e0dc7dc8880276da31aabce7cb9712fafb7a262&amp;region=us-east-1&amp;namespace=kubevirt&amp;repo_name=builder-cs10&amp;akamai_signature=exp=1796908845~hmac=a7a6f234bd6fed0474cccc575fefe2d739efdd65e97a2c59beb45836c0ede2cd&#34;: EOF)</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19665/pull-kubevirt-e2e-k8s-1.37-sig-storage/2131009110651441152#1:build-log.txt%3A1072)
+<details>
+<summary>all...</summary>
+
+* _2026-12-10 13:02:07 &#43;0000 UTC_: <code>13:05:57: Error: unable to copy from source docker://quay.io/kubevirt/builder-cs10:2611241251-d915219750: copying system image from manifest list: writing blob: storing blob to file &#34;/var/tmp/container_images_storage2189905114/3&#34;: happened during read: unexpected EOF (while reconnecting: Get &#34;https://cdn01.quay.io/quayio-production-s3/sha256/2a/2a65a4bd230faff3025e902aae4d8ace9056a1805ff6d15e2a09c9ef95c76d15?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIATAAF2YHTO35RHSCY%2F20261210%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261210T130545Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=21ce2aa1ffd97e887a73c0f86e0dc7dc8880276da31aabce7cb9712fafb7a262&amp;region=us-east-1&amp;namespace=kubevirt&amp;repo_name=builder-cs10&amp;akamai_signature=exp=1796908845~hmac=a7a6f234bd6fed0474cccc575fefe2d739efdd65e97a2c59beb45836c0ede2cd&#34;: EOF)</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19665/pull-kubevirt-e2e-k8s-1.37-sig-storage/2131009110651441152#1:build-log.txt%3A1072)
+
+
+<details>
+<summary>secondary evidence</summary>
+
+
+* <strong>diagnostic</strong>: <code>13:02:44: I1210 13:02:43.956339    1928 request.go:1502] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19665/pull-kubevirt-e2e-k8s-1.37-sig-storage/2131009110651441152#1:build-log.txt%3A624)
+
+<details><summary>context</summary>
+<pre>13:02:43: [control-plane-check] kube-scheduler is healthy after 4.843075ms
+13:02:43: [control-plane-check] kube-controller-manager is healthy after 5.637387ms
+13:02:43: I1210 13:02:43.457060    1928 wait.go:283] kube-apiserver check failed at https://192.168.66.101:6443/livez: forbidden: User &#34;kubernetes-admin&#34; cannot get path &#34;/livez&#34;: rbac: RBAC: clusterrole.rbac.authorization.k8s.io &#34;cluster-admin&#34; not found
+13:02:44: I1210 13:02:43.956339    1928 request.go:1502] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;
+13:02:44: I1210 13:02:43.956397    1928 wait.go:283] kube-apiserver check failed at https://192.168.66.101:6443/livez: an error on the server (&#34;[&#43;]ping ok\n[&#43;]log ok\n[&#43;]loopback-serving-certificate ok\n[&#43;]etcd ok\n[&#43;]poststarthook/start-apiserver-admission-initializer ok\n[&#43;]poststarthook/generic-apiserver-start-informers ok\n[&#43;]poststarthook/priority-and-fairness-config-consumer ok\n[&#43;]poststarthook/priority-and-fairness-filter ok\n[&#43;]poststarthook/storage-object-count-tracker-hook ok\n[&#43;]poststarthook/start-apiextensions-informers ok\n[&#43;]poststarthook/start-apiextensions-controllers ok\n[&#43;]poststarthook/crd-informer-synced ok\n[&#43;]poststarthook/start-system-namespaces-controller ok\n[&#43;]poststarthook/peer-endpoint-reconciler-controller ok\n[&#43;]poststarthook/start-cluster-authentication-info-controller ok\n[&#43;]poststarthook/start-kube-apiserver-identity-lease-controller ok\n[&#43;]poststarthook/start-kube-apiserver-identity-lease-garbage-collector ok\n[&#43;]poststarthook/storage-readiness ok\n[&#43;]poststarthook/start-legacy-token-tracking-controller ok\n[&#43;]poststarthook/start-service-ip-repair-controllers ok\n[-]poststarthook/rbac/bootstrap-roles failed: reason withheld\n[&#43;]poststarthook/scheduling/bootstrap-system-priority-classes ok\n[&#43;]poststarthook/priority-and-fairness-config-producer ok\n[&#43;]poststarthook/bootstrap-controller ok\n[&#43;]poststarthook/start-kubernetes-service-cidr-controller ok\n[&#43;]poststarthook/aggregator-reload-proxy-client-cert ok\n[&#43;]poststarthook/start-kube-aggregator-informers ok\n[&#43;]poststarthook/apiservice-status-local-available-controller ok\n[&#43;]poststarthook/apiservice-status-remote-available-controller ok\n[&#43;]poststarthook/apiservice-registration-controller ok\n[&#43;]poststarthook/apiservice-discovery-controller ok\n[&#43;]poststarthook/kube-apiserver-autoregistration ok\n[&#43;]autoregister-completion ok\n[&#43;]poststarthook/apiservice-openapi-controller ok\n[&#43;]poststarthook/apiservice-openapiv3-controller ok\nlivez check failed&#34;) has prevented the request from succeeding
+13:02:44: I1210 13:02:44.457808    1928 uploadconfig.go:109] [upload-config] Uploading the kubeadm ClusterConfiguration to a ConfigMap
+13:02:44: [control-plane-check] kube-apiserver is healthy after 1.504898061s</pre>
+</details>
+
+
+
+* <strong>secondary</strong>: <code>make: *** [Makefile:202: cluster-sync] Error 125</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19665/pull-kubevirt-e2e-k8s-1.37-sig-storage/2131009110651441152#1:build-log.txt%3A1074)
+
+<details><summary>context</summary>
+<pre>13:05:48: Copying blob sha256:5f85de36ee7e99bcdece377493a7a1e22ed3de53a594a882b7aaeddc6bb92d47
+13:05:57: Error: unable to copy from source docker://quay.io/kubevirt/builder-cs10:2611241251-d915219750: copying system image from manifest list: writing blob: storing blob to file &#34;/var/tmp/container_images_storage2189905114/3&#34;: happened during read: unexpected EOF (while reconnecting: Get &#34;https://cdn01.quay.io/quayio-production-s3/sha256/2a/2a65a4bd230faff3025e902aae4d8ace9056a1805ff6d15e2a09c9ef95c76d15?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIATAAF2YHTO35RHSCY%2F20261210%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261210T130545Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=21ce2aa1ffd97e887a73c0f86e0dc7dc8880276da31aabce7cb9712fafb7a262&amp;region=us-east-1&amp;namespace=kubevirt&amp;repo_name=builder-cs10&amp;akamai_signature=exp=1796908845~hmac=a7a6f234bd6fed0474cccc575fefe2d739efdd65e97a2c59beb45836c0ede2cd&#34;: EOF)
+13:05:57: &#43; rm -f /tmp/kubevirt.deploy.Wk4K
+make: *** [Makefile:202: cluster-sync] Error 125
+&#43; ret=2
+&#43; check_for_panics
+&#43; set &#43;x</pre>
+</details>
+
+
+</details>
+
+
+
+</details>
+
+<hr/>
+
 **1x**: _2026-12-10 09:31:30 &#43;0000 UTC_: <code>09:33:30: Error: unable to copy from source docker://quay.io/kubevirt/builder-cs10:2611241251-d915219750: copying system image from manifest list: writing blob: storing blob to file &#34;/var/tmp/container_images_storage109828694/2&#34;: happened during read: unexpected EOF (while reconnecting: Get &#34;https://cdn01.quay.io/quayio-production-s3/sha256/2a/2a65a4bd230faff3025e902aae4d8ace9056a1805ff6d15e2a09c9ef95c76d15?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIATAAF2YHTO35RHSCY%2F20261210%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261210T093318Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=8ac27b6d94a7e5f969a652a17f1cf8c42d40a0f26122e64f33489176b26d4924&amp;region=us-east-1&amp;namespace=kubevirt&amp;repo_name=builder-cs10&amp;akamai_signature=exp=1796896098~hmac=79f09ea6bf6f4d80ce610f19864df37cb6bd87e88e603d48b56e5fd4147f1ea9&#34;: EOF)</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20133/pull-kubevirt-e2e-k8s-1.37-sig-compute/2130958439080267776#1:build-log.txt%3A935)
 <details>
 <summary>all...</summary>
@@ -529,10 +677,10 @@ make: *** [Makefile:202: cluster-sync] Error 125
 <hr/>
 </details>
 
-#### internal (1x / 33.33%)
+#### internal (1x / 25.00%)
 
 <details>
-<summary> VM SSH connection timeout during cluster provisioning (1x / 33.33%) </summary>
+<summary> VM SSH connection timeout during cluster provisioning (1x / 25.00%) </summary>
 
 <hr/>
 
@@ -588,7 +736,7 @@ make: *** [Makefile:187: cluster-up] Error 1
 ## per SIG [⬆](#top)
 
 
-### sig-network (1x / 33.33%)
+### sig-network (1x / 25.00%)
 
 
 #### internal (1x / 100.00%)
@@ -645,7 +793,7 @@ make: *** [Makefile:187: cluster-up] Error 1
 <hr/>
 </details>
 
-### sig-compute (2x / 66.67%)
+### sig-compute (2x / 50.00%)
 
 
 #### external (2x / 100.00%)
@@ -762,4 +910,61 @@ make: *** [Makefile:202: cluster-sync] Error 125
 <hr/>
 </details>
 
-Last updated: 2026-12-14 00:17:32
+### sig-storage (1x / 25.00%)
+
+
+#### external (1x / 100.00%)
+
+<details>
+<summary> container image pull failure (1x / 100.00%) </summary>
+
+<hr/>
+
+**1x**: _2026-12-10 13:02:07 &#43;0000 UTC_: <code>13:05:57: Error: unable to copy from source docker://quay.io/kubevirt/builder-cs10:2611241251-d915219750: copying system image from manifest list: writing blob: storing blob to file &#34;/var/tmp/container_images_storage2189905114/3&#34;: happened during read: unexpected EOF (while reconnecting: Get &#34;https://cdn01.quay.io/quayio-production-s3/sha256/2a/2a65a4bd230faff3025e902aae4d8ace9056a1805ff6d15e2a09c9ef95c76d15?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIATAAF2YHTO35RHSCY%2F20261210%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261210T130545Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=21ce2aa1ffd97e887a73c0f86e0dc7dc8880276da31aabce7cb9712fafb7a262&amp;region=us-east-1&amp;namespace=kubevirt&amp;repo_name=builder-cs10&amp;akamai_signature=exp=1796908845~hmac=a7a6f234bd6fed0474cccc575fefe2d739efdd65e97a2c59beb45836c0ede2cd&#34;: EOF)</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19665/pull-kubevirt-e2e-k8s-1.37-sig-storage/2131009110651441152#1:build-log.txt%3A1072)
+<details>
+<summary>all...</summary>
+
+* _2026-12-10 13:02:07 &#43;0000 UTC_: <code>13:05:57: Error: unable to copy from source docker://quay.io/kubevirt/builder-cs10:2611241251-d915219750: copying system image from manifest list: writing blob: storing blob to file &#34;/var/tmp/container_images_storage2189905114/3&#34;: happened during read: unexpected EOF (while reconnecting: Get &#34;https://cdn01.quay.io/quayio-production-s3/sha256/2a/2a65a4bd230faff3025e902aae4d8ace9056a1805ff6d15e2a09c9ef95c76d15?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIATAAF2YHTO35RHSCY%2F20261210%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261210T130545Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=21ce2aa1ffd97e887a73c0f86e0dc7dc8880276da31aabce7cb9712fafb7a262&amp;region=us-east-1&amp;namespace=kubevirt&amp;repo_name=builder-cs10&amp;akamai_signature=exp=1796908845~hmac=a7a6f234bd6fed0474cccc575fefe2d739efdd65e97a2c59beb45836c0ede2cd&#34;: EOF)</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19665/pull-kubevirt-e2e-k8s-1.37-sig-storage/2131009110651441152#1:build-log.txt%3A1072)
+
+
+<details>
+<summary>secondary evidence</summary>
+
+
+* <strong>diagnostic</strong>: <code>13:02:44: I1210 13:02:43.956339    1928 request.go:1502] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19665/pull-kubevirt-e2e-k8s-1.37-sig-storage/2131009110651441152#1:build-log.txt%3A624)
+
+<details><summary>context</summary>
+<pre>13:02:43: [control-plane-check] kube-scheduler is healthy after 4.843075ms
+13:02:43: [control-plane-check] kube-controller-manager is healthy after 5.637387ms
+13:02:43: I1210 13:02:43.457060    1928 wait.go:283] kube-apiserver check failed at https://192.168.66.101:6443/livez: forbidden: User &#34;kubernetes-admin&#34; cannot get path &#34;/livez&#34;: rbac: RBAC: clusterrole.rbac.authorization.k8s.io &#34;cluster-admin&#34; not found
+13:02:44: I1210 13:02:43.956339    1928 request.go:1502] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;
+13:02:44: I1210 13:02:43.956397    1928 wait.go:283] kube-apiserver check failed at https://192.168.66.101:6443/livez: an error on the server (&#34;[&#43;]ping ok\n[&#43;]log ok\n[&#43;]loopback-serving-certificate ok\n[&#43;]etcd ok\n[&#43;]poststarthook/start-apiserver-admission-initializer ok\n[&#43;]poststarthook/generic-apiserver-start-informers ok\n[&#43;]poststarthook/priority-and-fairness-config-consumer ok\n[&#43;]poststarthook/priority-and-fairness-filter ok\n[&#43;]poststarthook/storage-object-count-tracker-hook ok\n[&#43;]poststarthook/start-apiextensions-informers ok\n[&#43;]poststarthook/start-apiextensions-controllers ok\n[&#43;]poststarthook/crd-informer-synced ok\n[&#43;]poststarthook/start-system-namespaces-controller ok\n[&#43;]poststarthook/peer-endpoint-reconciler-controller ok\n[&#43;]poststarthook/start-cluster-authentication-info-controller ok\n[&#43;]poststarthook/start-kube-apiserver-identity-lease-controller ok\n[&#43;]poststarthook/start-kube-apiserver-identity-lease-garbage-collector ok\n[&#43;]poststarthook/storage-readiness ok\n[&#43;]poststarthook/start-legacy-token-tracking-controller ok\n[&#43;]poststarthook/start-service-ip-repair-controllers ok\n[-]poststarthook/rbac/bootstrap-roles failed: reason withheld\n[&#43;]poststarthook/scheduling/bootstrap-system-priority-classes ok\n[&#43;]poststarthook/priority-and-fairness-config-producer ok\n[&#43;]poststarthook/bootstrap-controller ok\n[&#43;]poststarthook/start-kubernetes-service-cidr-controller ok\n[&#43;]poststarthook/aggregator-reload-proxy-client-cert ok\n[&#43;]poststarthook/start-kube-aggregator-informers ok\n[&#43;]poststarthook/apiservice-status-local-available-controller ok\n[&#43;]poststarthook/apiservice-status-remote-available-controller ok\n[&#43;]poststarthook/apiservice-registration-controller ok\n[&#43;]poststarthook/apiservice-discovery-controller ok\n[&#43;]poststarthook/kube-apiserver-autoregistration ok\n[&#43;]autoregister-completion ok\n[&#43;]poststarthook/apiservice-openapi-controller ok\n[&#43;]poststarthook/apiservice-openapiv3-controller ok\nlivez check failed&#34;) has prevented the request from succeeding
+13:02:44: I1210 13:02:44.457808    1928 uploadconfig.go:109] [upload-config] Uploading the kubeadm ClusterConfiguration to a ConfigMap
+13:02:44: [control-plane-check] kube-apiserver is healthy after 1.504898061s</pre>
+</details>
+
+
+
+* <strong>secondary</strong>: <code>make: *** [Makefile:202: cluster-sync] Error 125</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19665/pull-kubevirt-e2e-k8s-1.37-sig-storage/2131009110651441152#1:build-log.txt%3A1074)
+
+<details><summary>context</summary>
+<pre>13:05:48: Copying blob sha256:5f85de36ee7e99bcdece377493a7a1e22ed3de53a594a882b7aaeddc6bb92d47
+13:05:57: Error: unable to copy from source docker://quay.io/kubevirt/builder-cs10:2611241251-d915219750: copying system image from manifest list: writing blob: storing blob to file &#34;/var/tmp/container_images_storage2189905114/3&#34;: happened during read: unexpected EOF (while reconnecting: Get &#34;https://cdn01.quay.io/quayio-production-s3/sha256/2a/2a65a4bd230faff3025e902aae4d8ace9056a1805ff6d15e2a09c9ef95c76d15?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIATAAF2YHTO35RHSCY%2F20261210%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261210T130545Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=21ce2aa1ffd97e887a73c0f86e0dc7dc8880276da31aabce7cb9712fafb7a262&amp;region=us-east-1&amp;namespace=kubevirt&amp;repo_name=builder-cs10&amp;akamai_signature=exp=1796908845~hmac=a7a6f234bd6fed0474cccc575fefe2d739efdd65e97a2c59beb45836c0ede2cd&#34;: EOF)
+13:05:57: &#43; rm -f /tmp/kubevirt.deploy.Wk4K
+make: *** [Makefile:202: cluster-sync] Error 125
+&#43; ret=2
+&#43; check_for_panics
+&#43; set &#43;x</pre>
+</details>
+
+
+</details>
+
+
+
+</details>
+
+<hr/>
+</details>
+
+Last updated: 2026-12-14 03:09:38
