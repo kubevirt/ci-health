@@ -125,42 +125,6 @@ make: *** [Makefile:187: cluster-up] Error 1
 #### needs-investigation (3x / 60.00%)
 
 <details>
-<summary> no error snippets (1x / 20.00%) </summary>
-
-<hr/>
-
-**1x**: _2026-12-11 13:01:26 &#43;0000 UTC_:  _(no match in error message grep)_ [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.34-windows2016-1.8/2131372565887717376)
-<details>
-<summary>all...</summary>
-
-* _2026-12-11 13:01:26 &#43;0000 UTC_: [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.34-windows2016-1.8/2131372565887717376)
-
-
-
-
-</details>
-
-<hr/>
-</details>
-<details>
-<summary> no initiating failure identified (1x / 20.00%) </summary>
-
-<hr/>
-
-**1x**: _2026-12-11 13:01:28 &#43;0000 UTC_: <code>15:20:31: I1211 10:20:31.714606    1616 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20318/pull-kubevirt-e2e-k8s-1.34-sig-network-1.9/2131372460283531264#1:build-log.txt%3A782)
-<details>
-<summary>all...</summary>
-
-* _2026-12-11 13:01:28 &#43;0000 UTC_: <code>15:20:31: I1211 10:20:31.714606    1616 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20318/pull-kubevirt-e2e-k8s-1.34-sig-network-1.9/2131372460283531264#1:build-log.txt%3A782)
-
-
-
-
-</details>
-
-<hr/>
-</details>
-<details>
 <summary> no matching pattern (1x / 20.00%) </summary>
 
 <hr/>
@@ -190,6 +154,42 @@ make: *** [Makefile:187: cluster-up] Error 1
 
 
 </details>
+
+
+
+</details>
+
+<hr/>
+</details>
+<details>
+<summary> no error snippets (1x / 20.00%) </summary>
+
+<hr/>
+
+**1x**: _2026-12-11 13:01:26 &#43;0000 UTC_:  _(no match in error message grep)_ [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.34-windows2016-1.8/2131372565887717376)
+<details>
+<summary>all...</summary>
+
+* _2026-12-11 13:01:26 &#43;0000 UTC_: [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.34-windows2016-1.8/2131372565887717376)
+
+
+
+
+</details>
+
+<hr/>
+</details>
+<details>
+<summary> no initiating failure identified (1x / 20.00%) </summary>
+
+<hr/>
+
+**1x**: _2026-12-11 13:01:28 &#43;0000 UTC_: <code>15:20:31: I1211 10:20:31.714606    1616 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20318/pull-kubevirt-e2e-k8s-1.34-sig-network-1.9/2131372460283531264#1:build-log.txt%3A782)
+<details>
+<summary>all...</summary>
+
+* _2026-12-11 13:01:28 &#43;0000 UTC_: <code>15:20:31: I1211 10:20:31.714606    1616 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20318/pull-kubevirt-e2e-k8s-1.34-sig-network-1.9/2131372460283531264#1:build-log.txt%3A782)
+
 
 
 
@@ -445,24 +445,6 @@ make: *** [Makefile:202: cluster-sync] Error 125
 ### needs-investigation (3x / 33.33%)
 
 <details>
-<summary> no error snippets (1x / 11.11%) </summary>
-
-<hr/>
-
-**1x**: _2026-12-11 13:01:26 &#43;0000 UTC_:  _(no match in error message grep)_ [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.34-windows2016-1.8/2131372565887717376)
-<details>
-<summary>all...</summary>
-
-* _2026-12-11 13:01:26 &#43;0000 UTC_: [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.34-windows2016-1.8/2131372565887717376)
-
-
-
-
-</details>
-
-<hr/>
-</details>
-<details>
 <summary> no initiating failure identified (1x / 11.11%) </summary>
 
 <hr/>
@@ -530,6 +512,24 @@ make: *** [Makefile:202: cluster-sync] Error 125
 
 
 </details>
+
+
+
+</details>
+
+<hr/>
+</details>
+<details>
+<summary> no error snippets (1x / 11.11%) </summary>
+
+<hr/>
+
+**1x**: _2026-12-11 13:01:26 &#43;0000 UTC_:  _(no match in error message grep)_ [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.34-windows2016-1.8/2131372565887717376)
+<details>
+<summary>all...</summary>
+
+* _2026-12-11 13:01:26 &#43;0000 UTC_: [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.34-windows2016-1.8/2131372565887717376)
+
 
 
 
@@ -1635,6 +1635,46 @@ make: *** [Makefile:187: cluster-up] Error 1
 ### sig-storage (2x / 22.22%)
 
 
+#### needs-investigation (1x / 50.00%)
+
+<details>
+<summary> no matching pattern (1x / 50.00%) </summary>
+
+<hr/>
+
+**1x**: _2026-12-11 13:01:44 &#43;0000 UTC_: <code>15:36:15:   {&#34;[namespace kubevirt-test-default4 name testvmi-qwh2r-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx kind VirtualMachineInstance uid fbd5ebd4-8675-460d-96ac-d6414526cf2f]&#34;:&#34;(MISSING)&#34;,&#34;component&#34;:&#34;portforward&#34;,&#34;level&#34;:&#34;error&#34;,&#34;msg&#34;:&#34;server error. command SyncVMI failed: \&#34;LibvirtError(Code=1, Domain=10, Message=&#39;internal error: process exited while connecting to monitor: 2026-12-11T15:35:50.434423Z qemu-kvm: -blockdev {\\\&#34;driver\\\&#34;:\\\&#34;file\\\&#34;,\\\&#34;filename\\\&#34;:\\\&#34;/var/run/kubevirt-private/vmi-disks/disk0/disk.img\\\&#34;,\\\&#34;node-name\\\&#34;:\\\&#34;libvirt-1-storage\\\&#34;,\\\&#34;read-only\\\&#34;:false,\\\&#34;discard\\\&#34;:\\\&#34;unmap\\\&#34;,\\\&#34;cache\\\&#34;:{\\\&#34;direct\\\&#34;:false,\\\&#34;no-flush\\\&#34;:false}}: Could not open &#39;/var/run/kubevirt-private/vmi-disks/disk0/disk.img&#39;: Permission denied&#39;)\&#34;&#34;,&#34;pos&#34;:&#34;watcher.go:157&#34;,&#34;reason&#34;:&#34;warning event received&#34;,&#34;timestamp&#34;:&#34;2026-12-11T15:35:50.479112Z&#34;}</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-storage-1.8/2131372562528079872#1:build-log.txt%3A5142)
+<details>
+<summary>all...</summary>
+
+* _2026-12-11 13:01:44 &#43;0000 UTC_: <code>15:36:15:   {&#34;[namespace kubevirt-test-default4 name testvmi-qwh2r-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx kind VirtualMachineInstance uid fbd5ebd4-8675-460d-96ac-d6414526cf2f]&#34;:&#34;(MISSING)&#34;,&#34;component&#34;:&#34;portforward&#34;,&#34;level&#34;:&#34;error&#34;,&#34;msg&#34;:&#34;server error. command SyncVMI failed: \&#34;LibvirtError(Code=1, Domain=10, Message=&#39;internal error: process exited while connecting to monitor: 2026-12-11T15:35:50.434423Z qemu-kvm: -blockdev {\\\&#34;driver\\\&#34;:\\\&#34;file\\\&#34;,\\\&#34;filename\\\&#34;:\\\&#34;/var/run/kubevirt-private/vmi-disks/disk0/disk.img\\\&#34;,\\\&#34;node-name\\\&#34;:\\\&#34;libvirt-1-storage\\\&#34;,\\\&#34;read-only\\\&#34;:false,\\\&#34;discard\\\&#34;:\\\&#34;unmap\\\&#34;,\\\&#34;cache\\\&#34;:{\\\&#34;direct\\\&#34;:false,\\\&#34;no-flush\\\&#34;:false}}: Could not open &#39;/var/run/kubevirt-private/vmi-disks/disk0/disk.img&#39;: Permission denied&#39;)\&#34;&#34;,&#34;pos&#34;:&#34;watcher.go:157&#34;,&#34;reason&#34;:&#34;warning event received&#34;,&#34;timestamp&#34;:&#34;2026-12-11T15:35:50.479112Z&#34;}</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-storage-1.8/2131372562528079872#1:build-log.txt%3A5142)
+
+
+<details>
+<summary>secondary evidence</summary>
+
+
+* <strong>diagnostic</strong>: <code>15:19:51: I1211 10:19:51.457081    1618 request.go:1664] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-storage-1.8/2131372562528079872#1:build-log.txt%3A791)
+
+<details><summary>context</summary>
+<pre>15:19:45: [control-plane-check] Checking kube-scheduler at https://127.0.0.1:10259/livez
+15:19:47: [control-plane-check] kube-controller-manager is healthy after 2.506459698s
+15:19:50: [control-plane-check] kube-scheduler is healthy after 4.575374955s
+15:19:51: I1211 10:19:51.457081    1618 request.go:1664] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;
+15:19:51: [control-plane-check] kube-apiserver is healthy after 6.502908555s
+15:19:51: I1211 10:19:51.962997    1618 kubeconfig.go:665] ensuring that the ClusterRoleBinding for the kubeadm:cluster-admins Group exists
+15:19:51: I1211 10:19:51.966529    1618 kubeconfig.go:738] creating the ClusterRoleBinding for the kubeadm:cluster-admins Group by using super-admin.conf</pre>
+</details>
+
+
+</details>
+
+
+
+</details>
+
+<hr/>
+</details>
+
 #### external (1x / 50.00%)
 
 <details>
@@ -1689,44 +1729,4 @@ make: *** [Makefile:202: cluster-sync] Error 125
 <hr/>
 </details>
 
-#### needs-investigation (1x / 50.00%)
-
-<details>
-<summary> no matching pattern (1x / 50.00%) </summary>
-
-<hr/>
-
-**1x**: _2026-12-11 13:01:44 &#43;0000 UTC_: <code>15:36:15:   {&#34;[namespace kubevirt-test-default4 name testvmi-qwh2r-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx kind VirtualMachineInstance uid fbd5ebd4-8675-460d-96ac-d6414526cf2f]&#34;:&#34;(MISSING)&#34;,&#34;component&#34;:&#34;portforward&#34;,&#34;level&#34;:&#34;error&#34;,&#34;msg&#34;:&#34;server error. command SyncVMI failed: \&#34;LibvirtError(Code=1, Domain=10, Message=&#39;internal error: process exited while connecting to monitor: 2026-12-11T15:35:50.434423Z qemu-kvm: -blockdev {\\\&#34;driver\\\&#34;:\\\&#34;file\\\&#34;,\\\&#34;filename\\\&#34;:\\\&#34;/var/run/kubevirt-private/vmi-disks/disk0/disk.img\\\&#34;,\\\&#34;node-name\\\&#34;:\\\&#34;libvirt-1-storage\\\&#34;,\\\&#34;read-only\\\&#34;:false,\\\&#34;discard\\\&#34;:\\\&#34;unmap\\\&#34;,\\\&#34;cache\\\&#34;:{\\\&#34;direct\\\&#34;:false,\\\&#34;no-flush\\\&#34;:false}}: Could not open &#39;/var/run/kubevirt-private/vmi-disks/disk0/disk.img&#39;: Permission denied&#39;)\&#34;&#34;,&#34;pos&#34;:&#34;watcher.go:157&#34;,&#34;reason&#34;:&#34;warning event received&#34;,&#34;timestamp&#34;:&#34;2026-12-11T15:35:50.479112Z&#34;}</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-storage-1.8/2131372562528079872#1:build-log.txt%3A5142)
-<details>
-<summary>all...</summary>
-
-* _2026-12-11 13:01:44 &#43;0000 UTC_: <code>15:36:15:   {&#34;[namespace kubevirt-test-default4 name testvmi-qwh2r-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx kind VirtualMachineInstance uid fbd5ebd4-8675-460d-96ac-d6414526cf2f]&#34;:&#34;(MISSING)&#34;,&#34;component&#34;:&#34;portforward&#34;,&#34;level&#34;:&#34;error&#34;,&#34;msg&#34;:&#34;server error. command SyncVMI failed: \&#34;LibvirtError(Code=1, Domain=10, Message=&#39;internal error: process exited while connecting to monitor: 2026-12-11T15:35:50.434423Z qemu-kvm: -blockdev {\\\&#34;driver\\\&#34;:\\\&#34;file\\\&#34;,\\\&#34;filename\\\&#34;:\\\&#34;/var/run/kubevirt-private/vmi-disks/disk0/disk.img\\\&#34;,\\\&#34;node-name\\\&#34;:\\\&#34;libvirt-1-storage\\\&#34;,\\\&#34;read-only\\\&#34;:false,\\\&#34;discard\\\&#34;:\\\&#34;unmap\\\&#34;,\\\&#34;cache\\\&#34;:{\\\&#34;direct\\\&#34;:false,\\\&#34;no-flush\\\&#34;:false}}: Could not open &#39;/var/run/kubevirt-private/vmi-disks/disk0/disk.img&#39;: Permission denied&#39;)\&#34;&#34;,&#34;pos&#34;:&#34;watcher.go:157&#34;,&#34;reason&#34;:&#34;warning event received&#34;,&#34;timestamp&#34;:&#34;2026-12-11T15:35:50.479112Z&#34;}</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-storage-1.8/2131372562528079872#1:build-log.txt%3A5142)
-
-
-<details>
-<summary>secondary evidence</summary>
-
-
-* <strong>diagnostic</strong>: <code>15:19:51: I1211 10:19:51.457081    1618 request.go:1664] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-storage-1.8/2131372562528079872#1:build-log.txt%3A791)
-
-<details><summary>context</summary>
-<pre>15:19:45: [control-plane-check] Checking kube-scheduler at https://127.0.0.1:10259/livez
-15:19:47: [control-plane-check] kube-controller-manager is healthy after 2.506459698s
-15:19:50: [control-plane-check] kube-scheduler is healthy after 4.575374955s
-15:19:51: I1211 10:19:51.457081    1618 request.go:1664] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;
-15:19:51: [control-plane-check] kube-apiserver is healthy after 6.502908555s
-15:19:51: I1211 10:19:51.962997    1618 kubeconfig.go:665] ensuring that the ClusterRoleBinding for the kubeadm:cluster-admins Group exists
-15:19:51: I1211 10:19:51.966529    1618 kubeconfig.go:738] creating the ClusterRoleBinding for the kubeadm:cluster-admins Group by using super-admin.conf</pre>
-</details>
-
-
-</details>
-
-
-
-</details>
-
-<hr/>
-</details>
-
-Last updated: 2026-12-15 18:15:43
+Last updated: 2026-12-15 21:12:57
