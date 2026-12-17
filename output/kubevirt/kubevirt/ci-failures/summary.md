@@ -813,7 +813,7 @@ make: *** [Makefile:202: cluster-sync] Error 125
 
 <hr/>
 
-**2x**: _2026-12-13 10:14:40 &#43;0000 UTC_: <code>10:28:19: could not establish a connection to the node after a generous timeout: ssh.sh echo VM is up failed</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20305/pull-kubevirt-e2e-k8s-1.37-sig-network/2132056448413208576#1:build-log.txt%3A1710)
+**2x**: _2026-12-14 08:19:41 &#43;0000 UTC_: <code>08:30:19: could not establish a connection to the node after a generous timeout: ssh.sh echo VM is up failed</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20222/pull-kubevirt-e2e-k8s-1.37-sig-compute-migrations/2132389915000836096#1:build-log.txt%3A898)
 <details>
 <summary>all...</summary>
 
@@ -1079,7 +1079,7 @@ make: *** [Makefile:202: cluster-sync] Error 125
 
 <hr/>
 
-**2x**: _2026-12-13 10:14:40 &#43;0000 UTC_: <code>10:28:19: could not establish a connection to the node after a generous timeout: ssh.sh echo VM is up failed</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20305/pull-kubevirt-e2e-k8s-1.37-sig-network/2132056448413208576#1:build-log.txt%3A1710)
+**2x**: _2026-12-14 08:19:41 &#43;0000 UTC_: <code>08:30:19: could not establish a connection to the node after a generous timeout: ssh.sh echo VM is up failed</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20222/pull-kubevirt-e2e-k8s-1.37-sig-compute-migrations/2132389915000836096#1:build-log.txt%3A898)
 <details>
 <summary>all...</summary>
 
@@ -1311,67 +1311,6 @@ make: *** [Makefile:187: cluster-up] Error 1
 ### sig-compute (4x / 44.44%)
 
 
-#### needs-investigation (1x / 25.00%)
-
-<details>
-<summary> no error snippets (1x / 25.00%) </summary>
-
-<hr/>
-
-**1x**: _2026-12-11 13:01:26 &#43;0000 UTC_:  _(no match in error message grep)_ [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.34-windows2016-1.8/2131372565887717376)
-<details>
-<summary>all...</summary>
-
-* _2026-12-11 13:01:26 &#43;0000 UTC_: [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.34-windows2016-1.8/2131372565887717376)
-
-
-
-
-</details>
-
-<hr/>
-</details>
-
-#### internal (1x / 25.00%)
-
-<details>
-<summary> VM SSH connection timeout during cluster provisioning (1x / 25.00%) </summary>
-
-<hr/>
-
-**1x**: _2026-12-14 08:19:41 &#43;0000 UTC_: <code>08:30:19: could not establish a connection to the node after a generous timeout: ssh.sh echo VM is up failed</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20222/pull-kubevirt-e2e-k8s-1.37-sig-compute-migrations/2132389915000836096#1:build-log.txt%3A898)
-<details>
-<summary>all...</summary>
-
-* _2026-12-14 08:19:41 &#43;0000 UTC_: <code>08:30:19: could not establish a connection to the node after a generous timeout: ssh.sh echo VM is up failed</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20222/pull-kubevirt-e2e-k8s-1.37-sig-compute-migrations/2132389915000836096#1:build-log.txt%3A898)
-
-
-<details>
-<summary>secondary evidence</summary>
-
-
-* <strong>secondary</strong>: <code>make: *** [Makefile:187: cluster-up] Error 1</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20222/pull-kubevirt-e2e-k8s-1.37-sig-compute-migrations/2132389915000836096#1:build-log.txt%3A899)
-
-<details><summary>context</summary>
-<pre>08:30:08: &#43; [[ -n &#39;&#39; ]]
-08:30:08: &#43; wait 111
-08:30:19: could not establish a connection to the node after a generous timeout: ssh.sh echo VM is up failed
-make: *** [Makefile:187: cluster-up] Error 1
-&#43;&#43; collect_debug_logs
-&#43;&#43; local containers
-&#43;&#43;&#43; determine_cri_bin</pre>
-</details>
-
-
-</details>
-
-
-
-</details>
-
-<hr/>
-</details>
-
 #### external (2x / 50.00%)
 
 <details>
@@ -1486,21 +1425,18 @@ make: *** [Makefile:202: cluster-sync] Error 125
 <hr/>
 </details>
 
-### sig-network (3x / 33.33%)
-
-
-#### needs-investigation (1x / 33.33%)
+#### needs-investigation (1x / 25.00%)
 
 <details>
-<summary> no initiating failure identified (1x / 33.33%) </summary>
+<summary> no error snippets (1x / 25.00%) </summary>
 
 <hr/>
 
-**1x**: _2026-12-11 13:01:28 &#43;0000 UTC_: <code>15:20:31: I1211 10:20:31.714606    1616 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20318/pull-kubevirt-e2e-k8s-1.34-sig-network-1.9/2131372460283531264#1:build-log.txt%3A782)
+**1x**: _2026-12-11 13:01:26 &#43;0000 UTC_:  _(no match in error message grep)_ [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.34-windows2016-1.8/2131372565887717376)
 <details>
 <summary>all...</summary>
 
-* _2026-12-11 13:01:28 &#43;0000 UTC_: <code>15:20:31: I1211 10:20:31.714606    1616 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20318/pull-kubevirt-e2e-k8s-1.34-sig-network-1.9/2131372460283531264#1:build-log.txt%3A782)
+* _2026-12-11 13:01:26 &#43;0000 UTC_: [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.34-windows2016-1.8/2131372565887717376)
 
 
 
@@ -1509,6 +1445,49 @@ make: *** [Makefile:202: cluster-sync] Error 125
 
 <hr/>
 </details>
+
+#### internal (1x / 25.00%)
+
+<details>
+<summary> VM SSH connection timeout during cluster provisioning (1x / 25.00%) </summary>
+
+<hr/>
+
+**1x**: _2026-12-14 08:19:41 &#43;0000 UTC_: <code>08:30:19: could not establish a connection to the node after a generous timeout: ssh.sh echo VM is up failed</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20222/pull-kubevirt-e2e-k8s-1.37-sig-compute-migrations/2132389915000836096#1:build-log.txt%3A898)
+<details>
+<summary>all...</summary>
+
+* _2026-12-14 08:19:41 &#43;0000 UTC_: <code>08:30:19: could not establish a connection to the node after a generous timeout: ssh.sh echo VM is up failed</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20222/pull-kubevirt-e2e-k8s-1.37-sig-compute-migrations/2132389915000836096#1:build-log.txt%3A898)
+
+
+<details>
+<summary>secondary evidence</summary>
+
+
+* <strong>secondary</strong>: <code>make: *** [Makefile:187: cluster-up] Error 1</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20222/pull-kubevirt-e2e-k8s-1.37-sig-compute-migrations/2132389915000836096#1:build-log.txt%3A899)
+
+<details><summary>context</summary>
+<pre>08:30:08: &#43; [[ -n &#39;&#39; ]]
+08:30:08: &#43; wait 111
+08:30:19: could not establish a connection to the node after a generous timeout: ssh.sh echo VM is up failed
+make: *** [Makefile:187: cluster-up] Error 1
+&#43;&#43; collect_debug_logs
+&#43;&#43; local containers
+&#43;&#43;&#43; determine_cri_bin</pre>
+</details>
+
+
+</details>
+
+
+
+</details>
+
+<hr/>
+</details>
+
+### sig-network (3x / 33.33%)
+
 
 #### pr-build (1x / 33.33%)
 
@@ -1570,6 +1549,27 @@ make: *** [Makefile:202: cluster-sync] Error 125
 
 
 </details>
+
+
+
+</details>
+
+<hr/>
+</details>
+
+#### needs-investigation (1x / 33.33%)
+
+<details>
+<summary> no initiating failure identified (1x / 33.33%) </summary>
+
+<hr/>
+
+**1x**: _2026-12-11 13:01:28 &#43;0000 UTC_: <code>15:20:31: I1211 10:20:31.714606    1616 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20318/pull-kubevirt-e2e-k8s-1.34-sig-network-1.9/2131372460283531264#1:build-log.txt%3A782)
+<details>
+<summary>all...</summary>
+
+* _2026-12-11 13:01:28 &#43;0000 UTC_: <code>15:20:31: I1211 10:20:31.714606    1616 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20318/pull-kubevirt-e2e-k8s-1.34-sig-network-1.9/2131372460283531264#1:build-log.txt%3A782)
+
 
 
 
@@ -1729,4 +1729,4 @@ make: *** [Makefile:202: cluster-sync] Error 125
 <hr/>
 </details>
 
-Last updated: 2026-12-16 18:09:59
+Last updated: 2026-12-17 00:13:33
