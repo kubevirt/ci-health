@@ -141,7 +141,8 @@ func TestWeeklyTriageRejectsMismatchedSourceMarkdown(t *testing.T) {
 
 func TestWeeklyTriageKeepsMissingLaneCoverageAsAnExplicitGap(t *testing.T) {
 	options := weeklyFixture(t)
-	if err := os.Remove(filepath.Join(options.CacheDir, "testgrid", "periodic-compute.json")); err != nil {
+	end := options.EndDate.AddDate(0, 0, 1)
+	if err := os.Remove(weeklyFixtureTestGridPath(t, options.CacheDir, "periodic-compute", end.AddDate(0, 0, -1), end)); err != nil {
 		t.Fatal(err)
 	}
 	result, err := RunWeeklyTriage(context.Background(), options)
@@ -330,13 +331,28 @@ func weeklyFixture(t *testing.T) WeeklyTriageOptions {
 				testGridTest{Name: "sparse", Statuses: []testGridStatus{{Count: 1, Value: tgStatusFail}, {Count: 3, Value: tgStatusPass}, {Count: 6, Value: 0}}},
 			)
 		}
-		raw, err := json.Marshal(table)
-		if err != nil {
-			t.Fatal(err)
-		}
-		writeWeeklyFixtureFile(t, filepath.Join(cacheDir, "testgrid", lane+".json"), raw)
+		writeWeeklyReviewSnapshot(t, weeklyFixtureTestGridPath(t, cacheDir, lane, day, day.AddDate(0, 0, 1)), table)
 	}
 	return WeeklyTriageOptions{Days: 1, EndDate: day, CacheDir: cacheDir, OutputDir: t.TempDir(), Concurrency: 2, Offline: true}
+}
+
+func weeklyFixtureTestGridPath(t *testing.T, cacheDir, lane string, start, end time.Time) string {
+	t.Helper()
+	dashboard, tab, err := ParseTestGridURL(testgridURLForJob(lane))
+	if err != nil {
+		t.Fatal(err)
+	}
+	return filepath.Join(cacheDir, weeklyTestGridKey(dashboard, tab, start, end))
+}
+
+func writeWeeklyReviewSnapshot(t *testing.T, path string, table testGridTableResponse) {
+	t.Helper()
+	snapshot := weeklyTestGridSnapshot{FetchedAt: time.Date(2026, 12, 9, 1, 2, 3, 0, time.UTC), Table: table}
+	raw, err := json.Marshal(snapshot)
+	if err != nil {
+		t.Fatal(err)
+	}
+	writeWeeklyFixtureFile(t, path, raw)
 }
 
 func writeWeeklyFixtureFile(t *testing.T, path string, raw []byte) {

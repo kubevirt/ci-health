@@ -37,10 +37,13 @@ type testGridStatus struct {
 	Value int `json:"value"`
 }
 
+// TestGrid wire status values, see
+// https://github.com/GoogleCloudPlatform/testgrid/blob/be09b9446de5388f321c9fd597a54a0c973250f8/pb/test_status/test_status.proto#L11-L26
 const (
-	tgStatusPass  = 1
-	tgStatusFail  = 12
-	tgStatusFlaky = 3
+	tgStatusPass          = 1
+	tgStatusPassWithSkips = 3
+	tgStatusFail          = 12
+	tgStatusFlaky         = 13
 )
 
 type LaneRateResult struct {
@@ -190,7 +193,7 @@ func AnalyzeLaneRate(testgridURL string, days int, maxSuccessRate ...float64) (*
 			}
 
 			switch flat[idx] {
-			case tgStatusPass:
+			case tgStatusPass, tgStatusPassWithSkips:
 				succeeded++
 			case tgStatusFail, tgStatusFlaky:
 				failed++

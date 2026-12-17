@@ -51,16 +51,27 @@ type WeeklyTriageResult struct {
 }
 
 type WeeklyLane struct {
-	Name         string       `json:"name"`
-	URL          string       `json:"testgrid_url"`
-	Failures     int          `json:"source_failures"`
-	Share        float64      `json:"source_failure_share"`
-	BuildColumns int          `json:"build_columns"`
-	FirstBuild   time.Time    `json:"first_observed_build,omitempty"`
-	LastBuild    time.Time    `json:"last_observed_build,omitempty"`
-	Opaque       bool         `json:"opaque"`
-	Tests        []WeeklyTest `json:"failed_tests"`
-	Error        string       `json:"error,omitempty"`
+	Name         string                  `json:"name"`
+	URL          string                  `json:"testgrid_url"`
+	Failures     int                     `json:"source_failures"`
+	Share        float64                 `json:"source_failure_share"`
+	BuildColumns int                     `json:"build_columns"`
+	FirstBuild   time.Time               `json:"first_observed_build,omitempty"`
+	LastBuild    time.Time               `json:"last_observed_build,omitempty"`
+	Opaque       bool                    `json:"opaque"`
+	Tests        []WeeklyTest            `json:"failed_tests"`
+	Coverage     *WeeklyTestGridCoverage `json:"testgrid_coverage,omitempty"`
+	Error        string                  `json:"error,omitempty"`
+}
+
+// WeeklyTestGridCoverage records the provenance of the window-scoped TestGrid
+// snapshot behind a lane's rates. The retained bounds describe the unfiltered
+// timestamp range the snapshot still holds; they do not prove that builds
+// existed or were missing inside the requested window.
+type WeeklyTestGridCoverage struct {
+	FetchedAt     time.Time `json:"fetched_at"`
+	RetainedStart time.Time `json:"retained_start"`
+	RetainedEnd   time.Time `json:"retained_end"`
 }
 
 type WeeklyTest struct {
@@ -286,7 +297,7 @@ func sortedWeeklyKeys[V any](values map[string]V) []string {
 	return keys
 }
 
-func (i *weeklyInventory) add(lane, id string, pr int, name string, source bool) error {
+func (i *weeklyInventory) addBuild(lane, id string, pr int) error {
 	if !weeklySafeJob.MatchString(lane) || !weeklyDigits.MatchString(id) || pr < 0 {
 		return fmt.Errorf("invalid build metadata: lane=%q build=%q pr=%d", lane, id, pr)
 	}
@@ -304,10 +315,17 @@ func (i *weeklyInventory) add(lane, id string, pr int, name string, source bool)
 	if pr != 0 {
 		build.PR = pr
 	}
+	return nil
+}
+
+func (i *weeklyInventory) add(lane, id string, pr int, name string, source bool) error {
+	if err := i.addBuild(lane, id, pr); err != nil {
+		return err
+	}
 	name = normalizeWeeklyTest(name)
-	if source && !slices.Contains(build.SourceTests, name) {
-		build.SourceTests = append(build.SourceTests, name)
-		slices.Sort(build.SourceTests)
+	if source && !slices.Contains(i.builds[id].SourceTests, name) {
+		i.builds[id].SourceTests = append(i.builds[id].SourceTests, name)
+		slices.Sort(i.builds[id].SourceTests)
 	}
 	if i.tests[name] == nil {
 		i.tests[name] = map[string]bool{}
