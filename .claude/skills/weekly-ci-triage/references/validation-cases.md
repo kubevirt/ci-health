@@ -325,11 +325,14 @@ notes or deliver an extra audit document. The complete evidence is in I1.
 ## Executable checks
 
 The focused tests in
-[`weekly_triage_test.go`](../../../../pkg/ci-failures/weekly_triage_test.go) cover
+[`weekly_triage_test.go`](../../../../pkg/ci-failures/weekly_triage_test.go) and
+[`weekly_triage_review_test.go`](../../../../pkg/ci-failures/weekly_triage_review_test.go) cover
 strict threshold boundaries and skipped denominators, source/TestGrid
 reconciliation for opaque lanes, exact IDs and deduplication, aborted builds
 retaining failed JUnit, offline repeatability, missing coverage, read-only HTTP,
-validated K8s cache reuse, and safe Markdown rendering.
+validated K8s cache reuse, window-scoped TestGrid snapshots with provenance,
+literal wire status mapping, `.Overall` job-level audits, and safe Markdown
+rendering.
 [Command tests](../../../../cmd/ci-failures/weekly_triage_test.go) exercise
 offline empty output and reject publication mode and invalid inputs.
 

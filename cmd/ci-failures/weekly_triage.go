@@ -17,10 +17,12 @@ func newWeeklyTriageCommand() *cobra.Command {
 		Use:   "weekly-triage",
 		Short: "Collect the weekly lane/build evidence without writing to GitHub.",
 		Long: `Reconcile complete daily flakefinder reports with ordered TestGrid data,
-audit every reported failed build, and write report.json and a compact lane outline
-in review.md. Detailed evidence stays in the internal JSON and analysis files.
-This command cannot create issues or comments; diagnosis and approved publication
-remain the skill's responsibility. Cached inputs can be replayed with --offline.`,
+audit every reported failed build plus failed .Overall job columns, and write
+report.json and a compact lane outline in review.md. Detailed evidence stays in
+the internal JSON and analysis files. TestGrid snapshots are cached per
+requested window and replayed exactly offline. This command cannot create
+issues or comments; diagnosis and approved publication remain the skill's
+responsibility. Cached inputs can be replayed with --offline.`,
 		Args: cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			if !dryRun {

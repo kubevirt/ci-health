@@ -40,7 +40,8 @@ The output defaults to the session's `weekly-triage/` directory. Override it
 with `--output-dir`.
 
 - `report.json`: source totals, selected lanes, per-test rates, recurring-test
-  candidates, every deduplicated build, JUnit failures, and explicit data gaps.
+  candidates, every deduplicated build, JUnit failures, per-lane TestGrid
+  snapshot provenance, and explicit data gaps.
 - `review.md`: compact `overall`/lane outline with the source counts, percentages,
   order, and TestGrid links. The skill adds reviewed tracker pointers.
 - `builds/<id>/analysis.yaml`: the existing Go build-log analyzer's output.
@@ -58,10 +59,15 @@ as a healthy lane.
 - Select lanes with **strictly more than 5% of all source test failures**, after
   excluding lanes ending in `-root`. This is not lane build-failure rate.
 - Compute test rates from full retained TestGrid results with build starts
-  inside the UTC source-day bounds. Failed/flaky statuses count as failed;
-  skipped/not-run entries do not enter the denominator. Select **strictly >20%**.
+  inside the UTC source-day bounds. TestGrid wire statuses map `FAIL` and
+  `FLAKY` to failed and `PASS` and `PASS_WITH_SKIPS` to succeeded; skipped and
+  not-run entries do not enter the denominator. Select **strictly >20%**.
   Rates retain the original TestGrid row names; quarantine/rename transitions
   require review of the cached histories before combining underlying-test rates.
+- Failed or flaky `.Overall` columns register the whole job's build for the
+  audit; the final result still comes from Prow. They never enter test rates,
+  lane opacity, or recurring-test candidates, and source test counts stay
+  unchanged.
 - Enumerate source builds independently of TestGrid. Daily report inclusion and
   build-start dates are different cohorts; opaque lanes still have source
   failures even when their tables expose only `.Overall` and `.Pod`.
@@ -76,7 +82,12 @@ as a healthy lane.
 ## Resume and offline replay
 
 Reusing the same pinned dates and cache avoids redownloading immutable inputs.
-Parallel build collection defaults to four workers; `--concurrency` accepts
+TestGrid tables change over time, so their snapshots are cached per requested
+UTC window (and dashboard/tab): replaying the same window reuses the stored
+snapshot, while a new window fetches a fresh table and a lane whose retained
+history cannot cover the window start is reported as an explicit coverage gap.
+Legacy lane-only cache entries are never silently reused. Parallel build
+collection defaults to four workers; `--concurrency` accepts
 1–16. The existing `output/tmp/build-logs/<id>.yaml` cache is reused only when
 its canonical Prow URL matches the resolved build and its result is terminal.
 
@@ -105,4 +116,6 @@ go test ./pkg/ci-failures ./cmd/ci-failures
 
 The focused weekly-triage tests cover strict thresholds, skipped denominators,
 deduplication/exact IDs, opaque source enumeration, aborted JUnit, cache-only
-replay, read-only HTTP, missing coverage, and safe Markdown evidence.
+replay, read-only HTTP, missing coverage, window-scoped TestGrid snapshots and
+provenance, literal wire status mapping, `.Overall` job-level audits, and safe
+Markdown evidence.
