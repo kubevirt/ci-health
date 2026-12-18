@@ -19,7 +19,7 @@
 ## per day [⬆](#top)
 
 
-### 2026-12-14 (1x / 16.67%)
+### 2026-12-14 (1x / 50.00%)
 
 
 #### internal (1x / 100.00%)
@@ -62,7 +62,7 @@ make: *** [Makefile:187: cluster-up] Error 1
 <hr/>
 </details>
 
-### 2026-12-13 (1x / 16.67%)
+### 2026-12-13 (1x / 50.00%)
 
 
 #### internal (1x / 100.00%)
@@ -119,258 +119,15 @@ make: *** [Makefile:187: cluster-up] Error 1
 <hr/>
 </details>
 
-### 2026-12-11 (4x / 66.67%)
-
-
-#### needs-investigation (3x / 75.00%)
-
-<details>
-<summary> no matching pattern (1x / 25.00%) </summary>
-
-<hr/>
-
-**1x**: _2026-12-11 13:01:44 &#43;0000 UTC_: <code>15:36:15:   {&#34;[namespace kubevirt-test-default4 name testvmi-qwh2r-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx kind VirtualMachineInstance uid fbd5ebd4-8675-460d-96ac-d6414526cf2f]&#34;:&#34;(MISSING)&#34;,&#34;component&#34;:&#34;portforward&#34;,&#34;level&#34;:&#34;error&#34;,&#34;msg&#34;:&#34;server error. command SyncVMI failed: \&#34;LibvirtError(Code=1, Domain=10, Message=&#39;internal error: process exited while connecting to monitor: 2026-12-11T15:35:50.434423Z qemu-kvm: -blockdev {\\\&#34;driver\\\&#34;:\\\&#34;file\\\&#34;,\\\&#34;filename\\\&#34;:\\\&#34;/var/run/kubevirt-private/vmi-disks/disk0/disk.img\\\&#34;,\\\&#34;node-name\\\&#34;:\\\&#34;libvirt-1-storage\\\&#34;,\\\&#34;read-only\\\&#34;:false,\\\&#34;discard\\\&#34;:\\\&#34;unmap\\\&#34;,\\\&#34;cache\\\&#34;:{\\\&#34;direct\\\&#34;:false,\\\&#34;no-flush\\\&#34;:false}}: Could not open &#39;/var/run/kubevirt-private/vmi-disks/disk0/disk.img&#39;: Permission denied&#39;)\&#34;&#34;,&#34;pos&#34;:&#34;watcher.go:157&#34;,&#34;reason&#34;:&#34;warning event received&#34;,&#34;timestamp&#34;:&#34;2026-12-11T15:35:50.479112Z&#34;}</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-storage-1.8/2131372562528079872#1:build-log.txt%3A5142)
-<details>
-<summary>all...</summary>
-
-* _2026-12-11 13:01:44 &#43;0000 UTC_: <code>15:36:15:   {&#34;[namespace kubevirt-test-default4 name testvmi-qwh2r-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx kind VirtualMachineInstance uid fbd5ebd4-8675-460d-96ac-d6414526cf2f]&#34;:&#34;(MISSING)&#34;,&#34;component&#34;:&#34;portforward&#34;,&#34;level&#34;:&#34;error&#34;,&#34;msg&#34;:&#34;server error. command SyncVMI failed: \&#34;LibvirtError(Code=1, Domain=10, Message=&#39;internal error: process exited while connecting to monitor: 2026-12-11T15:35:50.434423Z qemu-kvm: -blockdev {\\\&#34;driver\\\&#34;:\\\&#34;file\\\&#34;,\\\&#34;filename\\\&#34;:\\\&#34;/var/run/kubevirt-private/vmi-disks/disk0/disk.img\\\&#34;,\\\&#34;node-name\\\&#34;:\\\&#34;libvirt-1-storage\\\&#34;,\\\&#34;read-only\\\&#34;:false,\\\&#34;discard\\\&#34;:\\\&#34;unmap\\\&#34;,\\\&#34;cache\\\&#34;:{\\\&#34;direct\\\&#34;:false,\\\&#34;no-flush\\\&#34;:false}}: Could not open &#39;/var/run/kubevirt-private/vmi-disks/disk0/disk.img&#39;: Permission denied&#39;)\&#34;&#34;,&#34;pos&#34;:&#34;watcher.go:157&#34;,&#34;reason&#34;:&#34;warning event received&#34;,&#34;timestamp&#34;:&#34;2026-12-11T15:35:50.479112Z&#34;}</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-storage-1.8/2131372562528079872#1:build-log.txt%3A5142)
-
-
-<details>
-<summary>secondary evidence</summary>
-
-
-* <strong>diagnostic</strong>: <code>15:19:51: I1211 10:19:51.457081    1618 request.go:1664] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-storage-1.8/2131372562528079872#1:build-log.txt%3A791)
-
-<details><summary>context</summary>
-<pre>15:19:45: [control-plane-check] Checking kube-scheduler at https://127.0.0.1:10259/livez
-15:19:47: [control-plane-check] kube-controller-manager is healthy after 2.506459698s
-15:19:50: [control-plane-check] kube-scheduler is healthy after 4.575374955s
-15:19:51: I1211 10:19:51.457081    1618 request.go:1664] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;
-15:19:51: [control-plane-check] kube-apiserver is healthy after 6.502908555s
-15:19:51: I1211 10:19:51.962997    1618 kubeconfig.go:665] ensuring that the ClusterRoleBinding for the kubeadm:cluster-admins Group exists
-15:19:51: I1211 10:19:51.966529    1618 kubeconfig.go:738] creating the ClusterRoleBinding for the kubeadm:cluster-admins Group by using super-admin.conf</pre>
-</details>
-
-
-</details>
-
-
-
-</details>
-
-<hr/>
-</details>
-<details>
-<summary> no error snippets (1x / 25.00%) </summary>
-
-<hr/>
-
-**1x**: _2026-12-11 13:01:26 &#43;0000 UTC_:  _(no match in error message grep)_ [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.34-windows2016-1.8/2131372565887717376)
-<details>
-<summary>all...</summary>
-
-* _2026-12-11 13:01:26 &#43;0000 UTC_: [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.34-windows2016-1.8/2131372565887717376)
-
-
-
-
-</details>
-
-<hr/>
-</details>
-<details>
-<summary> no initiating failure identified (1x / 25.00%) </summary>
-
-<hr/>
-
-**1x**: _2026-12-11 13:01:28 &#43;0000 UTC_: <code>15:20:31: I1211 10:20:31.714606    1616 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20318/pull-kubevirt-e2e-k8s-1.34-sig-network-1.9/2131372460283531264#1:build-log.txt%3A782)
-<details>
-<summary>all...</summary>
-
-* _2026-12-11 13:01:28 &#43;0000 UTC_: <code>15:20:31: I1211 10:20:31.714606    1616 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20318/pull-kubevirt-e2e-k8s-1.34-sig-network-1.9/2131372460283531264#1:build-log.txt%3A782)
-
-
-
-
-</details>
-
-<hr/>
-</details>
-
-#### pr-build (1x / 25.00%)
-
-<details>
-<summary> ginkgo test failure marker (1x / 25.00%) </summary>
-
-<hr/>
-
-**1x**: _2026-12-11 13:01:34 &#43;0000 UTC_: <code>15:54:38: • [FAILED] [135.289 seconds]</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-network-1.8/2131372560951021568#1:build-log.txt%3A5110)
-<details>
-<summary>all...</summary>
-
-* _2026-12-11 13:01:34 &#43;0000 UTC_: <code>15:54:38: • [FAILED] [135.289 seconds]</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-network-1.8/2131372560951021568#1:build-log.txt%3A5110)
-
-
-<details>
-<summary>secondary evidence</summary>
-
-
-* <strong>secondary</strong>: <code>15:54:38:   failed to execute command [sh -c ip neigh show] on virt-launcher-testvmi-8t489-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx4hz2z, stdout: , stderr: , error: unable to upgrade connection: pod does not existfailed console vmi kubevirt-test-default3/testvmi-9558d-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx: expect: timer expired after 10 seconds</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-network-1.8/2131372560951021568#1:build-log.txt%3A5116)
-
-<details><summary>context</summary>
-<pre>15:54:38:
-15:54:38:   Captured StdOut/StdErr Output &gt;&gt;
-15:54:38:   I1211 15:53:26.924365  403817 warnings.go:110] &#34;Warning: v1 Endpoints is deprecated in v1.33&#43;; use discovery.k8s.io/v1 EndpointSlice&#34;
-15:54:38:   failed to execute command [sh -c ip neigh show] on virt-launcher-testvmi-8t489-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx4hz2z, stdout: , stderr: , error: unable to upgrade connection: pod does not existfailed console vmi kubevirt-test-default3/testvmi-9558d-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx: expect: timer expired after 10 seconds
-15:54:38:   failed console vmi kubevirt-test-default3/testvmi-9558d-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx: expect: timer expired after 10 seconds
-15:54:38:   &lt;&lt; Captured StdOut/StdErr Output
-15:54:38:</pre>
-</details>
-
-
-
-* <strong>secondary</strong>: <code>15:54:38:   [FAILED] in [It] - tests/network/multiqueue.go:64 @ 12/11/26 15:53:26.137</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-network-1.8/2131372560951021568#1:build-log.txt%3A5486)
-
-<details><summary>context</summary>
-<pre>15:54:38:   {&#34;component&#34;:&#34;tests&#34;,&#34;level&#34;:&#34;info&#34;,&#34;msg&#34;:&#34;Sent: \&#34;echo $?\\n\&#34;&#34;,&#34;pos&#34;:&#34;stdlib.go:105&#34;,&#34;timestamp&#34;:&#34;2026-12-11T15:52:56.136292Z&#34;,&#34;ts&#34;:&#34;2026/12/11 15:52:56&#34;}
-15:54:38:   {&#34;component&#34;:&#34;tests&#34;,&#34;level&#34;:&#34;info&#34;,&#34;msg&#34;:&#34;[{1 stty cols 500 rows 500\r\n[root@testvmi-9558d-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx fedora]#  [#  # ]} {3 echo $?\r\n []}]&#34;,&#34;pos&#34;:&#34;login.go:253&#34;,&#34;timestamp&#34;:&#34;2026-12-11T15:53:26.136833Z&#34;}
-15:54:38:   {&#34;component&#34;:&#34;tests&#34;,&#34;level&#34;:&#34;info&#34;,&#34;msg&#34;:&#34;read closing down: EOF&#34;,&#34;pos&#34;:&#34;stdlib.go:105&#34;,&#34;timestamp&#34;:&#34;2026-12-11T15:53:26.136986Z&#34;,&#34;ts&#34;:&#34;2026/12/11 15:53:26&#34;}
-15:54:38:   [FAILED] in [It] - tests/network/multiqueue.go:64 @ 12/11/26 15:53:26.137
-15:54:38:   On failure, artifacts will be collected in /logs/artifacts/k8s-reporter/3/1_*
-15:54:38:   STEP: Collecting Logs due to failure @ 12/11/26 15:53:26.138
-15:54:38:   Skipping volume snapshot log collection</pre>
-</details>
-
-
-
-* <strong>secondary</strong>: <code>15:54:38:   [FAILED] Expected success, but got an error:</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-network-1.8/2131372560951021568#1:build-log.txt%3A6461)
-
-<details><summary>context</summary>
-<pre>15:54:38:   Global test cleanup ended.
-15:54:38:   &lt;&lt; Timeline
-15:54:38:
-15:54:38:   [FAILED] Expected success, but got an error:
-15:54:38:       &lt;expect.TimeoutError&gt;:
-15:54:38:       expect: timer expired after 30 seconds
-15:54:38:       30000000000</pre>
-</details>
-
-
-</details>
-
-
-
-</details>
-
-<hr/>
-</details>
-
 <a id="per-error-category"></a>
 
 ## per error category [⬆](#top)
 
 
-### needs-investigation (3x / 50.00%)
+### internal (2x / 100.00%)
 
 <details>
-<summary> no matching pattern (1x / 16.67%) </summary>
-
-<hr/>
-
-**1x**: _2026-12-11 13:01:44 &#43;0000 UTC_: <code>15:36:15:   {&#34;[namespace kubevirt-test-default4 name testvmi-qwh2r-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx kind VirtualMachineInstance uid fbd5ebd4-8675-460d-96ac-d6414526cf2f]&#34;:&#34;(MISSING)&#34;,&#34;component&#34;:&#34;portforward&#34;,&#34;level&#34;:&#34;error&#34;,&#34;msg&#34;:&#34;server error. command SyncVMI failed: \&#34;LibvirtError(Code=1, Domain=10, Message=&#39;internal error: process exited while connecting to monitor: 2026-12-11T15:35:50.434423Z qemu-kvm: -blockdev {\\\&#34;driver\\\&#34;:\\\&#34;file\\\&#34;,\\\&#34;filename\\\&#34;:\\\&#34;/var/run/kubevirt-private/vmi-disks/disk0/disk.img\\\&#34;,\\\&#34;node-name\\\&#34;:\\\&#34;libvirt-1-storage\\\&#34;,\\\&#34;read-only\\\&#34;:false,\\\&#34;discard\\\&#34;:\\\&#34;unmap\\\&#34;,\\\&#34;cache\\\&#34;:{\\\&#34;direct\\\&#34;:false,\\\&#34;no-flush\\\&#34;:false}}: Could not open &#39;/var/run/kubevirt-private/vmi-disks/disk0/disk.img&#39;: Permission denied&#39;)\&#34;&#34;,&#34;pos&#34;:&#34;watcher.go:157&#34;,&#34;reason&#34;:&#34;warning event received&#34;,&#34;timestamp&#34;:&#34;2026-12-11T15:35:50.479112Z&#34;}</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-storage-1.8/2131372562528079872#1:build-log.txt%3A5142)
-<details>
-<summary>all...</summary>
-
-* _2026-12-11 13:01:44 &#43;0000 UTC_: <code>15:36:15:   {&#34;[namespace kubevirt-test-default4 name testvmi-qwh2r-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx kind VirtualMachineInstance uid fbd5ebd4-8675-460d-96ac-d6414526cf2f]&#34;:&#34;(MISSING)&#34;,&#34;component&#34;:&#34;portforward&#34;,&#34;level&#34;:&#34;error&#34;,&#34;msg&#34;:&#34;server error. command SyncVMI failed: \&#34;LibvirtError(Code=1, Domain=10, Message=&#39;internal error: process exited while connecting to monitor: 2026-12-11T15:35:50.434423Z qemu-kvm: -blockdev {\\\&#34;driver\\\&#34;:\\\&#34;file\\\&#34;,\\\&#34;filename\\\&#34;:\\\&#34;/var/run/kubevirt-private/vmi-disks/disk0/disk.img\\\&#34;,\\\&#34;node-name\\\&#34;:\\\&#34;libvirt-1-storage\\\&#34;,\\\&#34;read-only\\\&#34;:false,\\\&#34;discard\\\&#34;:\\\&#34;unmap\\\&#34;,\\\&#34;cache\\\&#34;:{\\\&#34;direct\\\&#34;:false,\\\&#34;no-flush\\\&#34;:false}}: Could not open &#39;/var/run/kubevirt-private/vmi-disks/disk0/disk.img&#39;: Permission denied&#39;)\&#34;&#34;,&#34;pos&#34;:&#34;watcher.go:157&#34;,&#34;reason&#34;:&#34;warning event received&#34;,&#34;timestamp&#34;:&#34;2026-12-11T15:35:50.479112Z&#34;}</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-storage-1.8/2131372562528079872#1:build-log.txt%3A5142)
-<details><summary>context</summary>
-<pre>15:36:15:
-15:36:15:   Captured StdOut/StdErr Output &gt;&gt;
-15:36:15:   {&#34;[namespace kubevirt-test-default4 name testvmi-qwh2r-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx kind VirtualMachineInstance uid fbd5ebd4-8675-460d-96ac-d6414526cf2f]&#34;:&#34;(MISSING)&#34;,&#34;component&#34;:&#34;portforward&#34;,&#34;level&#34;:&#34;info&#34;,&#34;msg&#34;:&#34;Event(v1.ObjectReference{Kind:\&#34;VirtualMachineInstance\&#34;, Namespace:\&#34;kubevirt-test-default4\&#34;, Name:\&#34;testvmi-qwh2r-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\&#34;, UID:\&#34;fbd5ebd4-8675-460d-96ac-d6414526cf2f\&#34;, APIVersion:\&#34;kubevirt.io/v1\&#34;, ResourceVersion:\&#34;6566\&#34;, FieldPath:\&#34;\&#34;}): type: &#39;Normal&#39; reason: &#39;SuccessfulCreate&#39; Created virtual machine pod virt-launcher-testvmi-qwh2r-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx7zx2v&#34;,&#34;pos&#34;:&#34;watcher.go:150&#34;,&#34;timestamp&#34;:&#34;2026-12-11T15:35:46.514516Z&#34;}
-15:36:15:   {&#34;[namespace kubevirt-test-default4 name testvmi-qwh2r-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx kind VirtualMachineInstance uid fbd5ebd4-8675-460d-96ac-d6414526cf2f]&#34;:&#34;(MISSING)&#34;,&#34;component&#34;:&#34;portforward&#34;,&#34;level&#34;:&#34;error&#34;,&#34;msg&#34;:&#34;server error. command SyncVMI failed: \&#34;LibvirtError(Code=1, Domain=10, Message=&#39;internal error: process exited while connecting to monitor: 2026-12-11T15:35:50.434423Z qemu-kvm: -blockdev {\\\&#34;driver\\\&#34;:\\\&#34;file\\\&#34;,\\\&#34;filename\\\&#34;:\\\&#34;/var/run/kubevirt-private/vmi-disks/disk0/disk.img\\\&#34;,\\\&#34;node-name\\\&#34;:\\\&#34;libvirt-1-storage\\\&#34;,\\\&#34;read-only\\\&#34;:false,\\\&#34;discard\\\&#34;:\\\&#34;unmap\\\&#34;,\\\&#34;cache\\\&#34;:{\\\&#34;direct\\\&#34;:false,\\\&#34;no-flush\\\&#34;:false}}: Could not open &#39;/var/run/kubevirt-private/vmi-disks/disk0/disk.img&#39;: Permission denied&#39;)\&#34;&#34;,&#34;pos&#34;:&#34;watcher.go:157&#34;,&#34;reason&#34;:&#34;warning event received&#34;,&#34;timestamp&#34;:&#34;2026-12-11T15:35:50.479112Z&#34;}
-15:36:15:   &lt;&lt; Captured StdOut/StdErr Output
-15:36:15: ------------------------------
-15:36:35: • [39.357 seconds]</pre>
-</details>
-
-
-
-<details>
-<summary>secondary evidence</summary>
-
-
-* <strong>diagnostic</strong>: <code>15:19:51: I1211 10:19:51.457081    1618 request.go:1664] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-storage-1.8/2131372562528079872#1:build-log.txt%3A791)
-
-<details><summary>context</summary>
-<pre>15:19:45: [control-plane-check] Checking kube-scheduler at https://127.0.0.1:10259/livez
-15:19:47: [control-plane-check] kube-controller-manager is healthy after 2.506459698s
-15:19:50: [control-plane-check] kube-scheduler is healthy after 4.575374955s
-15:19:51: I1211 10:19:51.457081    1618 request.go:1664] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;
-15:19:51: [control-plane-check] kube-apiserver is healthy after 6.502908555s
-15:19:51: I1211 10:19:51.962997    1618 kubeconfig.go:665] ensuring that the ClusterRoleBinding for the kubeadm:cluster-admins Group exists
-15:19:51: I1211 10:19:51.966529    1618 kubeconfig.go:738] creating the ClusterRoleBinding for the kubeadm:cluster-admins Group by using super-admin.conf</pre>
-</details>
-
-
-</details>
-
-
-
-</details>
-
-<hr/>
-</details>
-<details>
-<summary> no error snippets (1x / 16.67%) </summary>
-
-<hr/>
-
-**1x**: _2026-12-11 13:01:26 &#43;0000 UTC_:  _(no match in error message grep)_ [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.34-windows2016-1.8/2131372565887717376)
-<details>
-<summary>all...</summary>
-
-* _2026-12-11 13:01:26 &#43;0000 UTC_: [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.34-windows2016-1.8/2131372565887717376)
-
-
-
-
-</details>
-
-<hr/>
-</details>
-<details>
-<summary> no initiating failure identified (1x / 16.67%) </summary>
-
-<hr/>
-
-**1x**: _2026-12-11 13:01:28 &#43;0000 UTC_: <code>15:20:31: I1211 10:20:31.714606    1616 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20318/pull-kubevirt-e2e-k8s-1.34-sig-network-1.9/2131372460283531264#1:build-log.txt%3A782)
-<details>
-<summary>all...</summary>
-
-* _2026-12-11 13:01:28 &#43;0000 UTC_: <code>15:20:31: I1211 10:20:31.714606    1616 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20318/pull-kubevirt-e2e-k8s-1.34-sig-network-1.9/2131372460283531264#1:build-log.txt%3A782)
-<details><summary>context</summary>
-<pre>15:20:25: [control-plane-check] Checking kube-scheduler at https://127.0.0.1:10259/livez
-15:20:28: [control-plane-check] kube-controller-manager is healthy after 2.511113699s
-15:20:30: [control-plane-check] kube-scheduler is healthy after 4.500715211s
-15:20:31: I1211 10:20:31.714606    1616 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;
-15:20:32: [control-plane-check] kube-apiserver is healthy after 6.503832258s
-15:20:32: I1211 10:20:32.221809    1616 kubeconfig.go:657] ensuring that the ClusterRoleBinding for the kubeadm:cluster-admins Group exists
-15:20:32: I1211 10:20:32.225702    1616 kubeconfig.go:730] creating the ClusterRoleBinding for the kubeadm:cluster-admins Group by using super-admin.conf</pre>
-</details>
-
-
-
-
-
-</details>
-
-<hr/>
-</details>
-
-### internal (2x / 33.33%)
-
-<details>
-<summary> VM SSH connection timeout during cluster provisioning (2x / 33.33%) </summary>
+<summary> VM SSH connection timeout during cluster provisioning (2x / 100.00%) </summary>
 
 <hr/>
 
@@ -465,90 +222,12 @@ make: *** [Makefile:187: cluster-up] Error 1
 <hr/>
 </details>
 
-### pr-build (1x / 16.67%)
-
-<details>
-<summary> ginkgo test failure marker (1x / 16.67%) </summary>
-
-<hr/>
-
-**1x**: _2026-12-11 13:01:34 &#43;0000 UTC_: <code>15:54:38: • [FAILED] [135.289 seconds]</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-network-1.8/2131372560951021568#1:build-log.txt%3A5110)
-<details>
-<summary>all...</summary>
-
-* _2026-12-11 13:01:34 &#43;0000 UTC_: <code>15:54:38: • [FAILED] [135.289 seconds]</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-network-1.8/2131372560951021568#1:build-log.txt%3A5110)
-<details><summary>context</summary>
-<pre>15:54:14:   Waiting for namespace kubevirt-test-privileged4 to be removed, this can take a while ...
-15:54:14:   &lt;&lt; Captured StdOut/StdErr Output
-15:54:14: ------------------------------
-15:54:38: • [FAILED] [135.289 seconds]
-15:54:38: [sig-network] MultiQueue VMI should boot fedora to the login prompt and report the correct number of queues [It] [test_id:4599] with default virtio interface [sig-network]
-15:54:38: tests/network/multiqueue.go:69
-15:54:38:</pre>
-</details>
-
-
-
-<details>
-<summary>secondary evidence</summary>
-
-
-* <strong>secondary</strong>: <code>15:54:38:   failed to execute command [sh -c ip neigh show] on virt-launcher-testvmi-8t489-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx4hz2z, stdout: , stderr: , error: unable to upgrade connection: pod does not existfailed console vmi kubevirt-test-default3/testvmi-9558d-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx: expect: timer expired after 10 seconds</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-network-1.8/2131372560951021568#1:build-log.txt%3A5116)
-
-<details><summary>context</summary>
-<pre>15:54:38:
-15:54:38:   Captured StdOut/StdErr Output &gt;&gt;
-15:54:38:   I1211 15:53:26.924365  403817 warnings.go:110] &#34;Warning: v1 Endpoints is deprecated in v1.33&#43;; use discovery.k8s.io/v1 EndpointSlice&#34;
-15:54:38:   failed to execute command [sh -c ip neigh show] on virt-launcher-testvmi-8t489-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx4hz2z, stdout: , stderr: , error: unable to upgrade connection: pod does not existfailed console vmi kubevirt-test-default3/testvmi-9558d-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx: expect: timer expired after 10 seconds
-15:54:38:   failed console vmi kubevirt-test-default3/testvmi-9558d-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx: expect: timer expired after 10 seconds
-15:54:38:   &lt;&lt; Captured StdOut/StdErr Output
-15:54:38:</pre>
-</details>
-
-
-
-* <strong>secondary</strong>: <code>15:54:38:   [FAILED] in [It] - tests/network/multiqueue.go:64 @ 12/11/26 15:53:26.137</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-network-1.8/2131372560951021568#1:build-log.txt%3A5486)
-
-<details><summary>context</summary>
-<pre>15:54:38:   {&#34;component&#34;:&#34;tests&#34;,&#34;level&#34;:&#34;info&#34;,&#34;msg&#34;:&#34;Sent: \&#34;echo $?\\n\&#34;&#34;,&#34;pos&#34;:&#34;stdlib.go:105&#34;,&#34;timestamp&#34;:&#34;2026-12-11T15:52:56.136292Z&#34;,&#34;ts&#34;:&#34;2026/12/11 15:52:56&#34;}
-15:54:38:   {&#34;component&#34;:&#34;tests&#34;,&#34;level&#34;:&#34;info&#34;,&#34;msg&#34;:&#34;[{1 stty cols 500 rows 500\r\n[root@testvmi-9558d-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx fedora]#  [#  # ]} {3 echo $?\r\n []}]&#34;,&#34;pos&#34;:&#34;login.go:253&#34;,&#34;timestamp&#34;:&#34;2026-12-11T15:53:26.136833Z&#34;}
-15:54:38:   {&#34;component&#34;:&#34;tests&#34;,&#34;level&#34;:&#34;info&#34;,&#34;msg&#34;:&#34;read closing down: EOF&#34;,&#34;pos&#34;:&#34;stdlib.go:105&#34;,&#34;timestamp&#34;:&#34;2026-12-11T15:53:26.136986Z&#34;,&#34;ts&#34;:&#34;2026/12/11 15:53:26&#34;}
-15:54:38:   [FAILED] in [It] - tests/network/multiqueue.go:64 @ 12/11/26 15:53:26.137
-15:54:38:   On failure, artifacts will be collected in /logs/artifacts/k8s-reporter/3/1_*
-15:54:38:   STEP: Collecting Logs due to failure @ 12/11/26 15:53:26.138
-15:54:38:   Skipping volume snapshot log collection</pre>
-</details>
-
-
-
-* <strong>secondary</strong>: <code>15:54:38:   [FAILED] Expected success, but got an error:</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-network-1.8/2131372560951021568#1:build-log.txt%3A6461)
-
-<details><summary>context</summary>
-<pre>15:54:38:   Global test cleanup ended.
-15:54:38:   &lt;&lt; Timeline
-15:54:38:
-15:54:38:   [FAILED] Expected success, but got an error:
-15:54:38:       &lt;expect.TimeoutError&gt;:
-15:54:38:       expect: timer expired after 30 seconds
-15:54:38:       30000000000</pre>
-</details>
-
-
-</details>
-
-
-
-</details>
-
-<hr/>
-</details>
-
 <a id="per-branch"></a>
 
 ## per branch [⬆](#top)
 
 
-### main (2x / 33.33%)
+### main (2x / 100.00%)
 
 
 #### internal (2x / 100.00%)
@@ -629,192 +308,18 @@ make: *** [Makefile:187: cluster-up] Error 1
 <hr/>
 </details>
 
-### release-1.8 (3x / 50.00%)
-
-
-#### needs-investigation (2x / 66.67%)
-
-<details>
-<summary> no matching pattern (1x / 33.33%) </summary>
-
-<hr/>
-
-**1x**: _2026-12-11 13:01:44 &#43;0000 UTC_: <code>15:36:15:   {&#34;[namespace kubevirt-test-default4 name testvmi-qwh2r-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx kind VirtualMachineInstance uid fbd5ebd4-8675-460d-96ac-d6414526cf2f]&#34;:&#34;(MISSING)&#34;,&#34;component&#34;:&#34;portforward&#34;,&#34;level&#34;:&#34;error&#34;,&#34;msg&#34;:&#34;server error. command SyncVMI failed: \&#34;LibvirtError(Code=1, Domain=10, Message=&#39;internal error: process exited while connecting to monitor: 2026-12-11T15:35:50.434423Z qemu-kvm: -blockdev {\\\&#34;driver\\\&#34;:\\\&#34;file\\\&#34;,\\\&#34;filename\\\&#34;:\\\&#34;/var/run/kubevirt-private/vmi-disks/disk0/disk.img\\\&#34;,\\\&#34;node-name\\\&#34;:\\\&#34;libvirt-1-storage\\\&#34;,\\\&#34;read-only\\\&#34;:false,\\\&#34;discard\\\&#34;:\\\&#34;unmap\\\&#34;,\\\&#34;cache\\\&#34;:{\\\&#34;direct\\\&#34;:false,\\\&#34;no-flush\\\&#34;:false}}: Could not open &#39;/var/run/kubevirt-private/vmi-disks/disk0/disk.img&#39;: Permission denied&#39;)\&#34;&#34;,&#34;pos&#34;:&#34;watcher.go:157&#34;,&#34;reason&#34;:&#34;warning event received&#34;,&#34;timestamp&#34;:&#34;2026-12-11T15:35:50.479112Z&#34;}</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-storage-1.8/2131372562528079872#1:build-log.txt%3A5142)
-<details>
-<summary>all...</summary>
-
-* _2026-12-11 13:01:44 &#43;0000 UTC_: <code>15:36:15:   {&#34;[namespace kubevirt-test-default4 name testvmi-qwh2r-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx kind VirtualMachineInstance uid fbd5ebd4-8675-460d-96ac-d6414526cf2f]&#34;:&#34;(MISSING)&#34;,&#34;component&#34;:&#34;portforward&#34;,&#34;level&#34;:&#34;error&#34;,&#34;msg&#34;:&#34;server error. command SyncVMI failed: \&#34;LibvirtError(Code=1, Domain=10, Message=&#39;internal error: process exited while connecting to monitor: 2026-12-11T15:35:50.434423Z qemu-kvm: -blockdev {\\\&#34;driver\\\&#34;:\\\&#34;file\\\&#34;,\\\&#34;filename\\\&#34;:\\\&#34;/var/run/kubevirt-private/vmi-disks/disk0/disk.img\\\&#34;,\\\&#34;node-name\\\&#34;:\\\&#34;libvirt-1-storage\\\&#34;,\\\&#34;read-only\\\&#34;:false,\\\&#34;discard\\\&#34;:\\\&#34;unmap\\\&#34;,\\\&#34;cache\\\&#34;:{\\\&#34;direct\\\&#34;:false,\\\&#34;no-flush\\\&#34;:false}}: Could not open &#39;/var/run/kubevirt-private/vmi-disks/disk0/disk.img&#39;: Permission denied&#39;)\&#34;&#34;,&#34;pos&#34;:&#34;watcher.go:157&#34;,&#34;reason&#34;:&#34;warning event received&#34;,&#34;timestamp&#34;:&#34;2026-12-11T15:35:50.479112Z&#34;}</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-storage-1.8/2131372562528079872#1:build-log.txt%3A5142)
-
-
-<details>
-<summary>secondary evidence</summary>
-
-
-* <strong>diagnostic</strong>: <code>15:19:51: I1211 10:19:51.457081    1618 request.go:1664] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-storage-1.8/2131372562528079872#1:build-log.txt%3A791)
-
-<details><summary>context</summary>
-<pre>15:19:45: [control-plane-check] Checking kube-scheduler at https://127.0.0.1:10259/livez
-15:19:47: [control-plane-check] kube-controller-manager is healthy after 2.506459698s
-15:19:50: [control-plane-check] kube-scheduler is healthy after 4.575374955s
-15:19:51: I1211 10:19:51.457081    1618 request.go:1664] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;
-15:19:51: [control-plane-check] kube-apiserver is healthy after 6.502908555s
-15:19:51: I1211 10:19:51.962997    1618 kubeconfig.go:665] ensuring that the ClusterRoleBinding for the kubeadm:cluster-admins Group exists
-15:19:51: I1211 10:19:51.966529    1618 kubeconfig.go:738] creating the ClusterRoleBinding for the kubeadm:cluster-admins Group by using super-admin.conf</pre>
-</details>
-
-
-</details>
-
-
-
-</details>
-
-<hr/>
-</details>
-<details>
-<summary> no error snippets (1x / 33.33%) </summary>
-
-<hr/>
-
-**1x**: _2026-12-11 13:01:26 &#43;0000 UTC_:  _(no match in error message grep)_ [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.34-windows2016-1.8/2131372565887717376)
-<details>
-<summary>all...</summary>
-
-* _2026-12-11 13:01:26 &#43;0000 UTC_: [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.34-windows2016-1.8/2131372565887717376)
-
-
-
-
-</details>
-
-<hr/>
-</details>
-
-#### pr-build (1x / 33.33%)
-
-<details>
-<summary> ginkgo test failure marker (1x / 33.33%) </summary>
-
-<hr/>
-
-**1x**: _2026-12-11 13:01:34 &#43;0000 UTC_: <code>15:54:38: • [FAILED] [135.289 seconds]</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-network-1.8/2131372560951021568#1:build-log.txt%3A5110)
-<details>
-<summary>all...</summary>
-
-* _2026-12-11 13:01:34 &#43;0000 UTC_: <code>15:54:38: • [FAILED] [135.289 seconds]</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-network-1.8/2131372560951021568#1:build-log.txt%3A5110)
-
-
-<details>
-<summary>secondary evidence</summary>
-
-
-* <strong>secondary</strong>: <code>15:54:38:   failed to execute command [sh -c ip neigh show] on virt-launcher-testvmi-8t489-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx4hz2z, stdout: , stderr: , error: unable to upgrade connection: pod does not existfailed console vmi kubevirt-test-default3/testvmi-9558d-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx: expect: timer expired after 10 seconds</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-network-1.8/2131372560951021568#1:build-log.txt%3A5116)
-
-<details><summary>context</summary>
-<pre>15:54:38:
-15:54:38:   Captured StdOut/StdErr Output &gt;&gt;
-15:54:38:   I1211 15:53:26.924365  403817 warnings.go:110] &#34;Warning: v1 Endpoints is deprecated in v1.33&#43;; use discovery.k8s.io/v1 EndpointSlice&#34;
-15:54:38:   failed to execute command [sh -c ip neigh show] on virt-launcher-testvmi-8t489-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx4hz2z, stdout: , stderr: , error: unable to upgrade connection: pod does not existfailed console vmi kubevirt-test-default3/testvmi-9558d-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx: expect: timer expired after 10 seconds
-15:54:38:   failed console vmi kubevirt-test-default3/testvmi-9558d-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx: expect: timer expired after 10 seconds
-15:54:38:   &lt;&lt; Captured StdOut/StdErr Output
-15:54:38:</pre>
-</details>
-
-
-
-* <strong>secondary</strong>: <code>15:54:38:   [FAILED] in [It] - tests/network/multiqueue.go:64 @ 12/11/26 15:53:26.137</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-network-1.8/2131372560951021568#1:build-log.txt%3A5486)
-
-<details><summary>context</summary>
-<pre>15:54:38:   {&#34;component&#34;:&#34;tests&#34;,&#34;level&#34;:&#34;info&#34;,&#34;msg&#34;:&#34;Sent: \&#34;echo $?\\n\&#34;&#34;,&#34;pos&#34;:&#34;stdlib.go:105&#34;,&#34;timestamp&#34;:&#34;2026-12-11T15:52:56.136292Z&#34;,&#34;ts&#34;:&#34;2026/12/11 15:52:56&#34;}
-15:54:38:   {&#34;component&#34;:&#34;tests&#34;,&#34;level&#34;:&#34;info&#34;,&#34;msg&#34;:&#34;[{1 stty cols 500 rows 500\r\n[root@testvmi-9558d-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx fedora]#  [#  # ]} {3 echo $?\r\n []}]&#34;,&#34;pos&#34;:&#34;login.go:253&#34;,&#34;timestamp&#34;:&#34;2026-12-11T15:53:26.136833Z&#34;}
-15:54:38:   {&#34;component&#34;:&#34;tests&#34;,&#34;level&#34;:&#34;info&#34;,&#34;msg&#34;:&#34;read closing down: EOF&#34;,&#34;pos&#34;:&#34;stdlib.go:105&#34;,&#34;timestamp&#34;:&#34;2026-12-11T15:53:26.136986Z&#34;,&#34;ts&#34;:&#34;2026/12/11 15:53:26&#34;}
-15:54:38:   [FAILED] in [It] - tests/network/multiqueue.go:64 @ 12/11/26 15:53:26.137
-15:54:38:   On failure, artifacts will be collected in /logs/artifacts/k8s-reporter/3/1_*
-15:54:38:   STEP: Collecting Logs due to failure @ 12/11/26 15:53:26.138
-15:54:38:   Skipping volume snapshot log collection</pre>
-</details>
-
-
-
-* <strong>secondary</strong>: <code>15:54:38:   [FAILED] Expected success, but got an error:</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-network-1.8/2131372560951021568#1:build-log.txt%3A6461)
-
-<details><summary>context</summary>
-<pre>15:54:38:   Global test cleanup ended.
-15:54:38:   &lt;&lt; Timeline
-15:54:38:
-15:54:38:   [FAILED] Expected success, but got an error:
-15:54:38:       &lt;expect.TimeoutError&gt;:
-15:54:38:       expect: timer expired after 30 seconds
-15:54:38:       30000000000</pre>
-</details>
-
-
-</details>
-
-
-
-</details>
-
-<hr/>
-</details>
-
-### release-1.9 (1x / 16.67%)
-
-
-#### needs-investigation (1x / 100.00%)
-
-<details>
-<summary> no initiating failure identified (1x / 100.00%) </summary>
-
-<hr/>
-
-**1x**: _2026-12-11 13:01:28 &#43;0000 UTC_: <code>15:20:31: I1211 10:20:31.714606    1616 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20318/pull-kubevirt-e2e-k8s-1.34-sig-network-1.9/2131372460283531264#1:build-log.txt%3A782)
-<details>
-<summary>all...</summary>
-
-* _2026-12-11 13:01:28 &#43;0000 UTC_: <code>15:20:31: I1211 10:20:31.714606    1616 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20318/pull-kubevirt-e2e-k8s-1.34-sig-network-1.9/2131372460283531264#1:build-log.txt%3A782)
-
-
-
-
-</details>
-
-<hr/>
-</details>
-
 <a id="per-sig"></a>
 
 ## per SIG [⬆](#top)
 
 
-### sig-compute (2x / 33.33%)
+### sig-compute (1x / 50.00%)
 
 
-#### needs-investigation (1x / 50.00%)
-
-<details>
-<summary> no error snippets (1x / 50.00%) </summary>
-
-<hr/>
-
-**1x**: _2026-12-11 13:01:26 &#43;0000 UTC_:  _(no match in error message grep)_ [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.34-windows2016-1.8/2131372565887717376)
-<details>
-<summary>all...</summary>
-
-* _2026-12-11 13:01:26 &#43;0000 UTC_: [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.34-windows2016-1.8/2131372565887717376)
-
-
-
-
-</details>
-
-<hr/>
-</details>
-
-#### internal (1x / 50.00%)
+#### internal (1x / 100.00%)
 
 <details>
-<summary> VM SSH connection timeout during cluster provisioning (1x / 50.00%) </summary>
+<summary> VM SSH connection timeout during cluster provisioning (1x / 100.00%) </summary>
 
 <hr/>
 
@@ -851,102 +356,13 @@ make: *** [Makefile:187: cluster-up] Error 1
 <hr/>
 </details>
 
-### sig-network (3x / 50.00%)
+### sig-network (1x / 50.00%)
 
 
-#### pr-build (1x / 33.33%)
-
-<details>
-<summary> ginkgo test failure marker (1x / 33.33%) </summary>
-
-<hr/>
-
-**1x**: _2026-12-11 13:01:34 &#43;0000 UTC_: <code>15:54:38: • [FAILED] [135.289 seconds]</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-network-1.8/2131372560951021568#1:build-log.txt%3A5110)
-<details>
-<summary>all...</summary>
-
-* _2026-12-11 13:01:34 &#43;0000 UTC_: <code>15:54:38: • [FAILED] [135.289 seconds]</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-network-1.8/2131372560951021568#1:build-log.txt%3A5110)
-
+#### internal (1x / 100.00%)
 
 <details>
-<summary>secondary evidence</summary>
-
-
-* <strong>secondary</strong>: <code>15:54:38:   failed to execute command [sh -c ip neigh show] on virt-launcher-testvmi-8t489-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx4hz2z, stdout: , stderr: , error: unable to upgrade connection: pod does not existfailed console vmi kubevirt-test-default3/testvmi-9558d-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx: expect: timer expired after 10 seconds</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-network-1.8/2131372560951021568#1:build-log.txt%3A5116)
-
-<details><summary>context</summary>
-<pre>15:54:38:
-15:54:38:   Captured StdOut/StdErr Output &gt;&gt;
-15:54:38:   I1211 15:53:26.924365  403817 warnings.go:110] &#34;Warning: v1 Endpoints is deprecated in v1.33&#43;; use discovery.k8s.io/v1 EndpointSlice&#34;
-15:54:38:   failed to execute command [sh -c ip neigh show] on virt-launcher-testvmi-8t489-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx4hz2z, stdout: , stderr: , error: unable to upgrade connection: pod does not existfailed console vmi kubevirt-test-default3/testvmi-9558d-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx: expect: timer expired after 10 seconds
-15:54:38:   failed console vmi kubevirt-test-default3/testvmi-9558d-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx: expect: timer expired after 10 seconds
-15:54:38:   &lt;&lt; Captured StdOut/StdErr Output
-15:54:38:</pre>
-</details>
-
-
-
-* <strong>secondary</strong>: <code>15:54:38:   [FAILED] in [It] - tests/network/multiqueue.go:64 @ 12/11/26 15:53:26.137</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-network-1.8/2131372560951021568#1:build-log.txt%3A5486)
-
-<details><summary>context</summary>
-<pre>15:54:38:   {&#34;component&#34;:&#34;tests&#34;,&#34;level&#34;:&#34;info&#34;,&#34;msg&#34;:&#34;Sent: \&#34;echo $?\\n\&#34;&#34;,&#34;pos&#34;:&#34;stdlib.go:105&#34;,&#34;timestamp&#34;:&#34;2026-12-11T15:52:56.136292Z&#34;,&#34;ts&#34;:&#34;2026/12/11 15:52:56&#34;}
-15:54:38:   {&#34;component&#34;:&#34;tests&#34;,&#34;level&#34;:&#34;info&#34;,&#34;msg&#34;:&#34;[{1 stty cols 500 rows 500\r\n[root@testvmi-9558d-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx fedora]#  [#  # ]} {3 echo $?\r\n []}]&#34;,&#34;pos&#34;:&#34;login.go:253&#34;,&#34;timestamp&#34;:&#34;2026-12-11T15:53:26.136833Z&#34;}
-15:54:38:   {&#34;component&#34;:&#34;tests&#34;,&#34;level&#34;:&#34;info&#34;,&#34;msg&#34;:&#34;read closing down: EOF&#34;,&#34;pos&#34;:&#34;stdlib.go:105&#34;,&#34;timestamp&#34;:&#34;2026-12-11T15:53:26.136986Z&#34;,&#34;ts&#34;:&#34;2026/12/11 15:53:26&#34;}
-15:54:38:   [FAILED] in [It] - tests/network/multiqueue.go:64 @ 12/11/26 15:53:26.137
-15:54:38:   On failure, artifacts will be collected in /logs/artifacts/k8s-reporter/3/1_*
-15:54:38:   STEP: Collecting Logs due to failure @ 12/11/26 15:53:26.138
-15:54:38:   Skipping volume snapshot log collection</pre>
-</details>
-
-
-
-* <strong>secondary</strong>: <code>15:54:38:   [FAILED] Expected success, but got an error:</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-network-1.8/2131372560951021568#1:build-log.txt%3A6461)
-
-<details><summary>context</summary>
-<pre>15:54:38:   Global test cleanup ended.
-15:54:38:   &lt;&lt; Timeline
-15:54:38:
-15:54:38:   [FAILED] Expected success, but got an error:
-15:54:38:       &lt;expect.TimeoutError&gt;:
-15:54:38:       expect: timer expired after 30 seconds
-15:54:38:       30000000000</pre>
-</details>
-
-
-</details>
-
-
-
-</details>
-
-<hr/>
-</details>
-
-#### needs-investigation (1x / 33.33%)
-
-<details>
-<summary> no initiating failure identified (1x / 33.33%) </summary>
-
-<hr/>
-
-**1x**: _2026-12-11 13:01:28 &#43;0000 UTC_: <code>15:20:31: I1211 10:20:31.714606    1616 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20318/pull-kubevirt-e2e-k8s-1.34-sig-network-1.9/2131372460283531264#1:build-log.txt%3A782)
-<details>
-<summary>all...</summary>
-
-* _2026-12-11 13:01:28 &#43;0000 UTC_: <code>15:20:31: I1211 10:20:31.714606    1616 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20318/pull-kubevirt-e2e-k8s-1.34-sig-network-1.9/2131372460283531264#1:build-log.txt%3A782)
-
-
-
-
-</details>
-
-<hr/>
-</details>
-
-#### internal (1x / 33.33%)
-
-<details>
-<summary> VM SSH connection timeout during cluster provisioning (1x / 33.33%) </summary>
+<summary> VM SSH connection timeout during cluster provisioning (1x / 100.00%) </summary>
 
 <hr/>
 
@@ -997,47 +413,4 @@ make: *** [Makefile:187: cluster-up] Error 1
 <hr/>
 </details>
 
-### sig-storage (1x / 16.67%)
-
-
-#### needs-investigation (1x / 100.00%)
-
-<details>
-<summary> no matching pattern (1x / 100.00%) </summary>
-
-<hr/>
-
-**1x**: _2026-12-11 13:01:44 &#43;0000 UTC_: <code>15:36:15:   {&#34;[namespace kubevirt-test-default4 name testvmi-qwh2r-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx kind VirtualMachineInstance uid fbd5ebd4-8675-460d-96ac-d6414526cf2f]&#34;:&#34;(MISSING)&#34;,&#34;component&#34;:&#34;portforward&#34;,&#34;level&#34;:&#34;error&#34;,&#34;msg&#34;:&#34;server error. command SyncVMI failed: \&#34;LibvirtError(Code=1, Domain=10, Message=&#39;internal error: process exited while connecting to monitor: 2026-12-11T15:35:50.434423Z qemu-kvm: -blockdev {\\\&#34;driver\\\&#34;:\\\&#34;file\\\&#34;,\\\&#34;filename\\\&#34;:\\\&#34;/var/run/kubevirt-private/vmi-disks/disk0/disk.img\\\&#34;,\\\&#34;node-name\\\&#34;:\\\&#34;libvirt-1-storage\\\&#34;,\\\&#34;read-only\\\&#34;:false,\\\&#34;discard\\\&#34;:\\\&#34;unmap\\\&#34;,\\\&#34;cache\\\&#34;:{\\\&#34;direct\\\&#34;:false,\\\&#34;no-flush\\\&#34;:false}}: Could not open &#39;/var/run/kubevirt-private/vmi-disks/disk0/disk.img&#39;: Permission denied&#39;)\&#34;&#34;,&#34;pos&#34;:&#34;watcher.go:157&#34;,&#34;reason&#34;:&#34;warning event received&#34;,&#34;timestamp&#34;:&#34;2026-12-11T15:35:50.479112Z&#34;}</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-storage-1.8/2131372562528079872#1:build-log.txt%3A5142)
-<details>
-<summary>all...</summary>
-
-* _2026-12-11 13:01:44 &#43;0000 UTC_: <code>15:36:15:   {&#34;[namespace kubevirt-test-default4 name testvmi-qwh2r-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx kind VirtualMachineInstance uid fbd5ebd4-8675-460d-96ac-d6414526cf2f]&#34;:&#34;(MISSING)&#34;,&#34;component&#34;:&#34;portforward&#34;,&#34;level&#34;:&#34;error&#34;,&#34;msg&#34;:&#34;server error. command SyncVMI failed: \&#34;LibvirtError(Code=1, Domain=10, Message=&#39;internal error: process exited while connecting to monitor: 2026-12-11T15:35:50.434423Z qemu-kvm: -blockdev {\\\&#34;driver\\\&#34;:\\\&#34;file\\\&#34;,\\\&#34;filename\\\&#34;:\\\&#34;/var/run/kubevirt-private/vmi-disks/disk0/disk.img\\\&#34;,\\\&#34;node-name\\\&#34;:\\\&#34;libvirt-1-storage\\\&#34;,\\\&#34;read-only\\\&#34;:false,\\\&#34;discard\\\&#34;:\\\&#34;unmap\\\&#34;,\\\&#34;cache\\\&#34;:{\\\&#34;direct\\\&#34;:false,\\\&#34;no-flush\\\&#34;:false}}: Could not open &#39;/var/run/kubevirt-private/vmi-disks/disk0/disk.img&#39;: Permission denied&#39;)\&#34;&#34;,&#34;pos&#34;:&#34;watcher.go:157&#34;,&#34;reason&#34;:&#34;warning event received&#34;,&#34;timestamp&#34;:&#34;2026-12-11T15:35:50.479112Z&#34;}</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-storage-1.8/2131372562528079872#1:build-log.txt%3A5142)
-
-
-<details>
-<summary>secondary evidence</summary>
-
-
-* <strong>diagnostic</strong>: <code>15:19:51: I1211 10:19:51.457081    1618 request.go:1664] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-storage-1.8/2131372562528079872#1:build-log.txt%3A791)
-
-<details><summary>context</summary>
-<pre>15:19:45: [control-plane-check] Checking kube-scheduler at https://127.0.0.1:10259/livez
-15:19:47: [control-plane-check] kube-controller-manager is healthy after 2.506459698s
-15:19:50: [control-plane-check] kube-scheduler is healthy after 4.575374955s
-15:19:51: I1211 10:19:51.457081    1618 request.go:1664] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;
-15:19:51: [control-plane-check] kube-apiserver is healthy after 6.502908555s
-15:19:51: I1211 10:19:51.962997    1618 kubeconfig.go:665] ensuring that the ClusterRoleBinding for the kubeadm:cluster-admins Group exists
-15:19:51: I1211 10:19:51.966529    1618 kubeconfig.go:738] creating the ClusterRoleBinding for the kubeadm:cluster-admins Group by using super-admin.conf</pre>
-</details>
-
-
-</details>
-
-
-
-</details>
-
-<hr/>
-</details>
-
-Last updated: 2026-12-18 15:08:57
+Last updated: 2026-12-18 18:13:03
