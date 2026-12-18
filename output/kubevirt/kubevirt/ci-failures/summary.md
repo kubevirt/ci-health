@@ -125,6 +125,24 @@ make: *** [Makefile:187: cluster-up] Error 1
 #### needs-investigation (3x / 60.00%)
 
 <details>
+<summary> no error snippets (1x / 20.00%) </summary>
+
+<hr/>
+
+**1x**: _2026-12-11 13:01:26 &#43;0000 UTC_:  _(no match in error message grep)_ [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.34-windows2016-1.8/2131372565887717376)
+<details>
+<summary>all...</summary>
+
+* _2026-12-11 13:01:26 &#43;0000 UTC_: [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.34-windows2016-1.8/2131372565887717376)
+
+
+
+
+</details>
+
+<hr/>
+</details>
+<details>
 <summary> no initiating failure identified (1x / 20.00%) </summary>
 
 <hr/>
@@ -172,24 +190,6 @@ make: *** [Makefile:187: cluster-up] Error 1
 
 
 </details>
-
-
-
-</details>
-
-<hr/>
-</details>
-<details>
-<summary> no error snippets (1x / 20.00%) </summary>
-
-<hr/>
-
-**1x**: _2026-12-11 13:01:26 &#43;0000 UTC_:  _(no match in error message grep)_ [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.34-windows2016-1.8/2131372565887717376)
-<details>
-<summary>all...</summary>
-
-* _2026-12-11 13:01:26 &#43;0000 UTC_: [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.34-windows2016-1.8/2131372565887717376)
-
 
 
 
@@ -435,84 +435,6 @@ make: *** [Makefile:202: cluster-sync] Error 125
 <hr/>
 </details>
 
-### pr-build (1x / 14.29%)
-
-<details>
-<summary> ginkgo test failure marker (1x / 14.29%) </summary>
-
-<hr/>
-
-**1x**: _2026-12-11 13:01:34 &#43;0000 UTC_: <code>15:54:38: • [FAILED] [135.289 seconds]</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-network-1.8/2131372560951021568#1:build-log.txt%3A5110)
-<details>
-<summary>all...</summary>
-
-* _2026-12-11 13:01:34 &#43;0000 UTC_: <code>15:54:38: • [FAILED] [135.289 seconds]</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-network-1.8/2131372560951021568#1:build-log.txt%3A5110)
-<details><summary>context</summary>
-<pre>15:54:14:   Waiting for namespace kubevirt-test-privileged4 to be removed, this can take a while ...
-15:54:14:   &lt;&lt; Captured StdOut/StdErr Output
-15:54:14: ------------------------------
-15:54:38: • [FAILED] [135.289 seconds]
-15:54:38: [sig-network] MultiQueue VMI should boot fedora to the login prompt and report the correct number of queues [It] [test_id:4599] with default virtio interface [sig-network]
-15:54:38: tests/network/multiqueue.go:69
-15:54:38:</pre>
-</details>
-
-
-
-<details>
-<summary>secondary evidence</summary>
-
-
-* <strong>secondary</strong>: <code>15:54:38:   failed to execute command [sh -c ip neigh show] on virt-launcher-testvmi-8t489-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx4hz2z, stdout: , stderr: , error: unable to upgrade connection: pod does not existfailed console vmi kubevirt-test-default3/testvmi-9558d-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx: expect: timer expired after 10 seconds</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-network-1.8/2131372560951021568#1:build-log.txt%3A5116)
-
-<details><summary>context</summary>
-<pre>15:54:38:
-15:54:38:   Captured StdOut/StdErr Output &gt;&gt;
-15:54:38:   I1211 15:53:26.924365  403817 warnings.go:110] &#34;Warning: v1 Endpoints is deprecated in v1.33&#43;; use discovery.k8s.io/v1 EndpointSlice&#34;
-15:54:38:   failed to execute command [sh -c ip neigh show] on virt-launcher-testvmi-8t489-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx4hz2z, stdout: , stderr: , error: unable to upgrade connection: pod does not existfailed console vmi kubevirt-test-default3/testvmi-9558d-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx: expect: timer expired after 10 seconds
-15:54:38:   failed console vmi kubevirt-test-default3/testvmi-9558d-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx: expect: timer expired after 10 seconds
-15:54:38:   &lt;&lt; Captured StdOut/StdErr Output
-15:54:38:</pre>
-</details>
-
-
-
-* <strong>secondary</strong>: <code>15:54:38:   [FAILED] in [It] - tests/network/multiqueue.go:64 @ 12/11/26 15:53:26.137</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-network-1.8/2131372560951021568#1:build-log.txt%3A5486)
-
-<details><summary>context</summary>
-<pre>15:54:38:   {&#34;component&#34;:&#34;tests&#34;,&#34;level&#34;:&#34;info&#34;,&#34;msg&#34;:&#34;Sent: \&#34;echo $?\\n\&#34;&#34;,&#34;pos&#34;:&#34;stdlib.go:105&#34;,&#34;timestamp&#34;:&#34;2026-12-11T15:52:56.136292Z&#34;,&#34;ts&#34;:&#34;2026/12/11 15:52:56&#34;}
-15:54:38:   {&#34;component&#34;:&#34;tests&#34;,&#34;level&#34;:&#34;info&#34;,&#34;msg&#34;:&#34;[{1 stty cols 500 rows 500\r\n[root@testvmi-9558d-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx fedora]#  [#  # ]} {3 echo $?\r\n []}]&#34;,&#34;pos&#34;:&#34;login.go:253&#34;,&#34;timestamp&#34;:&#34;2026-12-11T15:53:26.136833Z&#34;}
-15:54:38:   {&#34;component&#34;:&#34;tests&#34;,&#34;level&#34;:&#34;info&#34;,&#34;msg&#34;:&#34;read closing down: EOF&#34;,&#34;pos&#34;:&#34;stdlib.go:105&#34;,&#34;timestamp&#34;:&#34;2026-12-11T15:53:26.136986Z&#34;,&#34;ts&#34;:&#34;2026/12/11 15:53:26&#34;}
-15:54:38:   [FAILED] in [It] - tests/network/multiqueue.go:64 @ 12/11/26 15:53:26.137
-15:54:38:   On failure, artifacts will be collected in /logs/artifacts/k8s-reporter/3/1_*
-15:54:38:   STEP: Collecting Logs due to failure @ 12/11/26 15:53:26.138
-15:54:38:   Skipping volume snapshot log collection</pre>
-</details>
-
-
-
-* <strong>secondary</strong>: <code>15:54:38:   [FAILED] Expected success, but got an error:</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-network-1.8/2131372560951021568#1:build-log.txt%3A6461)
-
-<details><summary>context</summary>
-<pre>15:54:38:   Global test cleanup ended.
-15:54:38:   &lt;&lt; Timeline
-15:54:38:
-15:54:38:   [FAILED] Expected success, but got an error:
-15:54:38:       &lt;expect.TimeoutError&gt;:
-15:54:38:       expect: timer expired after 30 seconds
-15:54:38:       30000000000</pre>
-</details>
-
-
-</details>
-
-
-
-</details>
-
-<hr/>
-</details>
-
 ### internal (2x / 28.57%)
 
 <details>
@@ -677,6 +599,84 @@ make: *** [Makefile:202: cluster-sync] Error 125
 &#43; ret=2
 &#43; check_for_panics
 &#43; set &#43;x</pre>
+</details>
+
+
+</details>
+
+
+
+</details>
+
+<hr/>
+</details>
+
+### pr-build (1x / 14.29%)
+
+<details>
+<summary> ginkgo test failure marker (1x / 14.29%) </summary>
+
+<hr/>
+
+**1x**: _2026-12-11 13:01:34 &#43;0000 UTC_: <code>15:54:38: • [FAILED] [135.289 seconds]</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-network-1.8/2131372560951021568#1:build-log.txt%3A5110)
+<details>
+<summary>all...</summary>
+
+* _2026-12-11 13:01:34 &#43;0000 UTC_: <code>15:54:38: • [FAILED] [135.289 seconds]</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-network-1.8/2131372560951021568#1:build-log.txt%3A5110)
+<details><summary>context</summary>
+<pre>15:54:14:   Waiting for namespace kubevirt-test-privileged4 to be removed, this can take a while ...
+15:54:14:   &lt;&lt; Captured StdOut/StdErr Output
+15:54:14: ------------------------------
+15:54:38: • [FAILED] [135.289 seconds]
+15:54:38: [sig-network] MultiQueue VMI should boot fedora to the login prompt and report the correct number of queues [It] [test_id:4599] with default virtio interface [sig-network]
+15:54:38: tests/network/multiqueue.go:69
+15:54:38:</pre>
+</details>
+
+
+
+<details>
+<summary>secondary evidence</summary>
+
+
+* <strong>secondary</strong>: <code>15:54:38:   failed to execute command [sh -c ip neigh show] on virt-launcher-testvmi-8t489-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx4hz2z, stdout: , stderr: , error: unable to upgrade connection: pod does not existfailed console vmi kubevirt-test-default3/testvmi-9558d-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx: expect: timer expired after 10 seconds</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-network-1.8/2131372560951021568#1:build-log.txt%3A5116)
+
+<details><summary>context</summary>
+<pre>15:54:38:
+15:54:38:   Captured StdOut/StdErr Output &gt;&gt;
+15:54:38:   I1211 15:53:26.924365  403817 warnings.go:110] &#34;Warning: v1 Endpoints is deprecated in v1.33&#43;; use discovery.k8s.io/v1 EndpointSlice&#34;
+15:54:38:   failed to execute command [sh -c ip neigh show] on virt-launcher-testvmi-8t489-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx4hz2z, stdout: , stderr: , error: unable to upgrade connection: pod does not existfailed console vmi kubevirt-test-default3/testvmi-9558d-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx: expect: timer expired after 10 seconds
+15:54:38:   failed console vmi kubevirt-test-default3/testvmi-9558d-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx: expect: timer expired after 10 seconds
+15:54:38:   &lt;&lt; Captured StdOut/StdErr Output
+15:54:38:</pre>
+</details>
+
+
+
+* <strong>secondary</strong>: <code>15:54:38:   [FAILED] in [It] - tests/network/multiqueue.go:64 @ 12/11/26 15:53:26.137</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-network-1.8/2131372560951021568#1:build-log.txt%3A5486)
+
+<details><summary>context</summary>
+<pre>15:54:38:   {&#34;component&#34;:&#34;tests&#34;,&#34;level&#34;:&#34;info&#34;,&#34;msg&#34;:&#34;Sent: \&#34;echo $?\\n\&#34;&#34;,&#34;pos&#34;:&#34;stdlib.go:105&#34;,&#34;timestamp&#34;:&#34;2026-12-11T15:52:56.136292Z&#34;,&#34;ts&#34;:&#34;2026/12/11 15:52:56&#34;}
+15:54:38:   {&#34;component&#34;:&#34;tests&#34;,&#34;level&#34;:&#34;info&#34;,&#34;msg&#34;:&#34;[{1 stty cols 500 rows 500\r\n[root@testvmi-9558d-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx fedora]#  [#  # ]} {3 echo $?\r\n []}]&#34;,&#34;pos&#34;:&#34;login.go:253&#34;,&#34;timestamp&#34;:&#34;2026-12-11T15:53:26.136833Z&#34;}
+15:54:38:   {&#34;component&#34;:&#34;tests&#34;,&#34;level&#34;:&#34;info&#34;,&#34;msg&#34;:&#34;read closing down: EOF&#34;,&#34;pos&#34;:&#34;stdlib.go:105&#34;,&#34;timestamp&#34;:&#34;2026-12-11T15:53:26.136986Z&#34;,&#34;ts&#34;:&#34;2026/12/11 15:53:26&#34;}
+15:54:38:   [FAILED] in [It] - tests/network/multiqueue.go:64 @ 12/11/26 15:53:26.137
+15:54:38:   On failure, artifacts will be collected in /logs/artifacts/k8s-reporter/3/1_*
+15:54:38:   STEP: Collecting Logs due to failure @ 12/11/26 15:53:26.138
+15:54:38:   Skipping volume snapshot log collection</pre>
+</details>
+
+
+
+* <strong>secondary</strong>: <code>15:54:38:   [FAILED] Expected success, but got an error:</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.33-sig-network-1.8/2131372560951021568#1:build-log.txt%3A6461)
+
+<details><summary>context</summary>
+<pre>15:54:38:   Global test cleanup ended.
+15:54:38:   &lt;&lt; Timeline
+15:54:38:
+15:54:38:   [FAILED] Expected success, but got an error:
+15:54:38:       &lt;expect.TimeoutError&gt;:
+15:54:38:       expect: timer expired after 30 seconds
+15:54:38:       30000000000</pre>
 </details>
 
 
@@ -1004,6 +1004,27 @@ make: *** [Makefile:202: cluster-sync] Error 125
 ### sig-compute (3x / 42.86%)
 
 
+#### needs-investigation (1x / 33.33%)
+
+<details>
+<summary> no error snippets (1x / 33.33%) </summary>
+
+<hr/>
+
+**1x**: _2026-12-11 13:01:26 &#43;0000 UTC_:  _(no match in error message grep)_ [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.34-windows2016-1.8/2131372565887717376)
+<details>
+<summary>all...</summary>
+
+* _2026-12-11 13:01:26 &#43;0000 UTC_: [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.34-windows2016-1.8/2131372565887717376)
+
+
+
+
+</details>
+
+<hr/>
+</details>
+
 #### internal (1x / 33.33%)
 
 <details>
@@ -1112,18 +1133,21 @@ make: *** [Makefile:202: cluster-sync] Error 125
 <hr/>
 </details>
 
+### sig-network (3x / 42.86%)
+
+
 #### needs-investigation (1x / 33.33%)
 
 <details>
-<summary> no error snippets (1x / 33.33%) </summary>
+<summary> no initiating failure identified (1x / 33.33%) </summary>
 
 <hr/>
 
-**1x**: _2026-12-11 13:01:26 &#43;0000 UTC_:  _(no match in error message grep)_ [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.34-windows2016-1.8/2131372565887717376)
+**1x**: _2026-12-11 13:01:28 &#43;0000 UTC_: <code>15:20:31: I1211 10:20:31.714606    1616 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20318/pull-kubevirt-e2e-k8s-1.34-sig-network-1.9/2131372460283531264#1:build-log.txt%3A782)
 <details>
 <summary>all...</summary>
 
-* _2026-12-11 13:01:26 &#43;0000 UTC_: [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.34-windows2016-1.8/2131372565887717376)
+* _2026-12-11 13:01:28 &#43;0000 UTC_: <code>15:20:31: I1211 10:20:31.714606    1616 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20318/pull-kubevirt-e2e-k8s-1.34-sig-network-1.9/2131372460283531264#1:build-log.txt%3A782)
 
 
 
@@ -1132,9 +1156,6 @@ make: *** [Makefile:202: cluster-sync] Error 125
 
 <hr/>
 </details>
-
-### sig-network (3x / 42.86%)
-
 
 #### internal (1x / 33.33%)
 
@@ -1258,27 +1279,6 @@ make: *** [Makefile:187: cluster-up] Error 1
 <hr/>
 </details>
 
-#### needs-investigation (1x / 33.33%)
-
-<details>
-<summary> no initiating failure identified (1x / 33.33%) </summary>
-
-<hr/>
-
-**1x**: _2026-12-11 13:01:28 &#43;0000 UTC_: <code>15:20:31: I1211 10:20:31.714606    1616 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20318/pull-kubevirt-e2e-k8s-1.34-sig-network-1.9/2131372460283531264#1:build-log.txt%3A782)
-<details>
-<summary>all...</summary>
-
-* _2026-12-11 13:01:28 &#43;0000 UTC_: <code>15:20:31: I1211 10:20:31.714606    1616 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20318/pull-kubevirt-e2e-k8s-1.34-sig-network-1.9/2131372460283531264#1:build-log.txt%3A782)
-
-
-
-
-</details>
-
-<hr/>
-</details>
-
 ### sig-storage (1x / 14.29%)
 
 
@@ -1322,4 +1322,4 @@ make: *** [Makefile:187: cluster-up] Error 1
 <hr/>
 </details>
 
-Last updated: 2026-12-18 00:10:48
+Last updated: 2026-12-18 03:10:37
