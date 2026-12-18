@@ -125,24 +125,6 @@ make: *** [Makefile:187: cluster-up] Error 1
 #### needs-investigation (3x / 60.00%)
 
 <details>
-<summary> no initiating failure identified (1x / 20.00%) </summary>
-
-<hr/>
-
-**1x**: _2026-12-11 13:01:28 &#43;0000 UTC_: <code>15:20:31: I1211 10:20:31.714606    1616 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20318/pull-kubevirt-e2e-k8s-1.34-sig-network-1.9/2131372460283531264#1:build-log.txt%3A782)
-<details>
-<summary>all...</summary>
-
-* _2026-12-11 13:01:28 &#43;0000 UTC_: <code>15:20:31: I1211 10:20:31.714606    1616 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20318/pull-kubevirt-e2e-k8s-1.34-sig-network-1.9/2131372460283531264#1:build-log.txt%3A782)
-
-
-
-
-</details>
-
-<hr/>
-</details>
-<details>
 <summary> no matching pattern (1x / 20.00%) </summary>
 
 <hr/>
@@ -189,6 +171,24 @@ make: *** [Makefile:187: cluster-up] Error 1
 <summary>all...</summary>
 
 * _2026-12-11 13:01:26 &#43;0000 UTC_: [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.34-windows2016-1.8/2131372565887717376)
+
+
+
+
+</details>
+
+<hr/>
+</details>
+<details>
+<summary> no initiating failure identified (1x / 20.00%) </summary>
+
+<hr/>
+
+**1x**: _2026-12-11 13:01:28 &#43;0000 UTC_: <code>15:20:31: I1211 10:20:31.714606    1616 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20318/pull-kubevirt-e2e-k8s-1.34-sig-network-1.9/2131372460283531264#1:build-log.txt%3A782)
+<details>
+<summary>all...</summary>
+
+* _2026-12-11 13:01:28 &#43;0000 UTC_: <code>15:20:31: I1211 10:20:31.714606    1616 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20318/pull-kubevirt-e2e-k8s-1.34-sig-network-1.9/2131372460283531264#1:build-log.txt%3A782)
 
 
 
@@ -342,34 +342,6 @@ make: *** [Makefile:202: cluster-sync] Error 125
 ### needs-investigation (3x / 42.86%)
 
 <details>
-<summary> no initiating failure identified (1x / 14.29%) </summary>
-
-<hr/>
-
-**1x**: _2026-12-11 13:01:28 &#43;0000 UTC_: <code>15:20:31: I1211 10:20:31.714606    1616 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20318/pull-kubevirt-e2e-k8s-1.34-sig-network-1.9/2131372460283531264#1:build-log.txt%3A782)
-<details>
-<summary>all...</summary>
-
-* _2026-12-11 13:01:28 &#43;0000 UTC_: <code>15:20:31: I1211 10:20:31.714606    1616 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20318/pull-kubevirt-e2e-k8s-1.34-sig-network-1.9/2131372460283531264#1:build-log.txt%3A782)
-<details><summary>context</summary>
-<pre>15:20:25: [control-plane-check] Checking kube-scheduler at https://127.0.0.1:10259/livez
-15:20:28: [control-plane-check] kube-controller-manager is healthy after 2.511113699s
-15:20:30: [control-plane-check] kube-scheduler is healthy after 4.500715211s
-15:20:31: I1211 10:20:31.714606    1616 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;
-15:20:32: [control-plane-check] kube-apiserver is healthy after 6.503832258s
-15:20:32: I1211 10:20:32.221809    1616 kubeconfig.go:657] ensuring that the ClusterRoleBinding for the kubeadm:cluster-admins Group exists
-15:20:32: I1211 10:20:32.225702    1616 kubeconfig.go:730] creating the ClusterRoleBinding for the kubeadm:cluster-admins Group by using super-admin.conf</pre>
-</details>
-
-
-
-
-
-</details>
-
-<hr/>
-</details>
-<details>
 <summary> no matching pattern (1x / 14.29%) </summary>
 
 <hr/>
@@ -426,6 +398,34 @@ make: *** [Makefile:202: cluster-sync] Error 125
 <summary>all...</summary>
 
 * _2026-12-11 13:01:26 &#43;0000 UTC_: [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20319/pull-kubevirt-e2e-k8s-1.34-windows2016-1.8/2131372565887717376)
+
+
+
+
+</details>
+
+<hr/>
+</details>
+<details>
+<summary> no initiating failure identified (1x / 14.29%) </summary>
+
+<hr/>
+
+**1x**: _2026-12-11 13:01:28 &#43;0000 UTC_: <code>15:20:31: I1211 10:20:31.714606    1616 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20318/pull-kubevirt-e2e-k8s-1.34-sig-network-1.9/2131372460283531264#1:build-log.txt%3A782)
+<details>
+<summary>all...</summary>
+
+* _2026-12-11 13:01:28 &#43;0000 UTC_: <code>15:20:31: I1211 10:20:31.714606    1616 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20318/pull-kubevirt-e2e-k8s-1.34-sig-network-1.9/2131372460283531264#1:build-log.txt%3A782)
+<details><summary>context</summary>
+<pre>15:20:25: [control-plane-check] Checking kube-scheduler at https://127.0.0.1:10259/livez
+15:20:28: [control-plane-check] kube-controller-manager is healthy after 2.511113699s
+15:20:30: [control-plane-check] kube-scheduler is healthy after 4.500715211s
+15:20:31: I1211 10:20:31.714606    1616 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;
+15:20:32: [control-plane-check] kube-apiserver is healthy after 6.503832258s
+15:20:32: I1211 10:20:32.221809    1616 kubeconfig.go:657] ensuring that the ClusterRoleBinding for the kubeadm:cluster-admins Group exists
+15:20:32: I1211 10:20:32.225702    1616 kubeconfig.go:730] creating the ClusterRoleBinding for the kubeadm:cluster-admins Group by using super-admin.conf</pre>
+</details>
+
 
 
 
@@ -1136,27 +1136,6 @@ make: *** [Makefile:202: cluster-sync] Error 125
 ### sig-network (3x / 42.86%)
 
 
-#### needs-investigation (1x / 33.33%)
-
-<details>
-<summary> no initiating failure identified (1x / 33.33%) </summary>
-
-<hr/>
-
-**1x**: _2026-12-11 13:01:28 &#43;0000 UTC_: <code>15:20:31: I1211 10:20:31.714606    1616 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20318/pull-kubevirt-e2e-k8s-1.34-sig-network-1.9/2131372460283531264#1:build-log.txt%3A782)
-<details>
-<summary>all...</summary>
-
-* _2026-12-11 13:01:28 &#43;0000 UTC_: <code>15:20:31: I1211 10:20:31.714606    1616 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20318/pull-kubevirt-e2e-k8s-1.34-sig-network-1.9/2131372460283531264#1:build-log.txt%3A782)
-
-
-
-
-</details>
-
-<hr/>
-</details>
-
 #### internal (1x / 33.33%)
 
 <details>
@@ -1279,6 +1258,27 @@ make: *** [Makefile:187: cluster-up] Error 1
 <hr/>
 </details>
 
+#### needs-investigation (1x / 33.33%)
+
+<details>
+<summary> no initiating failure identified (1x / 33.33%) </summary>
+
+<hr/>
+
+**1x**: _2026-12-11 13:01:28 &#43;0000 UTC_: <code>15:20:31: I1211 10:20:31.714606    1616 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20318/pull-kubevirt-e2e-k8s-1.34-sig-network-1.9/2131372460283531264#1:build-log.txt%3A782)
+<details>
+<summary>all...</summary>
+
+* _2026-12-11 13:01:28 &#43;0000 UTC_: <code>15:20:31: I1211 10:20:31.714606    1616 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20318/pull-kubevirt-e2e-k8s-1.34-sig-network-1.9/2131372460283531264#1:build-log.txt%3A782)
+
+
+
+
+</details>
+
+<hr/>
+</details>
+
 ### sig-storage (1x / 14.29%)
 
 
@@ -1322,4 +1322,4 @@ make: *** [Makefile:187: cluster-up] Error 1
 <hr/>
 </details>
 
-Last updated: 2026-12-18 09:09:44
+Last updated: 2026-12-18 12:09:04
