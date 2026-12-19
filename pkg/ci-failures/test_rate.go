@@ -27,10 +27,20 @@ type FlakefinderReport struct {
 }
 
 type TestDetails struct {
-	Succeeded int    `json:"succeeded"`
-	Failed    int    `json:"failed"`
-	Skipped   int    `json:"skipped"`
-	Severity  string `json:"severity"`
+	Succeeded int              `json:"succeeded"`
+	Failed    int              `json:"failed"`
+	Skipped   int              `json:"skipped"`
+	Severity  string           `json:"severity"`
+	Jobs      []FlakefinderJob `json:"jobs,omitempty"`
+}
+
+// FlakefinderJob retains exact build identifiers and the metadata needed to
+// resolve presubmit URLs without guessing a pull request number.
+type FlakefinderJob struct {
+	BuildNumber json.Number `json:"buildNumber"`
+	Severity    string      `json:"severity"`
+	PR          int         `json:"pr"`
+	Job         string      `json:"job"`
 }
 
 type TestRateResult struct {
