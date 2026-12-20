@@ -131,7 +131,7 @@ make: *** [Makefile:187: cluster-up] Error 1
 
 <hr/>
 
-**2x**: _2026-12-14 08:19:41 &#43;0000 UTC_: <code>08:30:19: could not establish a connection to the node after a generous timeout: ssh.sh echo VM is up failed</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20222/pull-kubevirt-e2e-k8s-1.37-sig-compute-migrations/2132389915000836096#1:build-log.txt%3A898)
+**2x**: _2026-12-13 10:14:40 &#43;0000 UTC_: <code>10:28:19: could not establish a connection to the node after a generous timeout: ssh.sh echo VM is up failed</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20305/pull-kubevirt-e2e-k8s-1.37-sig-network/2132056448413208576#1:build-log.txt%3A1710)
 <details>
 <summary>all...</summary>
 
@@ -237,7 +237,7 @@ make: *** [Makefile:187: cluster-up] Error 1
 
 <hr/>
 
-**2x**: _2026-12-14 08:19:41 &#43;0000 UTC_: <code>08:30:19: could not establish a connection to the node after a generous timeout: ssh.sh echo VM is up failed</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20222/pull-kubevirt-e2e-k8s-1.37-sig-compute-migrations/2132389915000836096#1:build-log.txt%3A898)
+**2x**: _2026-12-13 10:14:40 &#43;0000 UTC_: <code>10:28:19: could not establish a connection to the node after a generous timeout: ssh.sh echo VM is up failed</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20305/pull-kubevirt-e2e-k8s-1.37-sig-network/2132056448413208576#1:build-log.txt%3A1710)
 <details>
 <summary>all...</summary>
 
@@ -413,4 +413,4 @@ make: *** [Makefile:187: cluster-up] Error 1
 <hr/>
 </details>
 
-Last updated: 2026-12-20 06:11:02
+Last updated: 2026-12-20 09:09:23
