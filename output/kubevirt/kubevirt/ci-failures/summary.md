@@ -225,6 +225,53 @@ Cleaning up after podman in container.</pre>
 ### external (2x / 100.00%)
 
 <details>
+<summary> container image pull failure (1x / 50.00%) </summary>
+
+<hr/>
+
+**1x**: _2026-12-17 07:51:03 &#43;0000 UTC_: <code>07:51:28: Error: unable to copy from source docker://quay.io/kubevirt/builder:2612101537-f2500766bd: copying system image from manifest list: writing blob: storing blob to file &#34;/var/tmp/container_images_storage516273577/2&#34;: happened during read: unexpected EOF (while reconnecting: Get &#34;https://cdn01.quay.io/quayio-production-s3/sha256/bb/bb17b12bdfabfa29e8ca408aca3d473a7e2ed6ddbf0e9570d74674be203cecfc?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIATAAF2YHTO35RHSCY%2F20261217%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261217T075117Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=cc73618dbe10d753672825d3de0a0e538945612bbbed19025169ad4a96230f23&amp;region=us-east-1&amp;namespace=kubevirt&amp;repo_name=builder&amp;akamai_signature=exp=1797494777~hmac=83de3a6d22c7dfd0bdcfacaa7d0ee39b8bb819b35bbf008378941bfc665d5e5f&#34;: EOF)</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20244/pull-kubevirt-e2e-k8s-1.37-sig-performance/2133469855033069568#1:build-log.txt%3A42)
+<details>
+<summary>all...</summary>
+
+* _2026-12-17 07:51:03 &#43;0000 UTC_: <code>07:51:28: Error: unable to copy from source docker://quay.io/kubevirt/builder:2612101537-f2500766bd: copying system image from manifest list: writing blob: storing blob to file &#34;/var/tmp/container_images_storage516273577/2&#34;: happened during read: unexpected EOF (while reconnecting: Get &#34;https://cdn01.quay.io/quayio-production-s3/sha256/bb/bb17b12bdfabfa29e8ca408aca3d473a7e2ed6ddbf0e9570d74674be203cecfc?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIATAAF2YHTO35RHSCY%2F20261217%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261217T075117Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=cc73618dbe10d753672825d3de0a0e538945612bbbed19025169ad4a96230f23&amp;region=us-east-1&amp;namespace=kubevirt&amp;repo_name=builder&amp;akamai_signature=exp=1797494777~hmac=83de3a6d22c7dfd0bdcfacaa7d0ee39b8bb819b35bbf008378941bfc665d5e5f&#34;: EOF)</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20244/pull-kubevirt-e2e-k8s-1.37-sig-performance/2133469855033069568#1:build-log.txt%3A42)
+<details><summary>context</summary>
+<pre>07:51:16: Copying blob sha256:013a87d40f12dde3f11fbbf7080072cd6f000ee8d8eef76af234d750b6f5d29f
+07:51:16: Copying blob sha256:88f28baaf490595333ef640fc044054604b041fdb0430cc59740ceea049c9aa4
+07:51:16: Copying blob sha256:5877df0e58ace022683c3aee75f6bd56ab676dba6653cb36a69d8303535d2787
+07:51:28: Error: unable to copy from source docker://quay.io/kubevirt/builder:2612101537-f2500766bd: copying system image from manifest list: writing blob: storing blob to file &#34;/var/tmp/container_images_storage516273577/2&#34;: happened during read: unexpected EOF (while reconnecting: Get &#34;https://cdn01.quay.io/quayio-production-s3/sha256/bb/bb17b12bdfabfa29e8ca408aca3d473a7e2ed6ddbf0e9570d74674be203cecfc?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIATAAF2YHTO35RHSCY%2F20261217%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261217T075117Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=cc73618dbe10d753672825d3de0a0e538945612bbbed19025169ad4a96230f23&amp;region=us-east-1&amp;namespace=kubevirt&amp;repo_name=builder&amp;akamai_signature=exp=1797494777~hmac=83de3a6d22c7dfd0bdcfacaa7d0ee39b8bb819b35bbf008378941bfc665d5e5f&#34;: EOF)
+make: *** [Makefile:25: bazel-build] Error 125
+&#43; EXIT_VALUE=2
+&#43; set &#43;o xtrace</pre>
+</details>
+
+
+
+<details>
+<summary>secondary evidence</summary>
+
+
+* <strong>secondary</strong>: <code>make: *** [Makefile:25: bazel-build] Error 125</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20244/pull-kubevirt-e2e-k8s-1.37-sig-performance/2133469855033069568#1:build-log.txt%3A43)
+
+<details><summary>context</summary>
+<pre>07:51:16: Copying blob sha256:88f28baaf490595333ef640fc044054604b041fdb0430cc59740ceea049c9aa4
+07:51:16: Copying blob sha256:5877df0e58ace022683c3aee75f6bd56ab676dba6653cb36a69d8303535d2787
+07:51:28: Error: unable to copy from source docker://quay.io/kubevirt/builder:2612101537-f2500766bd: copying system image from manifest list: writing blob: storing blob to file &#34;/var/tmp/container_images_storage516273577/2&#34;: happened during read: unexpected EOF (while reconnecting: Get &#34;https://cdn01.quay.io/quayio-production-s3/sha256/bb/bb17b12bdfabfa29e8ca408aca3d473a7e2ed6ddbf0e9570d74674be203cecfc?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIATAAF2YHTO35RHSCY%2F20261217%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261217T075117Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=cc73618dbe10d753672825d3de0a0e538945612bbbed19025169ad4a96230f23&amp;region=us-east-1&amp;namespace=kubevirt&amp;repo_name=builder&amp;akamai_signature=exp=1797494777~hmac=83de3a6d22c7dfd0bdcfacaa7d0ee39b8bb819b35bbf008378941bfc665d5e5f&#34;: EOF)
+make: *** [Makefile:25: bazel-build] Error 125
+&#43; EXIT_VALUE=2
+&#43; set &#43;o xtrace
+Cleaning up after podman in container.</pre>
+</details>
+
+
+</details>
+
+
+
+</details>
+
+<hr/>
+</details>
+<details>
 <summary> download failure from external URL (1x / 50.00%) </summary>
 
 <hr/>
@@ -372,53 +419,6 @@ make: *** [Makefile:177: cluster-down] Error 1
 &#43; true
 &#43; exit 2
 &#43; EXIT_VALUE=2</pre>
-</details>
-
-
-</details>
-
-
-
-</details>
-
-<hr/>
-</details>
-<details>
-<summary> container image pull failure (1x / 50.00%) </summary>
-
-<hr/>
-
-**1x**: _2026-12-17 07:51:03 &#43;0000 UTC_: <code>07:51:28: Error: unable to copy from source docker://quay.io/kubevirt/builder:2612101537-f2500766bd: copying system image from manifest list: writing blob: storing blob to file &#34;/var/tmp/container_images_storage516273577/2&#34;: happened during read: unexpected EOF (while reconnecting: Get &#34;https://cdn01.quay.io/quayio-production-s3/sha256/bb/bb17b12bdfabfa29e8ca408aca3d473a7e2ed6ddbf0e9570d74674be203cecfc?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIATAAF2YHTO35RHSCY%2F20261217%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261217T075117Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=cc73618dbe10d753672825d3de0a0e538945612bbbed19025169ad4a96230f23&amp;region=us-east-1&amp;namespace=kubevirt&amp;repo_name=builder&amp;akamai_signature=exp=1797494777~hmac=83de3a6d22c7dfd0bdcfacaa7d0ee39b8bb819b35bbf008378941bfc665d5e5f&#34;: EOF)</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20244/pull-kubevirt-e2e-k8s-1.37-sig-performance/2133469855033069568#1:build-log.txt%3A42)
-<details>
-<summary>all...</summary>
-
-* _2026-12-17 07:51:03 &#43;0000 UTC_: <code>07:51:28: Error: unable to copy from source docker://quay.io/kubevirt/builder:2612101537-f2500766bd: copying system image from manifest list: writing blob: storing blob to file &#34;/var/tmp/container_images_storage516273577/2&#34;: happened during read: unexpected EOF (while reconnecting: Get &#34;https://cdn01.quay.io/quayio-production-s3/sha256/bb/bb17b12bdfabfa29e8ca408aca3d473a7e2ed6ddbf0e9570d74674be203cecfc?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIATAAF2YHTO35RHSCY%2F20261217%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261217T075117Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=cc73618dbe10d753672825d3de0a0e538945612bbbed19025169ad4a96230f23&amp;region=us-east-1&amp;namespace=kubevirt&amp;repo_name=builder&amp;akamai_signature=exp=1797494777~hmac=83de3a6d22c7dfd0bdcfacaa7d0ee39b8bb819b35bbf008378941bfc665d5e5f&#34;: EOF)</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20244/pull-kubevirt-e2e-k8s-1.37-sig-performance/2133469855033069568#1:build-log.txt%3A42)
-<details><summary>context</summary>
-<pre>07:51:16: Copying blob sha256:013a87d40f12dde3f11fbbf7080072cd6f000ee8d8eef76af234d750b6f5d29f
-07:51:16: Copying blob sha256:88f28baaf490595333ef640fc044054604b041fdb0430cc59740ceea049c9aa4
-07:51:16: Copying blob sha256:5877df0e58ace022683c3aee75f6bd56ab676dba6653cb36a69d8303535d2787
-07:51:28: Error: unable to copy from source docker://quay.io/kubevirt/builder:2612101537-f2500766bd: copying system image from manifest list: writing blob: storing blob to file &#34;/var/tmp/container_images_storage516273577/2&#34;: happened during read: unexpected EOF (while reconnecting: Get &#34;https://cdn01.quay.io/quayio-production-s3/sha256/bb/bb17b12bdfabfa29e8ca408aca3d473a7e2ed6ddbf0e9570d74674be203cecfc?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIATAAF2YHTO35RHSCY%2F20261217%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261217T075117Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=cc73618dbe10d753672825d3de0a0e538945612bbbed19025169ad4a96230f23&amp;region=us-east-1&amp;namespace=kubevirt&amp;repo_name=builder&amp;akamai_signature=exp=1797494777~hmac=83de3a6d22c7dfd0bdcfacaa7d0ee39b8bb819b35bbf008378941bfc665d5e5f&#34;: EOF)
-make: *** [Makefile:25: bazel-build] Error 125
-&#43; EXIT_VALUE=2
-&#43; set &#43;o xtrace</pre>
-</details>
-
-
-
-<details>
-<summary>secondary evidence</summary>
-
-
-* <strong>secondary</strong>: <code>make: *** [Makefile:25: bazel-build] Error 125</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20244/pull-kubevirt-e2e-k8s-1.37-sig-performance/2133469855033069568#1:build-log.txt%3A43)
-
-<details><summary>context</summary>
-<pre>07:51:16: Copying blob sha256:88f28baaf490595333ef640fc044054604b041fdb0430cc59740ceea049c9aa4
-07:51:16: Copying blob sha256:5877df0e58ace022683c3aee75f6bd56ab676dba6653cb36a69d8303535d2787
-07:51:28: Error: unable to copy from source docker://quay.io/kubevirt/builder:2612101537-f2500766bd: copying system image from manifest list: writing blob: storing blob to file &#34;/var/tmp/container_images_storage516273577/2&#34;: happened during read: unexpected EOF (while reconnecting: Get &#34;https://cdn01.quay.io/quayio-production-s3/sha256/bb/bb17b12bdfabfa29e8ca408aca3d473a7e2ed6ddbf0e9570d74674be203cecfc?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIATAAF2YHTO35RHSCY%2F20261217%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261217T075117Z&amp;X-Amz-Expires=600&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=cc73618dbe10d753672825d3de0a0e538945612bbbed19025169ad4a96230f23&amp;region=us-east-1&amp;namespace=kubevirt&amp;repo_name=builder&amp;akamai_signature=exp=1797494777~hmac=83de3a6d22c7dfd0bdcfacaa7d0ee39b8bb819b35bbf008378941bfc665d5e5f&#34;: EOF)
-make: *** [Makefile:25: bazel-build] Error 125
-&#43; EXIT_VALUE=2
-&#43; set &#43;o xtrace
-Cleaning up after podman in container.</pre>
 </details>
 
 
@@ -837,4 +837,4 @@ Cleaning up after podman in container.</pre>
 <hr/>
 </details>
 
-Last updated: 2026-12-23 06:13:23
+Last updated: 2026-12-23 09:09:46
