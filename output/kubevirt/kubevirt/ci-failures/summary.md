@@ -793,6 +793,46 @@ make: *** [Makefile:177: cluster-down] Error 1
 ### main (3x / 75.00%)
 
 
+#### needs-investigation (1x / 33.33%)
+
+<details>
+<summary> no initiating failure identified (1x / 33.33%) </summary>
+
+<hr/>
+
+**1x**: _2026-12-23 10:21:09 &#43;0000 UTC_: <code>10:22:04: I1223 05:22:04.100743    1888 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20407/pull-kubevirt-e2e-k8s-1.36-windows2016/2135681673847640064#1:build-log.txt%3A630)
+<details>
+<summary>all...</summary>
+
+* _2026-12-23 10:21:09 &#43;0000 UTC_: <code>10:22:04: I1223 05:22:04.100743    1888 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20407/pull-kubevirt-e2e-k8s-1.36-windows2016/2135681673847640064#1:build-log.txt%3A630)
+
+
+<details>
+<summary>secondary evidence</summary>
+
+
+* <strong>cleanup</strong>: <code>make: *** [Makefile:190: cluster-down] Error 1</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20407/pull-kubevirt-e2e-k8s-1.36-windows2016/2135681673847640064#1:build-log.txt%3A2102)
+
+<details><summary>context</summary>
+<pre>./kubevirtci/cluster-up/down.sh
+10:36:02: selecting podman as container runtime
+10:36:47: Error response from daemon: volume pull-kubevirt-e2e-k8s-1.36-windows2016 is being used by the following container(s): 44938b1841eb5311b1fc09ce1a72c62410195562dff9f43c894621c360df9d3a: volume is being used
+make: *** [Makefile:190: cluster-down] Error 1
+&#43; true
+&#43; exit 1
+&#43; EXIT_VALUE=1</pre>
+</details>
+
+
+</details>
+
+
+
+</details>
+
+<hr/>
+</details>
+
 #### internal (1x / 33.33%)
 
 <details>
@@ -945,46 +985,6 @@ make: *** [Makefile:190: cluster-down] Error 1
 &#43; true
 &#43; exit 2
 &#43; EXIT_VALUE=2</pre>
-</details>
-
-
-</details>
-
-
-
-</details>
-
-<hr/>
-</details>
-
-#### needs-investigation (1x / 33.33%)
-
-<details>
-<summary> no initiating failure identified (1x / 33.33%) </summary>
-
-<hr/>
-
-**1x**: _2026-12-23 10:21:09 &#43;0000 UTC_: <code>10:22:04: I1223 05:22:04.100743    1888 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20407/pull-kubevirt-e2e-k8s-1.36-windows2016/2135681673847640064#1:build-log.txt%3A630)
-<details>
-<summary>all...</summary>
-
-* _2026-12-23 10:21:09 &#43;0000 UTC_: <code>10:22:04: I1223 05:22:04.100743    1888 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20407/pull-kubevirt-e2e-k8s-1.36-windows2016/2135681673847640064#1:build-log.txt%3A630)
-
-
-<details>
-<summary>secondary evidence</summary>
-
-
-* <strong>cleanup</strong>: <code>make: *** [Makefile:190: cluster-down] Error 1</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20407/pull-kubevirt-e2e-k8s-1.36-windows2016/2135681673847640064#1:build-log.txt%3A2102)
-
-<details><summary>context</summary>
-<pre>./kubevirtci/cluster-up/down.sh
-10:36:02: selecting podman as container runtime
-10:36:47: Error response from daemon: volume pull-kubevirt-e2e-k8s-1.36-windows2016 is being used by the following container(s): 44938b1841eb5311b1fc09ce1a72c62410195562dff9f43c894621c360df9d3a: volume is being used
-make: *** [Makefile:190: cluster-down] Error 1
-&#43; true
-&#43; exit 1
-&#43; EXIT_VALUE=1</pre>
 </details>
 
 
@@ -1259,6 +1259,46 @@ make: *** [Makefile:190: cluster-down] Error 1
 ### sig-compute (2x / 50.00%)
 
 
+#### needs-investigation (1x / 50.00%)
+
+<details>
+<summary> no initiating failure identified (1x / 50.00%) </summary>
+
+<hr/>
+
+**1x**: _2026-12-23 10:21:09 &#43;0000 UTC_: <code>10:22:04: I1223 05:22:04.100743    1888 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20407/pull-kubevirt-e2e-k8s-1.36-windows2016/2135681673847640064#1:build-log.txt%3A630)
+<details>
+<summary>all...</summary>
+
+* _2026-12-23 10:21:09 &#43;0000 UTC_: <code>10:22:04: I1223 05:22:04.100743    1888 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20407/pull-kubevirt-e2e-k8s-1.36-windows2016/2135681673847640064#1:build-log.txt%3A630)
+
+
+<details>
+<summary>secondary evidence</summary>
+
+
+* <strong>cleanup</strong>: <code>make: *** [Makefile:190: cluster-down] Error 1</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20407/pull-kubevirt-e2e-k8s-1.36-windows2016/2135681673847640064#1:build-log.txt%3A2102)
+
+<details><summary>context</summary>
+<pre>./kubevirtci/cluster-up/down.sh
+10:36:02: selecting podman as container runtime
+10:36:47: Error response from daemon: volume pull-kubevirt-e2e-k8s-1.36-windows2016 is being used by the following container(s): 44938b1841eb5311b1fc09ce1a72c62410195562dff9f43c894621c360df9d3a: volume is being used
+make: *** [Makefile:190: cluster-down] Error 1
+&#43; true
+&#43; exit 1
+&#43; EXIT_VALUE=1</pre>
+</details>
+
+
+</details>
+
+
+
+</details>
+
+<hr/>
+</details>
+
 #### external (1x / 50.00%)
 
 <details>
@@ -1411,46 +1451,6 @@ make: *** [Makefile:177: cluster-down] Error 1
 <hr/>
 </details>
 
-#### needs-investigation (1x / 50.00%)
-
-<details>
-<summary> no initiating failure identified (1x / 50.00%) </summary>
-
-<hr/>
-
-**1x**: _2026-12-23 10:21:09 &#43;0000 UTC_: <code>10:22:04: I1223 05:22:04.100743    1888 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20407/pull-kubevirt-e2e-k8s-1.36-windows2016/2135681673847640064#1:build-log.txt%3A630)
-<details>
-<summary>all...</summary>
-
-* _2026-12-23 10:21:09 &#43;0000 UTC_: <code>10:22:04: I1223 05:22:04.100743    1888 request.go:1500] &#34;Body was not decodable (unable to check for Status)&#34; err=&#34;couldn&#39;t get version/kind; json parse error: json: cannot unmarshal array into Go value of type struct { APIVersion string \&#34;json:\\\&#34;apiVersion,omitempty\\\&#34;\&#34;; Kind string \&#34;json:\\\&#34;kind,omitempty\\\&#34;\&#34; }&#34;</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20407/pull-kubevirt-e2e-k8s-1.36-windows2016/2135681673847640064#1:build-log.txt%3A630)
-
-
-<details>
-<summary>secondary evidence</summary>
-
-
-* <strong>cleanup</strong>: <code>make: *** [Makefile:190: cluster-down] Error 1</code> [build-log](https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20407/pull-kubevirt-e2e-k8s-1.36-windows2016/2135681673847640064#1:build-log.txt%3A2102)
-
-<details><summary>context</summary>
-<pre>./kubevirtci/cluster-up/down.sh
-10:36:02: selecting podman as container runtime
-10:36:47: Error response from daemon: volume pull-kubevirt-e2e-k8s-1.36-windows2016 is being used by the following container(s): 44938b1841eb5311b1fc09ce1a72c62410195562dff9f43c894621c360df9d3a: volume is being used
-make: *** [Makefile:190: cluster-down] Error 1
-&#43; true
-&#43; exit 1
-&#43; EXIT_VALUE=1</pre>
-</details>
-
-
-</details>
-
-
-
-</details>
-
-<hr/>
-</details>
-
 ### sig-monitoring (1x / 25.00%)
 
 
@@ -1522,4 +1522,4 @@ make: *** [Makefile:187: cluster-up] Error 1
 <hr/>
 </details>
 
-Last updated: 2026-12-26 06:11:22
+Last updated: 2026-12-26 09:08:07
