@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"reflect"
 	"testing"
 	"time"
 )
@@ -254,5 +255,48 @@ func TestAnalyzeLaneRate(t *testing.T) {
 	}
 	if sometimesFails.RecentFailures[0].Message != "error msg 1" {
 		t.Errorf("sometimes-fails: first failure message = %q, want %q", sometimesFails.RecentFailures[0].Message, "error msg 1")
+	}
+}
+
+func TestAnalyzeLaneRateWireStatusesCountPassWithSkipsAndFlaky(t *testing.T) {
+	now := time.Now().UTC()
+	table := testGridTableResponse{
+		ColumnIDs: []string{"101", "102", "103", "104", "105"},
+		Tests: []testGridTest{{
+			Name: "mixed results",
+			// Literal wire values keep this test independent of the production constants.
+			Statuses: []testGridStatus{{Count: 1, Value: 1}, {Count: 1, Value: 3}, {Count: 1, Value: 12}, {Count: 1, Value: 13}, {Count: 1, Value: 0}},
+		}},
+	}
+	for i := range table.ColumnIDs {
+		table.Timestamps = append(table.Timestamps, now.Add(-time.Duration(i+1)*time.Hour).UnixMilli())
+	}
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		if err := json.NewEncoder(w).Encode(table); err != nil {
+			t.Errorf("serve TestGrid: %v", err)
+		}
+	}))
+	defer server.Close()
+	oldURL := testgridBaseURL
+	testgridBaseURL = server.URL
+	t.Cleanup(func() { testgridBaseURL = oldURL })
+
+	result, err := AnalyzeLaneRate(server.URL+"/dashboard#lane", 1)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(result.FailedTests) != 1 {
+		t.Fatalf("failed tests=%+v, want the mixed-result test", result.FailedTests)
+	}
+	got := result.FailedTests[0]
+	if got.Succeeded != 2 || got.Failed != 2 || got.Skipped != 1 || got.TotalRuns != 4 || got.SuccessRate != 50 {
+		t.Errorf("wire status counts=%+v, want success=2 failure=2 skipped=1 executed=4 success-rate=50%%", got)
+	}
+	var ids []string
+	for _, failure := range got.RecentFailures {
+		ids = append(ids, failure.BuildID)
+	}
+	if !reflect.DeepEqual(ids, []string{"103", "104"}) {
+		t.Errorf("failed build IDs=%v, want only FAIL=103 and FLAKY=104", ids)
 	}
 }

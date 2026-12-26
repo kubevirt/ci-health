@@ -708,6 +708,7 @@ func init() {
 	rootCmd.AddCommand(discoverLanesCmd)
 	rootCmd.AddCommand(showLogCmd)
 	rootCmd.AddCommand(logGrepStatsCmd)
+	rootCmd.AddCommand(newWeeklyTriageCommand())
 	generateCmd.AddCommand(yamlCmd)
 	generateCmd.AddCommand(mdCmd)
 	generateCmd.AddCommand(reportCmd)
