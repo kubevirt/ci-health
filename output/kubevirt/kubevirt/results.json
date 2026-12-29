@@ -1,11 +1,11 @@
 {
- "EndDate": "2026-12-29T09:01:42Z",
+ "EndDate": "2026-12-29T12:01:53Z",
  "DataDays": 7,
  "Source": "kubevirt/kubevirt",
  "Data": {
   "AverageMergeQueueLength": {
-   "Avg": 1.14,
-   "Std": 1.36,
+   "Avg": 1.29,
+   "Std": 2.37,
    "Number": 0,
    "NoRetest": 0,
    "SIGComputeRetest": 0,
@@ -30,20 +30,12 @@
    "DataPoints": [
     {
      "Value": 0,
-     "Date": "2026-12-29T09:01:42Z"
+     "Date": "2026-12-29T12:01:53Z"
     },
     {
-     "Value": 3,
-     "Date": "2026-12-28T09:01:42Z",
+     "Value": 1,
+     "Date": "2026-12-28T12:01:53Z",
      "PRs": [
-      {
-       "Number": 20622,
-       "MergedAt": "2026-12-28T09:27:39Z"
-      },
-      {
-       "Number": 20606,
-       "MergedAt": "2026-12-28T09:09:36Z"
-      },
       {
        "Number": 20443,
        "MergedAt": "2026-12-28T13:39:37Z"
@@ -52,24 +44,20 @@
     },
     {
      "Value": 0,
-     "Date": "2026-12-27T09:01:42Z"
+     "Date": "2026-12-27T12:01:53Z"
     },
     {
      "Value": 0,
-     "Date": "2026-12-26T09:01:42Z"
+     "Date": "2026-12-26T12:01:53Z"
     },
     {
      "Value": 0,
-     "Date": "2026-12-25T09:01:42Z"
+     "Date": "2026-12-25T12:01:53Z"
     },
     {
-     "Value": 2,
-     "Date": "2026-12-24T09:01:42Z",
+     "Value": 1,
+     "Date": "2026-12-24T12:01:53Z",
      "PRs": [
-      {
-       "Number": 20532,
-       "MergedAt": "2026-12-24T11:18:41Z"
-      },
       {
        "Number": 20405,
        "MergedAt": "2026-12-24T14:58:42Z"
@@ -77,12 +65,24 @@
      ]
     },
     {
-     "Value": 3,
-     "Date": "2026-12-23T09:01:42Z",
+     "Value": 7,
+     "Date": "2026-12-23T12:01:53Z",
      "PRs": [
+      {
+       "Number": 20488,
+       "MergedAt": "2026-12-23T20:31:00Z"
+      },
       {
        "Number": 20470,
        "MergedAt": "2026-12-23T20:30:51Z"
+      },
+      {
+       "Number": 20407,
+       "MergedAt": "2026-12-23T17:36:50Z"
+      },
+      {
+       "Number": 20406,
+       "MergedAt": "2026-12-23T20:30:43Z"
       },
       {
        "Number": 20306,
@@ -91,6 +91,10 @@
       {
        "Number": 20276,
        "MergedAt": "2026-12-23T14:18:13Z"
+      },
+      {
+       "Number": 20113,
+       "MergedAt": "2026-12-23T17:36:42Z"
       }
      ]
     }
@@ -121,6 +125,15 @@
    "QuarantineSigMonitoring": 0,
    "FailedJobLeaderBoard": null,
    "DataPoints": [
+    {
+     "Value": 1,
+     "PRs": [
+      {
+       "Number": 20647,
+       "MergedAt": "2026-12-29T10:11:37Z"
+      }
+     ]
+    },
     {
      "Value": 1,
      "PRs": [
@@ -271,15 +284,6 @@
       {
        "Number": 20497,
        "MergedAt": "2026-12-22T22:18:20Z"
-      }
-     ]
-    },
-    {
-     "Value": 1,
-     "PRs": [
-      {
-       "Number": 20495,
-       "MergedAt": "2026-12-22T10:19:35Z"
       }
      ]
     },
@@ -521,8 +525,8 @@
      "Value": 0,
      "PRs": [
       {
-       "Number": 20619,
-       "MergedAt": "2026-12-26T10:19:33Z"
+       "Number": 20606,
+       "MergedAt": "2026-12-28T09:09:36Z"
       }
      ]
     },
@@ -536,11 +540,110 @@
      ]
     },
     {
+     "Value": 0,
+     "PRs": [
+      {
+       "Number": 20514,
+       "MergedAt": "2026-12-23T22:34:40Z"
+      }
+     ]
+    },
+    {
+     "Value": 0,
+     "PRs": [
+      {
+       "Number": 20484,
+       "MergedAt": "2026-12-22T17:12:14Z"
+      }
+     ]
+    },
+    {
+     "Value": 0,
+     "PRs": [
+      {
+       "Number": 20113,
+       "MergedAt": "2026-12-23T17:36:42Z"
+      }
+     ]
+    },
+    {
      "Value": 1,
      "PRs": [
       {
-       "Number": 20531,
-       "MergedAt": "2026-12-24T08:18:39Z"
+       "Number": 19227,
+       "MergedAt": "2026-12-22T20:54:13Z"
+      }
+     ]
+    },
+    {
+     "Value": 0,
+     "PRs": [
+      {
+       "Number": 20647,
+       "MergedAt": "2026-12-29T10:11:37Z"
+      }
+     ]
+    },
+    {
+     "Value": 0,
+     "PRs": [
+      {
+       "Number": 20638,
+       "MergedAt": "2026-12-29T00:15:36Z"
+      }
+     ]
+    },
+    {
+     "Value": 0,
+     "PRs": [
+      {
+       "Number": 20631,
+       "MergedAt": "2026-12-28T22:53:45Z"
+      }
+     ]
+    },
+    {
+     "Value": 0,
+     "PRs": [
+      {
+       "Number": 20475,
+       "MergedAt": "2026-12-23T01:06:11Z"
+      }
+     ]
+    },
+    {
+     "Value": 0,
+     "PRs": [
+      {
+       "Number": 20452,
+       "MergedAt": "2026-12-28T14:23:37Z"
+      }
+     ]
+    },
+    {
+     "Value": 0,
+     "PRs": [
+      {
+       "Number": 20406,
+       "MergedAt": "2026-12-23T20:30:43Z"
+      }
+     ]
+    },
+    {
+     "Value": 1,
+     "PRs": [
+      {
+       "Number": 20244,
+       "MergedAt": "2026-12-22T22:18:12Z"
+      }
+     ]
+    },
+    {
+     "Value": 0,
+     "PRs": [
+      {
+       "Number": 20619,
+       "MergedAt": "2026-12-26T10:19:33Z"
       }
      ]
     },
@@ -557,8 +660,26 @@
      "Value": 0,
      "PRs": [
       {
-       "Number": 20475,
-       "MergedAt": "2026-12-23T01:06:11Z"
+       "Number": 20358,
+       "MergedAt": "2026-12-23T23:20:40Z"
+      }
+     ]
+    },
+    {
+     "Value": 0,
+     "PRs": [
+      {
+       "Number": 20268,
+       "MergedAt": "2026-12-22T15:44:22Z"
+      }
+     ]
+    },
+    {
+     "Value": 0,
+     "PRs": [
+      {
+       "Number": 20251,
+       "MergedAt": "2026-12-28T22:53:36Z"
       }
      ]
     },
@@ -566,8 +687,89 @@
      "Value": 1,
      "PRs": [
       {
-       "Number": 20244,
-       "MergedAt": "2026-12-22T22:18:12Z"
+       "Number": 20502,
+       "MergedAt": "2026-12-28T19:49:38Z"
+      }
+     ]
+    },
+    {
+     "Value": 0,
+     "PRs": [
+      {
+       "Number": 20407,
+       "MergedAt": "2026-12-23T17:36:50Z"
+      }
+     ]
+    },
+    {
+     "Value": 0,
+     "PRs": [
+      {
+       "Number": 20405,
+       "MergedAt": "2026-12-24T14:58:42Z"
+      }
+     ]
+    },
+    {
+     "Value": 2,
+     "PRs": [
+      {
+       "Number": 20306,
+       "MergedAt": "2026-12-23T13:18:13Z"
+      }
+     ]
+    },
+    {
+     "Value": 0,
+     "PRs": [
+      {
+       "Number": 20632,
+       "MergedAt": "2026-12-28T07:35:36Z"
+      }
+     ]
+    },
+    {
+     "Value": 0,
+     "PRs": [
+      {
+       "Number": 20470,
+       "MergedAt": "2026-12-23T20:30:51Z"
+      }
+     ]
+    },
+    {
+     "Value": 1,
+     "PRs": [
+      {
+       "Number": 20633,
+       "MergedAt": "2026-12-28T13:39:45Z"
+      }
+     ]
+    },
+    {
+     "Value": 0,
+     "PRs": [
+      {
+       "Number": 20493,
+       "MergedAt": "2026-12-28T20:11:37Z"
+      }
+     ]
+    },
+    {
+     "Value": 0,
+     "PRs": [
+      {
+       "Number": 20441,
+       "MergedAt": "2026-12-27T04:43:34Z"
+      }
+     ]
+    },
+    {
+     "Value": 0,
+     "PRs": [
+      {
+       "Number": 20398,
+       "MergedAt": "2026-12-24T03:08:40Z"
       }
      ]
     },
@@ -590,96 +792,6 @@
      ]
     },
     {
-     "Value": 1,
-     "PRs": [
-      {
-       "Number": 20633,
-       "MergedAt": "2026-12-28T13:39:45Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
-       "Number": 20630,
-       "MergedAt": "2026-12-28T01:29:36Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
-       "Number": 20606,
-       "MergedAt": "2026-12-28T09:09:36Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
-       "Number": 20470,
-       "MergedAt": "2026-12-23T20:30:51Z"
-      }
-     ]
-    },
-    {
-     "Value": 2,
-     "PRs": [
-      {
-       "Number": 20306,
-       "MergedAt": "2026-12-23T13:18:13Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
-       "Number": 20113,
-       "MergedAt": "2026-12-23T17:36:42Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
-       "Number": 20523,
-       "MergedAt": "2026-12-23T20:31:09Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
-       "Number": 20441,
-       "MergedAt": "2026-12-27T04:43:34Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
-       "Number": 20407,
-       "MergedAt": "2026-12-23T17:36:50Z"
-      }
-     ]
-    },
-    {
-     "Value": 1,
-     "PRs": [
-      {
-       "Number": 20276,
-       "MergedAt": "2026-12-23T14:18:13Z"
-      }
-     ]
-    },
-    {
      "Value": 0,
      "PRs": [
       {
@@ -692,161 +804,8 @@
      "Value": 0,
      "PRs": [
       {
-       "Number": 20510,
-       "MergedAt": "2026-12-23T05:52:11Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
        "Number": 20503,
        "MergedAt": "2026-12-23T01:54:11Z"
-      }
-     ]
-    },
-    {
-     "Value": 1,
-     "PRs": [
-      {
-       "Number": 20502,
-       "MergedAt": "2026-12-28T19:49:38Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
-       "Number": 20484,
-       "MergedAt": "2026-12-22T17:12:14Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
-       "Number": 20443,
-       "MergedAt": "2026-12-28T13:39:37Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
-       "Number": 20358,
-       "MergedAt": "2026-12-23T23:20:40Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
-       "Number": 20251,
-       "MergedAt": "2026-12-28T22:53:36Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
-       "Number": 20632,
-       "MergedAt": "2026-12-28T07:35:36Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
-       "Number": 20514,
-       "MergedAt": "2026-12-23T22:34:40Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
-       "Number": 20495,
-       "MergedAt": "2026-12-22T10:19:35Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
-       "Number": 20493,
-       "MergedAt": "2026-12-28T20:11:37Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
-       "Number": 20406,
-       "MergedAt": "2026-12-23T20:30:43Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
-       "Number": 20398,
-       "MergedAt": "2026-12-24T03:08:40Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
-       "Number": 20072,
-       "MergedAt": "2026-12-28T22:33:36Z"
-      }
-     ]
-    },
-    {
-     "Value": 1,
-     "PRs": [
-      {
-       "Number": 19227,
-       "MergedAt": "2026-12-22T20:54:13Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
-       "Number": 20485,
-       "MergedAt": "2026-12-22T13:54:14Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
-       "Number": 20268,
-       "MergedAt": "2026-12-22T15:44:22Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
-       "Number": 20631,
-       "MergedAt": "2026-12-28T22:53:45Z"
       }
      ]
     },
@@ -863,8 +822,8 @@
      "Value": 0,
      "PRs": [
       {
-       "Number": 20452,
-       "MergedAt": "2026-12-28T14:23:37Z"
+       "Number": 20485,
+       "MergedAt": "2026-12-22T13:54:14Z"
       }
      ]
     },
@@ -872,8 +831,17 @@
      "Value": 0,
      "PRs": [
       {
-       "Number": 20405,
-       "MergedAt": "2026-12-24T14:58:42Z"
+       "Number": 20443,
+       "MergedAt": "2026-12-28T13:39:37Z"
+      }
+     ]
+    },
+    {
+     "Value": 1,
+     "PRs": [
+      {
+       "Number": 20276,
+       "MergedAt": "2026-12-23T14:18:13Z"
       }
      ]
     },
@@ -881,8 +849,44 @@
      "Value": 0,
      "PRs": [
       {
-       "Number": 20638,
-       "MergedAt": "2026-12-29T00:15:36Z"
+       "Number": 20072,
+       "MergedAt": "2026-12-28T22:33:36Z"
+      }
+     ]
+    },
+    {
+     "Value": 0,
+     "PRs": [
+      {
+       "Number": 20630,
+       "MergedAt": "2026-12-28T01:29:36Z"
+      }
+     ]
+    },
+    {
+     "Value": 1,
+     "PRs": [
+      {
+       "Number": 20531,
+       "MergedAt": "2026-12-24T08:18:39Z"
+      }
+     ]
+    },
+    {
+     "Value": 0,
+     "PRs": [
+      {
+       "Number": 20523,
+       "MergedAt": "2026-12-23T20:31:09Z"
+      }
+     ]
+    },
+    {
+     "Value": 0,
+     "PRs": [
+      {
+       "Number": 20510,
+       "MergedAt": "2026-12-23T05:52:11Z"
       }
      ]
     }
@@ -914,11 +918,56 @@
    "FailedJobLeaderBoard": null,
    "DataPoints": [
     {
-     "Value": 0.25,
+     "Value": 0.23,
      "PRs": [
       {
-       "Number": 20405,
-       "MergedAt": "2026-12-24T14:58:42Z"
+       "Number": 20637,
+       "MergedAt": "2026-12-28T20:11:45Z"
+      }
+     ]
+    },
+    {
+     "Value": 0.11,
+     "PRs": [
+      {
+       "Number": 20532,
+       "MergedAt": "2026-12-24T11:18:41Z"
+      }
+     ]
+    },
+    {
+     "Value": 0.29,
+     "PRs": [
+      {
+       "Number": 19227,
+       "MergedAt": "2026-12-22T20:54:13Z"
+      }
+     ]
+    },
+    {
+     "Value": 0.32,
+     "PRs": [
+      {
+       "Number": 20638,
+       "MergedAt": "2026-12-29T00:15:36Z"
+      }
+     ]
+    },
+    {
+     "Value": 0,
+     "PRs": [
+      {
+       "Number": 20632,
+       "MergedAt": "2026-12-28T07:35:36Z"
+      }
+     ]
+    },
+    {
+     "Value": 0,
+     "PRs": [
+      {
+       "Number": 20485,
+       "MergedAt": "2026-12-22T13:54:14Z"
       }
      ]
     },
@@ -932,56 +981,11 @@
      ]
     },
     {
-     "Value": 0.07,
+     "Value": 0.38,
      "PRs": [
       {
-       "Number": 20622,
-       "MergedAt": "2026-12-28T09:27:39Z"
-      }
-     ]
-    },
-    {
-     "Value": 0.27,
-     "PRs": [
-      {
-       "Number": 20493,
-       "MergedAt": "2026-12-28T20:11:37Z"
-      }
-     ]
-    },
-    {
-     "Value": 0.3,
-     "PRs": [
-      {
-       "Number": 20407,
-       "MergedAt": "2026-12-23T17:36:50Z"
-      }
-     ]
-    },
-    {
-     "Value": 0.21,
-     "PRs": [
-      {
-       "Number": 20306,
-       "MergedAt": "2026-12-23T13:18:13Z"
-      }
-     ]
-    },
-    {
-     "Value": 0.27,
-     "PRs": [
-      {
-       "Number": 20276,
-       "MergedAt": "2026-12-23T14:18:13Z"
-      }
-     ]
-    },
-    {
-     "Value": 0.26,
-     "PRs": [
-      {
-       "Number": 20268,
-       "MergedAt": "2026-12-22T15:44:22Z"
+       "Number": 20251,
+       "MergedAt": "2026-12-28T22:53:36Z"
       }
      ]
     },
@@ -1004,11 +1008,11 @@
      ]
     },
     {
-     "Value": 0.11,
+     "Value": 0.07,
      "PRs": [
       {
-       "Number": 20532,
-       "MergedAt": "2026-12-24T11:18:41Z"
+       "Number": 20622,
+       "MergedAt": "2026-12-28T09:27:39Z"
       }
      ]
     },
@@ -1031,74 +1035,11 @@
      ]
     },
     {
-     "Value": 0.32,
-     "PRs": [
-      {
-       "Number": 20358,
-       "MergedAt": "2026-12-23T23:20:40Z"
-      }
-     ]
-    },
-    {
-     "Value": 0.29,
-     "PRs": [
-      {
-       "Number": 19227,
-       "MergedAt": "2026-12-22T20:54:13Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
-       "Number": 20485,
-       "MergedAt": "2026-12-22T13:54:14Z"
-      }
-     ]
-    },
-    {
-     "Value": 0.45,
-     "PRs": [
-      {
-       "Number": 20475,
-       "MergedAt": "2026-12-23T01:06:11Z"
-      }
-     ]
-    },
-    {
-     "Value": 0.38,
-     "PRs": [
-      {
-       "Number": 20251,
-       "MergedAt": "2026-12-28T22:53:36Z"
-      }
-     ]
-    },
-    {
-     "Value": 0.24,
-     "PRs": [
-      {
-       "Number": 20113,
-       "MergedAt": "2026-12-23T17:36:42Z"
-      }
-     ]
-    },
-    {
      "Value": 0.25,
      "PRs": [
       {
-       "Number": 20443,
-       "MergedAt": "2026-12-28T13:39:37Z"
-      }
-     ]
-    },
-    {
-     "Value": 0.01,
-     "PRs": [
-      {
-       "Number": 20441,
-       "MergedAt": "2026-12-27T04:43:34Z"
+       "Number": 20405,
+       "MergedAt": "2026-12-24T14:58:42Z"
       }
      ]
     },
@@ -1112,47 +1053,11 @@
      ]
     },
     {
-     "Value": 0.23,
+     "Value": 0.24,
      "PRs": [
       {
-       "Number": 20637,
-       "MergedAt": "2026-12-28T20:11:45Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
-       "Number": 20632,
-       "MergedAt": "2026-12-28T07:35:36Z"
-      }
-     ]
-    },
-    {
-     "Value": 0.14,
-     "PRs": [
-      {
-       "Number": 20484,
-       "MergedAt": "2026-12-22T17:12:14Z"
-      }
-     ]
-    },
-    {
-     "Value": 0.32,
-     "PRs": [
-      {
-       "Number": 20638,
-       "MergedAt": "2026-12-29T00:15:36Z"
-      }
-     ]
-    },
-    {
-     "Value": 0.03,
-     "PRs": [
-      {
-       "Number": 20606,
-       "MergedAt": "2026-12-28T09:09:36Z"
+       "Number": 20113,
+       "MergedAt": "2026-12-23T17:36:42Z"
       }
      ]
     },
@@ -1166,11 +1071,11 @@
      ]
     },
     {
-     "Value": 0.39,
+     "Value": 0.27,
      "PRs": [
       {
-       "Number": 20488,
-       "MergedAt": "2026-12-23T20:31:00Z"
+       "Number": 20493,
+       "MergedAt": "2026-12-28T20:11:37Z"
       }
      ]
     },
@@ -1180,6 +1085,105 @@
       {
        "Number": 20406,
        "MergedAt": "2026-12-23T20:30:43Z"
+      }
+     ]
+    },
+    {
+     "Value": 0.27,
+     "PRs": [
+      {
+       "Number": 20276,
+       "MergedAt": "2026-12-23T14:18:13Z"
+      }
+     ]
+    },
+    {
+     "Value": 0.26,
+     "PRs": [
+      {
+       "Number": 20268,
+       "MergedAt": "2026-12-22T15:44:22Z"
+      }
+     ]
+    },
+    {
+     "Value": 0.14,
+     "PRs": [
+      {
+       "Number": 20484,
+       "MergedAt": "2026-12-22T17:12:14Z"
+      }
+     ]
+    },
+    {
+     "Value": 0.3,
+     "PRs": [
+      {
+       "Number": 20407,
+       "MergedAt": "2026-12-23T17:36:50Z"
+      }
+     ]
+    },
+    {
+     "Value": 0.39,
+     "PRs": [
+      {
+       "Number": 20488,
+       "MergedAt": "2026-12-23T20:31:00Z"
+      }
+     ]
+    },
+    {
+     "Value": 0.45,
+     "PRs": [
+      {
+       "Number": 20475,
+       "MergedAt": "2026-12-23T01:06:11Z"
+      }
+     ]
+    },
+    {
+     "Value": 0.25,
+     "PRs": [
+      {
+       "Number": 20443,
+       "MergedAt": "2026-12-28T13:39:37Z"
+      }
+     ]
+    },
+    {
+     "Value": 0.21,
+     "PRs": [
+      {
+       "Number": 20306,
+       "MergedAt": "2026-12-23T13:18:13Z"
+      }
+     ]
+    },
+    {
+     "Value": 0.03,
+     "PRs": [
+      {
+       "Number": 20606,
+       "MergedAt": "2026-12-28T09:09:36Z"
+      }
+     ]
+    },
+    {
+     "Value": 0.01,
+     "PRs": [
+      {
+       "Number": 20441,
+       "MergedAt": "2026-12-27T04:43:34Z"
+      }
+     ]
+    },
+    {
+     "Value": 0.32,
+     "PRs": [
+      {
+       "Number": 20358,
+       "MergedAt": "2026-12-23T23:20:40Z"
       }
      ]
     }
@@ -1214,152 +1218,8 @@
      "Value": 0,
      "PRs": [
       {
-       "Number": 20484,
-       "MergedAt": "2026-12-22T17:12:14Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
-       "Number": 20358,
-       "MergedAt": "2026-12-23T23:20:40Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
-       "Number": 20268,
-       "MergedAt": "2026-12-22T15:44:22Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
-       "Number": 20638,
-       "MergedAt": "2026-12-29T00:15:36Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
-       "Number": 20619,
-       "MergedAt": "2026-12-26T10:19:33Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
-       "Number": 20405,
-       "MergedAt": "2026-12-24T14:58:42Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
-       "Number": 20072,
-       "MergedAt": "2026-12-28T22:33:36Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
-       "Number": 20510,
-       "MergedAt": "2026-12-23T05:52:11Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
-       "Number": 20503,
-       "MergedAt": "2026-12-23T01:54:11Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
-       "Number": 20485,
-       "MergedAt": "2026-12-22T13:54:14Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
-       "Number": 20631,
-       "MergedAt": "2026-12-28T22:53:45Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
        "Number": 20493,
        "MergedAt": "2026-12-28T20:11:37Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
-       "Number": 20475,
-       "MergedAt": "2026-12-23T01:06:11Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
-       "Number": 20637,
-       "MergedAt": "2026-12-28T20:11:45Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
-       "Number": 20632,
-       "MergedAt": "2026-12-28T07:35:36Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
-       "Number": 20532,
-       "MergedAt": "2026-12-24T11:18:41Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
-       "Number": 20495,
-       "MergedAt": "2026-12-22T10:19:35Z"
       }
      ]
     },
@@ -1376,8 +1236,80 @@
      "Value": 0,
      "PRs": [
       {
+       "Number": 20358,
+       "MergedAt": "2026-12-23T23:20:40Z"
+      }
+     ]
+    },
+    {
+     "Value": 0,
+     "PRs": [
+      {
        "Number": 20630,
        "MergedAt": "2026-12-28T01:29:36Z"
+      }
+     ]
+    },
+    {
+     "Value": 0,
+     "PRs": [
+      {
+       "Number": 20406,
+       "MergedAt": "2026-12-23T20:30:43Z"
+      }
+     ]
+    },
+    {
+     "Value": 0,
+     "PRs": [
+      {
+       "Number": 20405,
+       "MergedAt": "2026-12-24T14:58:42Z"
+      }
+     ]
+    },
+    {
+     "Value": 0,
+     "PRs": [
+      {
+       "Number": 20637,
+       "MergedAt": "2026-12-28T20:11:45Z"
+      }
+     ]
+    },
+    {
+     "Value": 0,
+     "PRs": [
+      {
+       "Number": 20532,
+       "MergedAt": "2026-12-24T11:18:41Z"
+      }
+     ]
+    },
+    {
+     "Value": 0,
+     "PRs": [
+      {
+       "Number": 20485,
+       "MergedAt": "2026-12-22T13:54:14Z"
+      }
+     ]
+    },
+    {
+     "Value": 0,
+     "PRs": [
+      {
+       "Number": 20647,
+       "MergedAt": "2026-12-29T10:11:37Z"
+      }
+     ]
+    },
+    {
+     "Value": 0,
+     "PRs": [
+      {
+       "Number": 20622,
+       "MergedAt": "2026-12-28T09:27:39Z"
       }
      ]
     },
@@ -1403,8 +1335,8 @@
      "Value": 0,
      "PRs": [
       {
-       "Number": 20406,
-       "MergedAt": "2026-12-23T20:30:43Z"
+       "Number": 20452,
+       "MergedAt": "2026-12-28T14:23:37Z"
       }
      ]
     },
@@ -1412,8 +1344,8 @@
      "Value": 0,
      "PRs": [
       {
-       "Number": 20398,
-       "MergedAt": "2026-12-24T03:08:40Z"
+       "Number": 20072,
+       "MergedAt": "2026-12-28T22:33:36Z"
       }
      ]
     },
@@ -1421,8 +1353,8 @@
      "Value": 0,
      "PRs": [
       {
-       "Number": 20251,
-       "MergedAt": "2026-12-28T22:53:36Z"
+       "Number": 20638,
+       "MergedAt": "2026-12-29T00:15:36Z"
       }
      ]
     },
@@ -1430,35 +1362,8 @@
      "Value": 0,
      "PRs": [
       {
-       "Number": 20441,
-       "MergedAt": "2026-12-27T04:43:34Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
-       "Number": 20622,
-       "MergedAt": "2026-12-28T09:27:39Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
-       "Number": 20606,
-       "MergedAt": "2026-12-28T09:09:36Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
-       "Number": 20523,
-       "MergedAt": "2026-12-23T20:31:09Z"
+       "Number": 20484,
+       "MergedAt": "2026-12-22T17:12:14Z"
       }
      ]
     },
@@ -1475,8 +1380,35 @@
      "Value": 0,
      "PRs": [
       {
-       "Number": 20113,
-       "MergedAt": "2026-12-23T17:36:42Z"
+       "Number": 20441,
+       "MergedAt": "2026-12-27T04:43:34Z"
+      }
+     ]
+    },
+    {
+     "Value": 0,
+     "PRs": [
+      {
+       "Number": 20398,
+       "MergedAt": "2026-12-24T03:08:40Z"
+      }
+     ]
+    },
+    {
+     "Value": 0,
+     "PRs": [
+      {
+       "Number": 20631,
+       "MergedAt": "2026-12-28T22:53:45Z"
+      }
+     ]
+    },
+    {
+     "Value": 0,
+     "PRs": [
+      {
+       "Number": 20523,
+       "MergedAt": "2026-12-23T20:31:09Z"
       }
      ]
     },
@@ -1493,8 +1425,8 @@
      "Value": 0,
      "PRs": [
       {
-       "Number": 20452,
-       "MergedAt": "2026-12-28T14:23:37Z"
+       "Number": 20475,
+       "MergedAt": "2026-12-23T01:06:11Z"
       }
      ]
     },
@@ -1504,6 +1436,78 @@
       {
        "Number": 20443,
        "MergedAt": "2026-12-28T13:39:37Z"
+      }
+     ]
+    },
+    {
+     "Value": 0,
+     "PRs": [
+      {
+       "Number": 20268,
+       "MergedAt": "2026-12-22T15:44:22Z"
+      }
+     ]
+    },
+    {
+     "Value": 0,
+     "PRs": [
+      {
+       "Number": 20113,
+       "MergedAt": "2026-12-23T17:36:42Z"
+      }
+     ]
+    },
+    {
+     "Value": 0,
+     "PRs": [
+      {
+       "Number": 20619,
+       "MergedAt": "2026-12-26T10:19:33Z"
+      }
+     ]
+    },
+    {
+     "Value": 0,
+     "PRs": [
+      {
+       "Number": 20251,
+       "MergedAt": "2026-12-28T22:53:36Z"
+      }
+     ]
+    },
+    {
+     "Value": 0,
+     "PRs": [
+      {
+       "Number": 20632,
+       "MergedAt": "2026-12-28T07:35:36Z"
+      }
+     ]
+    },
+    {
+     "Value": 0,
+     "PRs": [
+      {
+       "Number": 20606,
+       "MergedAt": "2026-12-28T09:09:36Z"
+      }
+     ]
+    },
+    {
+     "Value": 0,
+     "PRs": [
+      {
+       "Number": 20510,
+       "MergedAt": "2026-12-23T05:52:11Z"
+      }
+     ]
+    },
+    {
+     "Value": 0,
+     "PRs": [
+      {
+       "Number": 20503,
+       "MergedAt": "2026-12-23T01:54:11Z"
       }
      ]
     }
@@ -1536,7 +1540,7 @@
    "DataPoints": [
     {
      "Value": 15,
-     "Date": "2026-12-29T09:01:42Z"
+     "Date": "2026-12-29T12:01:53Z"
     }
    ]
   },
@@ -1548,16 +1552,16 @@
    "SIGComputeRetest": 3,
    "SIGStorageRetest": 3,
    "SIGNetworkRetest": 1,
-   "SIGOperatorRetest": 1,
-   "SIGCIRetest": 4,
+   "SIGOperatorRetest": 0,
+   "SIGCIRetest": 3,
    "SIGCIExternalRetest": 1,
    "SIGMonitoringRetest": 0,
-   "SIGComputeTotal": 153,
-   "SIGStorageTotal": 65,
-   "SIGNetworkTotal": 126,
-   "SIGOperatorTotal": 64,
-   "SIGCITotal": 439,
-   "SIGMonitoringTotal": 27,
+   "SIGComputeTotal": 147,
+   "SIGStorageTotal": 63,
+   "SIGNetworkTotal": 122,
+   "SIGOperatorTotal": 60,
+   "SIGCITotal": 420,
+   "SIGMonitoringTotal": 25,
    "QuarantineTotal": 0,
    "QuarantineSigCompute": 0,
    "QuarantineSigNetwork": 0,
@@ -1567,26 +1571,26 @@
     {
      "JobName": "pull-kubevirt-e2e-k8s-1.36-sig-storage",
      "FailureCount": 2,
-     "SuccessCount": 30,
+     "SuccessCount": 29,
      "FailureURLs": [
       "https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20638/pull-kubevirt-e2e-k8s-1.36-sig-storage/2137589484147970048",
       "https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20405/pull-kubevirt-e2e-k8s-1.36-sig-storage/2136023547498205184"
      ]
     },
     {
-     "JobName": "pull-kubevirt-e2e-k8s-1.37-sig-monitoring",
+     "JobName": "pull-kubevirt-e2e-k8s-1.36-windows2016",
      "FailureCount": 1,
-     "SuccessCount": 27,
+     "SuccessCount": 29,
      "FailureURLs": [
-      "https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20407/pull-kubevirt-e2e-k8s-1.37-sig-monitoring/2135341267339448320"
+      "https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20407/pull-kubevirt-e2e-k8s-1.36-windows2016/2135681673847640064"
      ]
     },
     {
-     "JobName": "pull-kubevirt-e2e-k8s-1.36-sig-operator",
+     "JobName": "pull-kubevirt-e2e-k8s-1.35-sig-compute-serial-1.8",
      "FailureCount": 1,
-     "SuccessCount": 30,
+     "SuccessCount": 1,
      "FailureURLs": [
-      "https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19912/pull-kubevirt-e2e-k8s-1.36-sig-operator/2135284044529668096"
+      "https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20531/pull-kubevirt-e2e-k8s-1.35-sig-compute-serial-1.8/2135871699000758272"
      ]
     },
     {
@@ -1595,6 +1599,14 @@
      "SuccessCount": 1,
      "FailureURLs": [
       "https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20531/pull-kubevirt-e2e-k8s-1.35-sig-storage-1.8/2135871700657508352"
+     ]
+    },
+    {
+     "JobName": "pull-kubevirt-e2e-k8s-1.37-ipv6-sig-network",
+     "FailureCount": 1,
+     "SuccessCount": 28,
+     "FailureURLs": [
+      "https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20497/pull-kubevirt-e2e-k8s-1.37-ipv6-sig-network/2135345051071418368"
      ]
     },
     {
@@ -1608,23 +1620,15 @@
     {
      "JobName": "pull-kubevirt-e2e-k8s-1.37-sig-storage",
      "FailureCount": 1,
-     "SuccessCount": 26,
+     "SuccessCount": 25,
      "FailureURLs": [
       "https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20475/pull-kubevirt-e2e-k8s-1.37-sig-storage/2135386184904347648"
      ]
     },
     {
-     "JobName": "pull-kubevirt-e2e-k8s-1.36-windows2016",
-     "FailureCount": 1,
-     "SuccessCount": 29,
-     "FailureURLs": [
-      "https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20407/pull-kubevirt-e2e-k8s-1.36-windows2016/2135681673847640064"
-     ]
-    },
-    {
      "JobName": "pull-kubevirt-e2e-k8s-1.37-sig-compute-migrations",
      "FailureCount": 1,
-     "SuccessCount": 27,
+     "SuccessCount": 25,
      "FailureURLs": [
       "https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20406/pull-kubevirt-e2e-k8s-1.37-sig-compute-migrations/2135338353237692416"
      ]
@@ -1635,22 +1639,6 @@
      "SuccessCount": 1,
      "FailureURLs": [
       "https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/19227/pull-kubevirt-e2e-k8s-1.35-sig-compute-migrations-1.8/2135373099678306304"
-     ]
-    },
-    {
-     "JobName": "pull-kubevirt-e2e-k8s-1.35-sig-compute-serial-1.8",
-     "FailureCount": 1,
-     "SuccessCount": 1,
-     "FailureURLs": [
-      "https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20531/pull-kubevirt-e2e-k8s-1.35-sig-compute-serial-1.8/2135871699000758272"
-     ]
-    },
-    {
-     "JobName": "pull-kubevirt-e2e-k8s-1.37-ipv6-sig-network",
-     "FailureCount": 1,
-     "SuccessCount": 28,
-     "FailureURLs": [
-      "https://prow.ci.kubevirt.io/view/gs/kubevirt-prow/pr-logs/pull/kubevirt_kubevirt/20497/pull-kubevirt-e2e-k8s-1.37-ipv6-sig-network/2135345051071418368"
      ]
     },
     {
@@ -1818,7 +1806,7 @@
     {
      "JobName": "pull-kubevirt-e2e-k8s-1.36-sig-network",
      "FailureCount": 0,
-     "SuccessCount": 30,
+     "SuccessCount": 29,
      "FailureURLs": null
     },
     {
@@ -1831,6 +1819,12 @@
      "JobName": "pull-kubevirt-e2e-k8s-1.36-sig-network-sriov-emulated-1.9",
      "FailureCount": 0,
      "SuccessCount": 1,
+     "FailureURLs": null
+    },
+    {
+     "JobName": "pull-kubevirt-e2e-k8s-1.36-sig-operator",
+     "FailureCount": 0,
+     "SuccessCount": 29,
      "FailureURLs": null
     },
     {
@@ -1848,37 +1842,43 @@
     {
      "JobName": "pull-kubevirt-e2e-k8s-1.37-sig-compute",
      "FailureCount": 0,
-     "SuccessCount": 26,
+     "SuccessCount": 25,
      "FailureURLs": null
     },
     {
      "JobName": "pull-kubevirt-e2e-k8s-1.37-sig-compute-serial",
      "FailureCount": 0,
-     "SuccessCount": 27,
+     "SuccessCount": 25,
+     "FailureURLs": null
+    },
+    {
+     "JobName": "pull-kubevirt-e2e-k8s-1.37-sig-monitoring",
+     "FailureCount": 0,
+     "SuccessCount": 25,
      "FailureURLs": null
     },
     {
      "JobName": "pull-kubevirt-e2e-k8s-1.37-sig-network",
      "FailureCount": 0,
-     "SuccessCount": 30,
+     "SuccessCount": 29,
      "FailureURLs": null
     },
     {
      "JobName": "pull-kubevirt-e2e-k8s-1.37-sig-network-smoke",
      "FailureCount": 0,
-     "SuccessCount": 26,
+     "SuccessCount": 24,
      "FailureURLs": null
     },
     {
      "JobName": "pull-kubevirt-e2e-k8s-1.37-sig-operator",
      "FailureCount": 0,
-     "SuccessCount": 27,
+     "SuccessCount": 25,
      "FailureURLs": null
     },
     {
      "JobName": "pull-kubevirt-e2e-k8s-1.37-sig-performance",
      "FailureCount": 0,
-     "SuccessCount": 4,
+     "SuccessCount": 3,
      "FailureURLs": null
     },
     {
@@ -1920,7 +1920,7 @@
     {
      "JobName": "pull-kubevirt-e2e-kind-1.37-sig-compute-arm64",
      "FailureCount": 0,
-     "SuccessCount": 26,
+     "SuccessCount": 25,
      "FailureURLs": null
     },
     {
@@ -1931,6 +1931,15 @@
     }
    ],
    "DataPoints": [
+    {
+     "Value": 0,
+     "PRs": [
+      {
+       "Number": 20647,
+       "MergedAt": "2026-12-29T10:11:37Z"
+      }
+     ]
+    },
     {
      "Value": 1,
      "PRs": [
@@ -2088,15 +2097,6 @@
      "Value": 0,
      "PRs": [
       {
-       "Number": 20495,
-       "MergedAt": "2026-12-22T10:19:35Z"
-      }
-     ]
-    },
-    {
-     "Value": 0,
-     "PRs": [
-      {
        "Number": 20493,
        "MergedAt": "2026-12-28T20:11:37Z"
       }
@@ -2175,7 +2175,7 @@
      ]
     },
     {
-     "Value": 2,
+     "Value": 1,
      "PRs": [
       {
        "Number": 20407,
@@ -2283,7 +2283,7 @@
      ]
     },
     {
-     "Value": 1,
+     "Value": 0,
      "PRs": [
       {
        "Number": 19912,
