@@ -31,7 +31,10 @@ tracks independently, then consolidate findings supported by a shared cause.
 These are different metrics:
 
 - **Lane selection:** strictly more than 5% of **all test failures** in the
-  generated flake-stats report, not percentage of failed lane builds.
+  generated flake-stats report, or a lane failing at least 50% of its
+  non-quarantine test executions with at least five failures — not percentage
+  of failed lane builds. Lanes failing every run can stay under the share cut;
+  the rate axis keeps them in the review.
 - **Recurring cluster:** the same failure signature in more than five distinct
   builds across the selected lanes. Repeated rows for one build count once.
   Recurrence alone does not establish a temporal outage or an infrastructure cause.
@@ -116,7 +119,8 @@ from qualifying failed-build counts, even if their JUnit retains a failure.
 Read the exact output directory logged by the command:
 
 - `report.json`: internal source/rate cohorts, observed bounds, per-build status,
-  uncapped build inventories, failed JUnit text, and evidence gaps.
+  uncapped build inventories, failed JUnit text, recurring test and signature
+  candidates, and evidence gaps.
 - `review.md`: the `overall` and selected-lane outline, preserving source counts,
   shares, order, and TestGrid links. Add the reviewed notes and tracker pointers;
   the collector does not invent them.
@@ -138,7 +142,10 @@ Kubernetes analyzer; disclose when that stage was omitted.
 The CLI's `recurring_test_candidates` groups by normalized test name, **not by
 proven error signature or root cause**. A candidate needs more than five
 completed `FAILURE` builds before it qualifies; do not count `ABORTED` or
-unresolved builds toward that threshold.
+unresolved builds toward that threshold. The `recurring_signature_candidates`
+list additionally clusters normalized JUnit failure texts and primary build-log
+errors across test names under the same rule; treat both as grouping hints and
+consolidate only on inspected evidence.
 
 Load `analyze-build` to interpret the already-produced analyses. Inspect the
 evidence for **every matching build**, not merely representatives; the collector

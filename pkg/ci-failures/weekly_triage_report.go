@@ -39,8 +39,15 @@ func renderWeeklyTriage(result *WeeklyTriageResult) string {
 		review.WriteString("No lanes qualified.\n")
 	}
 	for _, lane := range result.Lanes {
-		fmt.Fprintf(&review, "- [%s](%s) ( ∑=%d, %.2f%% )\n",
-			weeklyMarkdown(lane.Name), lane.URL, lane.Failures, lane.Share)
+		if lane.SelectionReason == "rate" {
+			// Small-share lanes selected by lane failure rate; the flake-stats
+			// outline never showed them, so report share and rate explicitly.
+			fmt.Fprintf(&review, "- [%s](%s) ( ∑=%d, %.2f%% share, %.2f%% lane rate )\n",
+				weeklyMarkdown(lane.Name), lane.URL, lane.Failures, lane.Share, lane.LaneFailureRate)
+		} else {
+			fmt.Fprintf(&review, "- [%s](%s) ( ∑=%d, %.2f%% )\n",
+				weeklyMarkdown(lane.Name), lane.URL, lane.Failures, lane.Share)
+		}
 		if lane.Error != "" {
 			review.WriteString("  - investigation incomplete\n")
 		}

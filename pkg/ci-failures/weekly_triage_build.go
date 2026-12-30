@@ -27,6 +27,7 @@ type WeeklyBuild struct {
 	Started        time.Time            `json:"started,omitempty"`
 	Finished       time.Time            `json:"finished,omitempty"`
 	Failures       []WeeklyJUnitFailure `json:"junit_failures,omitempty"`
+	PrimaryError   string               `json:"primary_error,omitempty"`
 	JUnitAvailable bool                 `json:"junit_available"`
 	AnalysisPath   string               `json:"analysis_path,omitempty"`
 	K8sPath        string               `json:"k8s_analysis_path,omitempty"`
@@ -200,6 +201,11 @@ func collectWeeklyBuild(ctx context.Context, cache *weeklyCache, options WeeklyT
 			Started: log.Started, Finished: log.Finished, Result: log.Result, Passed: log.Passed,
 		}
 		analysis.BuildLogErrorSnippets = extractErrorSnippets(log.LogContent, build.URL)
+		if len(analysis.BuildLogErrorSnippets) > 0 {
+			// The analyzer puts the selected failure first; keep it for
+			// cross-build signature clustering.
+			build.PrimaryError = analysis.BuildLogErrorSnippets[0].ErrorText
+		}
 		analysis.Category = string(CategorizeJobBuildError(analysis))
 		path := filepath.Join(options.OutputDir, "builds", build.ID, "analysis.yaml")
 		if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil {

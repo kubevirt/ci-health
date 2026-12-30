@@ -404,7 +404,10 @@ go run ./cmd/ci-failures --session-id weekly-review-1 weekly-triage --dry-run
 ```
 
 The default window is the previous 14 UTC daily reports. Add `--with-k8s` for
-Kubernetes analysis of completed failed builds. TestGrid snapshots are cached
+Kubernetes analysis of completed failed builds. Lanes qualify by failure share
+or by failing at least half of their non-quarantine test executions, and
+recurring error signatures are clustered across test names. TestGrid snapshots
+are cached
 per requested window, so a new window never reuses a stale table, and failed
 `.Overall` job columns join the build audit with Prow confirming the final
 result. The command keeps structured

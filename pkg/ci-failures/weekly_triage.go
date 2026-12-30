@@ -12,12 +12,17 @@ import (
 	"strings"
 	"sync"
 	"time"
+
+	"github.com/hyperjumptech/beda"
 )
 
 const (
-	weeklyLaneShare = 5
-	weeklyTestRate  = 20
-	weeklyCluster   = 5
+	weeklyLaneShare           = 5
+	weeklyLaneRate            = 50.0
+	weeklyRateMinExecuted     = 5
+	weeklyTestRate            = 20
+	weeklyCluster             = 5
+	weeklySignatureSimilarity = 0.9
 )
 
 // WeeklyTriageOptions configures a read-only collection. EndDate is the last
@@ -37,31 +42,34 @@ type WeeklyTriageOptions struct {
 // issue-matching verdict. Source inclusion and TestGrid build-start cohorts stay
 // separate; a recurring test name is only a candidate for causal clustering.
 type WeeklyTriageResult struct {
-	Mode             string            `json:"mode"`
-	Offline          bool              `json:"offline"`
-	K8sRequested     bool              `json:"k8s_requested"`
-	WindowStart      time.Time         `json:"window_start"`
-	WindowEnd        time.Time         `json:"window_end_exclusive"`
-	TotalFailures    int               `json:"total_source_failures"`
-	SelectedFailures int               `json:"selected_source_failures"`
-	Lanes            []WeeklyLane      `json:"lanes"`
-	Candidates       []WeeklyCandidate `json:"recurring_test_candidates"`
-	Builds           []*WeeklyBuild    `json:"builds"`
-	Warnings         []string          `json:"warnings,omitempty"`
+	Mode                string                     `json:"mode"`
+	Offline             bool                       `json:"offline"`
+	K8sRequested        bool                       `json:"k8s_requested"`
+	WindowStart         time.Time                  `json:"window_start"`
+	WindowEnd           time.Time                  `json:"window_end_exclusive"`
+	TotalFailures       int                        `json:"total_source_failures"`
+	SelectedFailures    int                        `json:"selected_source_failures"`
+	Lanes               []WeeklyLane               `json:"lanes"`
+	Candidates          []WeeklyCandidate          `json:"recurring_test_candidates"`
+	SignatureCandidates []WeeklySignatureCandidate `json:"recurring_signature_candidates,omitempty"`
+	Builds              []*WeeklyBuild             `json:"builds"`
+	Warnings            []string                   `json:"warnings,omitempty"`
 }
 
 type WeeklyLane struct {
-	Name         string                  `json:"name"`
-	URL          string                  `json:"testgrid_url"`
-	Failures     int                     `json:"source_failures"`
-	Share        float64                 `json:"source_failure_share"`
-	BuildColumns int                     `json:"build_columns"`
-	FirstBuild   time.Time               `json:"first_observed_build,omitempty"`
-	LastBuild    time.Time               `json:"last_observed_build,omitempty"`
-	Opaque       bool                    `json:"opaque"`
-	Tests        []WeeklyTest            `json:"failed_tests"`
-	Coverage     *WeeklyTestGridCoverage `json:"testgrid_coverage,omitempty"`
-	Error        string                  `json:"error,omitempty"`
+	Name            string                  `json:"name"`
+	URL             string                  `json:"testgrid_url"`
+	Failures        int                     `json:"source_failures"`
+	Share           float64                 `json:"source_failure_share"`
+	SelectionReason string                  `json:"selection_reason,omitempty"`
+	LaneFailureRate float64                 `json:"lane_failure_rate,omitempty"`
+	BuildColumns    int                     `json:"build_columns"`
+	FirstBuild      time.Time               `json:"first_observed_build,omitempty"`
+	LastBuild       time.Time               `json:"last_observed_build,omitempty"`
+	Opaque          bool                    `json:"opaque"`
+	Tests           []WeeklyTest            `json:"failed_tests"`
+	Coverage        *WeeklyTestGridCoverage `json:"testgrid_coverage,omitempty"`
+	Error           string                  `json:"error,omitempty"`
 }
 
 // WeeklyTestGridCoverage records the provenance of the window-scoped TestGrid
@@ -93,6 +101,31 @@ type WeeklyCandidate struct {
 	AbortedIDs []string `json:"aborted_build_ids,omitempty"`
 	UnknownIDs []string `json:"unresolved_build_ids,omitempty"`
 	Qualifies  bool     `json:"more_than_five_completed_failures"`
+}
+
+// WeeklySignatureCandidate groups builds that share a recurring error
+// signature across possibly different test names. It is a candidate for
+// causal clustering, not a root-cause verdict; only completed failures
+// qualify it.
+type WeeklySignatureCandidate struct {
+	Signature     string                `json:"signature"`
+	BuildIDs      []string              `json:"reported_build_ids"`
+	FailedIDs     []string              `json:"completed_failed_build_ids"`
+	AbortedIDs    []string              `json:"aborted_build_ids,omitempty"`
+	UnknownIDs    []string              `json:"unresolved_build_ids,omitempty"`
+	Qualifies     bool                  `json:"more_than_five_completed_failures"`
+	AffectedTests []WeeklySignatureTest `json:"affected_tests,omitempty"`
+}
+
+type WeeklySignatureTest struct {
+	Name     string   `json:"name"`
+	BuildIDs []string `json:"build_ids"`
+}
+
+type weeklySignatureObservation struct {
+	buildID   string
+	signature string
+	testName  string
 }
 
 type weeklyInventory struct {
@@ -174,7 +207,26 @@ func RunWeeklyTriage(ctx context.Context, options WeeklyTriageOptions) (*WeeklyT
 		WindowStart: start, WindowEnd: end, TotalFailures: total,
 	}
 	for _, lane := range lanes {
-		if float64(lane.failures)*100 <= float64(total)*weeklyLaneShare {
+		share := float64(lane.failures) * 100 / float64(total)
+		failed := lane.failures - lane.quarantinedFailed
+		rate := 0.0
+		if executed := failed + lane.succeeded; executed > 0 {
+			rate = float64(failed) * 100 / float64(executed)
+		}
+		reason := ""
+		if share > float64(weeklyLaneShare) {
+			reason = "share"
+		}
+		// The lane-rate axis keeps lanes that fail nearly every execution in
+		// the review even when their failure share is below the cut.
+		if failed >= weeklyRateMinExecuted && rate >= weeklyLaneRate {
+			if reason == "share" {
+				reason = "both"
+			} else {
+				reason = "rate"
+			}
+		}
+		if reason == "" {
 			continue
 		}
 		if !weeklySafeJob.MatchString(lane.name) || lane.url == "" {
@@ -183,9 +235,31 @@ func RunWeeklyTriage(ctx context.Context, options WeeklyTriageOptions) (*WeeklyT
 		result.SelectedFailures += lane.failures
 		result.Lanes = append(result.Lanes, WeeklyLane{
 			Name: lane.name, URL: lane.url, Failures: lane.failures,
-			Share: float64(lane.failures) * 100 / float64(total),
+			Share: share, SelectionReason: reason, LaneFailureRate: rate,
 		})
 	}
+	// Source order (failure share) first, then rate-selected lanes by
+	// descending lane failure rate.
+	slices.SortStableFunc(result.Lanes, func(a, b WeeklyLane) int {
+		aShare := a.SelectionReason != "rate"
+		bShare := b.SelectionReason != "rate"
+		if aShare != bShare {
+			if aShare {
+				return -1
+			}
+			return 1
+		}
+		if aShare {
+			return 0
+		}
+		if a.LaneFailureRate != b.LaneFailureRate {
+			if a.LaneFailureRate > b.LaneFailureRate {
+				return -1
+			}
+			return 1
+		}
+		return 0
+	})
 	if options.SourceReport != "" {
 		raw, err := os.ReadFile(options.SourceReport)
 		if err != nil {
@@ -232,9 +306,13 @@ func RunWeeklyTriage(ctx context.Context, options WeeklyTriageOptions) (*WeeklyT
 	}
 	for i := range result.Lanes {
 		lane := &result.Lanes[i]
-		if err := collectWeeklyLane(ctx, &cache, lane, start, end, &inventory); err != nil {
-			lane.Error = err.Error()
-			result.Warnings = append(result.Warnings, lane.Name+": "+err.Error())
+		recoverWeeklyGap(&lane.Error, func() {
+			if err := collectWeeklyLane(ctx, &cache, lane, start, end, &inventory); err != nil {
+				lane.Error = err.Error()
+			}
+		})
+		if lane.Error != "" {
+			result.Warnings = append(result.Warnings, lane.Name+": "+lane.Error)
 		}
 	}
 	for _, id := range sortedWeeklyKeys(inventory.builds) {
@@ -245,7 +323,9 @@ func RunWeeklyTriage(ctx context.Context, options WeeklyTriageOptions) (*WeeklyT
 	for range options.Concurrency {
 		wg.Go(func() {
 			for build := range jobs {
-				collectWeeklyBuild(ctx, &cache, options, build)
+				recoverWeeklyGap(&build.Error, func() {
+					collectWeeklyBuild(ctx, &cache, options, build)
+				})
 			}
 		})
 	}
@@ -264,6 +344,7 @@ func RunWeeklyTriage(ctx context.Context, options WeeklyTriageOptions) (*WeeklyT
 			result.Warnings = append(result.Warnings, build.ID+": "+build.JUnitError)
 		}
 	}
+	collectWeeklySignatureCandidates(result, &inventory)
 	for _, name := range sortedWeeklyKeys(inventory.tests) {
 		ids := sortedWeeklyKeys(inventory.tests[name])
 		if len(ids) <= weeklyCluster {
@@ -295,6 +376,127 @@ func sortedWeeklyKeys[V any](values map[string]V) []string {
 	}
 	slices.Sort(keys)
 	return keys
+}
+
+// recoverWeeklyGap converts a panic in fn into an explicit evidence gap so a
+// single broken lane or build cannot abort the whole collection run. The gap
+// is loud: it lands in the result warnings and forces the nonzero exit.
+func recoverWeeklyGap(gap *string, fn func()) {
+	defer func() {
+		if r := recover(); r != nil {
+			*gap = fmt.Sprintf("internal collector panic: %v", r)
+		}
+	}()
+	fn()
+}
+
+var (
+	weeklySignatureHex    = regexp.MustCompile(`[0-9a-f]{8,}`)
+	weeklySignatureDigits = regexp.MustCompile(`[0-9]+`)
+	weeklySignatureSpace  = regexp.MustCompile(`\s+`)
+)
+
+// normalizeWeeklySignature masks variable tokens (hex identifiers, numbers,
+// timestamps) and collapses whitespace so structurally equal errors cluster
+// deterministically regardless of build-specific values.
+func normalizeWeeklySignature(text string) string {
+	text = strings.ToLower(text)
+	text = weeklySignatureHex.ReplaceAllString(text, "<hex>")
+	text = weeklySignatureDigits.ReplaceAllString(text, "<n>")
+	text = weeklySignatureSpace.ReplaceAllString(text, " ")
+	text = strings.TrimSpace(text)
+	if runes := []rune(text); len(runes) > 256 {
+		return string(runes[:256])
+	}
+	return text
+}
+
+// collectWeeklySignatureCandidates clusters normalized JUnit failure texts and
+// primary build-log errors across builds, independent of test names. It uses
+// the same Jaro-Winkler similarity as the analyze flow, so one build counted
+// once per signature still requires more than five completed failures.
+func collectWeeklySignatureCandidates(result *WeeklyTriageResult, inventory *weeklyInventory) {
+	var observations []weeklySignatureObservation
+	for _, build := range result.Builds {
+		for _, failure := range build.Failures {
+			if signature := normalizeWeeklySignature(failure.Message + " " + failure.Text); signature != "" {
+				observations = append(observations, weeklySignatureObservation{
+					buildID: build.ID, signature: signature, testName: failure.Name,
+				})
+			}
+		}
+		if signature := normalizeWeeklySignature(build.PrimaryError); signature != "" {
+			observations = append(observations, weeklySignatureObservation{buildID: build.ID, signature: signature})
+		}
+	}
+	slices.SortFunc(observations, func(a, b weeklySignatureObservation) int {
+		if c := strings.Compare(a.buildID, b.buildID); c != 0 {
+			return c
+		}
+		if c := strings.Compare(a.testName, b.testName); c != 0 {
+			return c
+		}
+		return strings.Compare(a.signature, b.signature)
+	})
+	type signatureCluster struct {
+		representative string
+		observations   []weeklySignatureObservation
+	}
+	var clusters []*signatureCluster
+	for _, observation := range observations {
+		placed := false
+		for _, cluster := range clusters {
+			if float64(beda.JaroWinklerDistance(cluster.representative, observation.signature, 0.1)) >= weeklySignatureSimilarity {
+				cluster.observations = append(cluster.observations, observation)
+				placed = true
+				break
+			}
+		}
+		if !placed {
+			clusters = append(clusters, &signatureCluster{
+				representative: observation.signature,
+				observations:   []weeklySignatureObservation{observation},
+			})
+		}
+	}
+	for _, cluster := range clusters {
+		buildIDs := map[string]bool{}
+		for _, observation := range cluster.observations {
+			buildIDs[observation.buildID] = true
+		}
+		if len(buildIDs) <= weeklyCluster {
+			continue
+		}
+		candidate := WeeklySignatureCandidate{Signature: cluster.representative}
+		tests := map[string]map[string]bool{}
+		for _, id := range sortedWeeklyKeys(buildIDs) {
+			candidate.BuildIDs = append(candidate.BuildIDs, id)
+			switch inventory.builds[id].Result {
+			case "FAILURE":
+				candidate.FailedIDs = append(candidate.FailedIDs, id)
+			case "ABORTED":
+				candidate.AbortedIDs = append(candidate.AbortedIDs, id)
+			default:
+				candidate.UnknownIDs = append(candidate.UnknownIDs, id)
+			}
+		}
+		candidate.Qualifies = len(candidate.FailedIDs) > weeklyCluster
+		for _, observation := range cluster.observations {
+			if observation.testName == "" {
+				continue
+			}
+			if tests[observation.testName] == nil {
+				tests[observation.testName] = map[string]bool{}
+			}
+			tests[observation.testName][observation.buildID] = true
+		}
+		for _, name := range sortedWeeklyKeys(tests) {
+			candidate.AffectedTests = append(candidate.AffectedTests, WeeklySignatureTest{
+				Name: name, BuildIDs: sortedWeeklyKeys(tests[name]),
+			})
+		}
+		result.SignatureCandidates = append(result.SignatureCandidates, candidate)
+	}
 }
 
 func (i *weeklyInventory) addBuild(lane, id string, pr int) error {
@@ -355,6 +557,11 @@ func checkWeeklySourceReport(raw []byte, result *WeeklyTriageResult) error {
 		counts[string(match[1])] = count
 	}
 	for _, lane := range result.Lanes {
+		if lane.SelectionReason == "rate" {
+			// Rate-selected lanes are small-share lanes the flake-stats
+			// Markdown omits from its displayed outline.
+			continue
+		}
 		if counts[lane.Name] != lane.Failures {
 			return fmt.Errorf("source Markdown and daily reports disagree for %s", lane.Name)
 		}

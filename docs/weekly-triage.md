@@ -43,7 +43,8 @@ with `--output-dir`.
   candidates, every deduplicated build, JUnit failures, per-lane TestGrid
   snapshot provenance, and explicit data gaps.
 - `review.md`: compact `overall`/lane outline with the source counts, percentages,
-  order, and TestGrid links. The skill adds reviewed tracker pointers.
+  order, and TestGrid links. Rate-selected lanes are appended with their share
+  and lane failure rate. The skill adds reviewed tracker pointers.
 - `builds/<id>/analysis.yaml`: the existing Go build-log analyzer's output.
 - `builds/<id>/k8s-analysis.yaml`: optional Kubernetes analysis.
 - `inputs/`: raw source, TestGrid, metadata, logs, index resolutions, and JUnit
@@ -56,8 +57,13 @@ as a healthy lane.
 
 ## Cohorts and thresholds
 
-- Select lanes with **strictly more than 5% of all source test failures**, after
-  excluding lanes ending in `-root`. This is not lane build-failure rate.
+- Select lanes with **strictly more than 5% of all source test failures** after
+  excluding lanes ending in `-root`, **or** a non-quarantine lane failure rate
+  of **at least 50%** across **at least five failed executions**. Share is not
+  lane build-failure rate; the rate axis keeps lanes that fail nearly every run
+  even when their failure share is below the cut. Share-selected lanes keep the
+  source outline, rate-only lanes are appended with their share and lane rate,
+  and rate-only lanes are not required to appear in the flake-stats Markdown.
 - Compute test rates from full retained TestGrid results with build starts
   inside the UTC source-day bounds. TestGrid wire statuses map `FAIL` and
   `FLAKY` to failed and `PASS` and `PASS_WITH_SKIPS` to succeeded; skipped and
@@ -73,6 +79,11 @@ as a healthy lane.
   failures even when their tables expose only `.Overall` and `.Pod`.
 - Recurring candidates require **more than five distinct completed FAILURE
   builds**. A repeated test name is not proof of a shared error signature.
+- `recurring_signature_candidates` groups normalized JUnit failure texts and
+  primary build-log errors across builds, independent of test names, under the
+  same more-than-five-completed-failures rule. Signatures mask numbers, hex
+  identifiers, and timestamps; they are clustering hints for the agent, not
+  root-cause verdicts.
 - Aborted jobs do not qualify as failed builds, even when they retain a failed
   JUnit testcase. Such source-reported JUnit evidence remains visible.
 - Build identifiers remain exact strings. Source metadata or validated Prow
@@ -117,5 +128,6 @@ go test ./pkg/ci-failures ./cmd/ci-failures
 The focused weekly-triage tests cover strict thresholds, skipped denominators,
 deduplication/exact IDs, opaque source enumeration, aborted JUnit, cache-only
 replay, read-only HTTP, missing coverage, window-scoped TestGrid snapshots and
-provenance, literal wire status mapping, `.Overall` job-level audits, and safe
-Markdown evidence.
+provenance, literal wire status mapping, `.Overall` job-level audits, lane-rate
+selection with quarantine exclusion, cross-test signature clustering, panic
+recovery gaps, and safe Markdown evidence.

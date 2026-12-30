@@ -172,6 +172,9 @@ func collectWeeklyLane(ctx context.Context, cache *weeklyCache, lane *WeeklyLane
 	if table.Timestamps == nil || table.Tests == nil || len(table.ColumnIDs) != len(table.Timestamps) {
 		return fmt.Errorf("TestGrid table lacks complete timestamps, column identifiers, or test rows")
 	}
+	if len(table.Timestamps) == 0 {
+		return fmt.Errorf("TestGrid table has no builds in the snapshot")
+	}
 	retainedStart := time.UnixMilli(table.Timestamps[0]).UTC()
 	retainedEnd := retainedStart
 	var indices []int

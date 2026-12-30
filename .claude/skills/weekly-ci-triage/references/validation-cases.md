@@ -331,8 +331,9 @@ strict threshold boundaries and skipped denominators, source/TestGrid
 reconciliation for opaque lanes, exact IDs and deduplication, aborted builds
 retaining failed JUnit, offline repeatability, missing coverage, read-only HTTP,
 validated K8s cache reuse, window-scoped TestGrid snapshots with provenance,
-literal wire status mapping, `.Overall` job-level audits, and safe Markdown
-rendering.
+literal wire status mapping, `.Overall` job-level audits, lane-rate selection
+with quarantine exclusion, cross-test signature clustering, panic recovery
+gaps, and safe Markdown rendering.
 [Command tests](../../../../cmd/ci-failures/weekly_triage_test.go) exercise
 offline empty output and reject publication mode and invalid inputs.
 
