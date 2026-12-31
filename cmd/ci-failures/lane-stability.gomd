@@ -1,0 +1,24 @@
+# Lane stability report {{ .Date }}
+
+Swept {{ .TotalLanes }} testgrid lanes over the last {{ .Days }} days: {{ .LanesWithData }} with data, {{ .NumNoData }} without.
+
+## Lanes with a failure rate over {{ .Threshold }}%
+
+> Periodic lanes that run the kubevirt e2e suite execute quarantined tests on
+> every run (`KUBEVIRT_QUARANTINE=true` in their job definitions), so their
+> failure rates include expected failures of known-flaky tests. Presubmit
+> lanes and non-e2e periodics (unit, conformance, performance, arm64) never
+> run quarantined tests. Aborted, running and cancelled builds are excluded
+> from the failure-rate denominator.
+
+{{ if .Lanes }}| Lane | Failure rate | Failed builds | Builds | Window |
+|------|--------------|---------------|--------|--------|
+{{ range .Lanes }}| [{{ .Name }}]({{ .TestGridURL }}) | {{ printf "%.1f" .FailureRate }}% | {{ .Failed }} | {{ .Builds }} | {{ .WindowStart }} to {{ .WindowEnd }} |
+{{ end }}{{ else }}No lane exceeded the threshold in this window.
+{{ end }}
+{{- if .NoDataLanes }}
+## Lanes without data
+
+{{ range .NoDataLanes }}- [{{ .Name }}]({{ .TestGridURL }}) — {{ .Reason }}
+{{ end }}
+{{- end }}

@@ -40,10 +40,16 @@ type testGridStatus struct {
 // TestGrid wire status values, see
 // https://github.com/GoogleCloudPlatform/testgrid/blob/be09b9446de5388f321c9fd597a54a0c973250f8/pb/test_status/test_status.proto#L11-L26
 const (
-	tgStatusPass          = 1
-	tgStatusPassWithSkips = 3
-	tgStatusFail          = 12
-	tgStatusFlaky         = 13
+	tgStatusPass            = 1
+	tgStatusPassWithErrors  = 2
+	tgStatusPassWithSkips   = 3
+	tgStatusTimedOut        = 9
+	tgStatusCategorizedFail = 10
+	tgStatusBuildFail       = 11
+	tgStatusFail            = 12
+	tgStatusFlaky           = 13
+	tgStatusToolFail        = 14
+	tgStatusBuildPassed     = 15
 )
 
 type LaneRateResult struct {
