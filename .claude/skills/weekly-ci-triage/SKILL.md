@@ -95,8 +95,12 @@ lanes, so its displayed lane counts are not a replacement total. Where rounded
 percentages leave a boundary uncertain, use the original counts and global total.
 A zero total means no eligible lanes, not a division by zero.
 
-If no lanes qualify, go directly to the meeting document with the date, window,
-threshold, and "no lanes qualified." No GitHub approval is needed for no writes.
+If the displayed share list shows no qualifying lane, do not conclude from the
+Markdown: lanes failing most executions enter through the collector's
+TestGrid-based lane-rate axis, which the source outline cannot show. Always
+run the collector next; only its report can state "no lanes qualified" (an
+empty lane list after both axes). A failed collection that wrote no report is
+a blocker, not an empty review. No GitHub approval is needed for no writes.
 
 ## 3. Collect and investigate the complete evidence
 

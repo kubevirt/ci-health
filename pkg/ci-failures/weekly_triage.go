@@ -359,7 +359,7 @@ func RunWeeklyTriage(ctx context.Context, options WeeklyTriageOptions) (*WeeklyT
 				result.Warnings = append(result.Warnings, build.ID+": "+gap)
 			}
 		}
-		if build.Result == "FAILURE" && build.JUnitError != "" {
+		if build.JUnitError != "" {
 			result.Warnings = append(result.Warnings, build.ID+": "+build.JUnitError)
 		}
 	}

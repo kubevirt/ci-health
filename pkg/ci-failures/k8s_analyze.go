@@ -72,12 +72,14 @@ func AnalyzeK8s(prowJobURL string) (*K8sAnalysisResult, error) {
 
 	var allFindings []*K8sFinding
 	var snapshotList []K8sSnapshot
+	complete := true
 
 	for _, snap := range snapshots {
 		snapshotList = append(snapshotList, snap.snapshot)
 		snapCacheDir := filepath.Join(cacheDir, snap.snapshot.Process, fmt.Sprintf("%d", snap.snapshot.FailureCount))
 		if mkErr := os.MkdirAll(snapCacheDir, 0755); mkErr != nil {
 			log.WithError(mkErr).Warnf("failed to create snapshot cache dir, skipping %s", snap.snapshot)
+			complete = false
 			continue
 		}
 
@@ -85,6 +87,7 @@ func AnalyzeK8s(prowJobURL string) (*K8sAnalysisResult, error) {
 			raw, dlErr := downloadK8sArtifact(artifactURL, snapCacheDir, artifactType)
 			if dlErr != nil {
 				log.WithError(dlErr).Warnf("failed to download %s for %s, skipping", artifactType, snap.snapshot)
+				complete = false
 				continue
 			}
 
@@ -115,6 +118,7 @@ func AnalyzeK8s(prowJobURL string) (*K8sAnalysisResult, error) {
 		Summary:           buildSummary(allFindings),
 		EtcdProfile:       etcdProfile,
 		ContainerLogFiles: containerLogFiles,
+		Completed:         complete,
 	}
 
 	return result, nil
@@ -586,21 +590,28 @@ func buildSummary(findings []*K8sFinding) K8sSummary {
 	return summary
 }
 
-// WriteK8sAnalysisResultYAML writes the analysis result to a file in YAML format.
+// WriteK8sAnalysisResultYAML writes the analysis result atomically: the
+// final path only ever contains a fully encoded file, so a failed write
+// stays retryable and a valid cached entry is never replaced by a partial one.
 func WriteK8sAnalysisResultYAML(outputPath string, result *K8sAnalysisResult) error {
-	outputFile, err := os.Create(outputPath)
+	raw, err := yaml.Marshal(result)
+	if err != nil {
+		return fmt.Errorf("failed to encode YAML: %v", err)
+	}
+	if err := os.MkdirAll(filepath.Dir(outputPath), 0755); err != nil {
+		return fmt.Errorf("failed to create output directory %s: %v", filepath.Dir(outputPath), err)
+	}
+	file, err := os.CreateTemp(filepath.Dir(outputPath), ".k8s-analysis-*")
 	if err != nil {
 		return fmt.Errorf("failed to create output file %s: %v", outputPath, err)
 	}
-	defer func() {
-		if err := outputFile.Close(); err != nil {
-			log.WithError(err).Warn("failed closing output file")
-		}
-	}()
-
-	encoder := yaml.NewEncoder(outputFile)
-	if err := encoder.Encode(result); err != nil {
-		return fmt.Errorf("failed to encode YAML: %v", err)
+	defer func() { _ = os.Remove(file.Name()) }()
+	if _, err := file.Write(raw); err != nil {
+		_ = file.Close()
+		return fmt.Errorf("failed to write YAML: %v", err)
 	}
-	return nil
+	if err := file.Close(); err != nil {
+		return fmt.Errorf("failed closing output file: %v", err)
+	}
+	return os.Rename(file.Name(), outputPath)
 }

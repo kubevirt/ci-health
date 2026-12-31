@@ -158,13 +158,17 @@ func TestWeeklyK8sResumeRequiresMatchingBuildAndSnapshots(t *testing.T) {
 	root := t.TempDir()
 	build := &WeeklyBuild{ID: "123", URL: "https://example.invalid/build/123"}
 	path := filepath.Join(root, "builds", "123", "k8s-analysis.yaml")
-	writeWeeklyFixtureFile(t, path, []byte("prow_job_url: https://example.invalid/build/123\nbuild_id: 123\nsnapshots:\n  - process: suite\n    failure_count: 0\n"))
+	writeWeeklyFixtureFile(t, path, []byte("prow_job_url: https://example.invalid/build/123\nbuild_id: 123\ncompleted: true\nsnapshots:\n  - process: suite\n    failure_count: 0\n"))
 	if err := collectWeeklyK8s(root, build); err != nil || build.K8sPath != path {
 		t.Fatalf("matching completed K8s analysis was not reused: %+v, %v", build, err)
 	}
 	writeWeeklyFixtureFile(t, path, []byte("prow_job_url: https://example.invalid/build/456\nbuild_id: 456\n"))
 	if err := collectWeeklyK8s(root, build); err == nil {
 		t.Error("a different build's cached K8s analysis was accepted")
+	}
+	writeWeeklyFixtureFile(t, path, []byte("prow_job_url: https://example.invalid/build/123\nbuild_id: 123\nsnapshots:\n  - process: suite\n    failure_count: 0\n"))
+	if err := collectWeeklyK8s(root, build); err == nil {
+		t.Error("an incomplete cached K8s analysis was reused instead of retried")
 	}
 }
 

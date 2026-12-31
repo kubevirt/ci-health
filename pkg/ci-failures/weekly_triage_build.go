@@ -201,10 +201,14 @@ func collectWeeklyBuild(ctx context.Context, cache *weeklyCache, options WeeklyT
 			Started: log.Started, Finished: log.Finished, Result: log.Result, Passed: log.Passed,
 		}
 		analysis.BuildLogErrorSnippets = extractErrorSnippets(log.LogContent, build.URL)
+		// The extractor puts the selected failure first, but diagnostic- or
+		// cleanup-only logs have no selected failure; only primary and
+		// fallback ("secondary") roles carry a real failure line.
 		if len(analysis.BuildLogErrorSnippets) > 0 {
-			// The analyzer puts the selected failure first; keep it for
-			// cross-build signature clustering.
-			build.PrimaryError = analysis.BuildLogErrorSnippets[0].ErrorText
+			switch role := analysis.BuildLogErrorSnippets[0].Role; role {
+			case "primary", "secondary":
+				build.PrimaryError = analysis.BuildLogErrorSnippets[0].ErrorText
+			}
 		}
 		analysis.Category = string(CategorizeJobBuildError(analysis))
 		path := filepath.Join(options.OutputDir, "builds", build.ID, "analysis.yaml")
@@ -238,8 +242,12 @@ func collectWeeklyK8s(outputDir string, build *WeeklyBuild) error {
 			strconv.Itoa(cached.BuildID) != build.ID || len(cached.Snapshots) == 0 {
 			return fmt.Errorf("cached K8s analysis does not match build %s or has no snapshots", build.ID)
 		}
-		build.K8sPath = path
-		return nil
+		// Only positively completed analyses are reusable; unmarked or
+		// incomplete entries fall through and are retried.
+		if cached.Completed {
+			build.K8sPath = path
+			return nil
+		}
 	} else if !errors.Is(err, os.ErrNotExist) {
 		return err
 	}
@@ -247,13 +255,13 @@ func collectWeeklyK8s(outputDir string, build *WeeklyBuild) error {
 	if err != nil {
 		return err
 	}
-	if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil {
-		return err
-	}
 	if err := WriteK8sAnalysisResultYAML(path, result); err != nil {
 		return err
 	}
 	build.K8sPath = path
+	if !result.Completed {
+		return fmt.Errorf("kubernetes analysis incomplete: not all artifacts were available")
+	}
 	return nil
 }
 

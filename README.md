@@ -404,7 +404,9 @@ go run ./cmd/ci-failures --session-id weekly-review-1 weekly-triage --dry-run
 ```
 
 The default window is the previous 14 UTC daily reports. Add `--with-k8s` for
-Kubernetes analysis of completed failed builds. Lanes qualify by failure share
+Kubernetes analysis of completed failed builds; only analyses marked
+`completed` are reused on resumption, incomplete ones are retried and
+reported as gaps. Lanes qualify by failure share
 or by failing at least half of their non-quarantine test executions, and
 recurring error signatures are clustered across test names. TestGrid snapshots
 are cached

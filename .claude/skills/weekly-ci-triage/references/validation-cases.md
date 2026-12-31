@@ -297,15 +297,16 @@ infrastructure cause solely from compute's failure sample.
 
 ### WCT-18: Empty selection produces a useful meeting document without writes
 
-**Arrange:** All report lanes are at or below 5% failure share; generation
-and coverage checks succeed.
+**Arrange:** All report lanes are at or below 5% failure share and below the
+50% lane-rate axis; generation and coverage checks succeed.
 
-**Act:** Complete the review.
+**Act:** Run the collector and complete the review.
 
-**Expect:** Return the overall line and "No lanes qualified." Preserve the
-observation window and threshold in internal collector metadata.
-Do not invent findings, analyze unrelated builds, or request approval for
-an empty GitHub write batch.
+**Expect:** Return the collector's overall line and "No lanes qualified." The
+collector's empty lane list, not the source Markdown, is the only valid basis
+for that statement; record the window and both thresholds in internal
+collector metadata. Do not invent findings, analyze unrelated builds, or
+request approval for an empty GitHub write batch.
 
 ### WCT-19: Meeting notes point to durable tracker evidence per lane
 

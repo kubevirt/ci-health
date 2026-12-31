@@ -216,6 +216,9 @@ type K8sAnalysisResult struct {
 	Summary           K8sSummary          `yaml:"summary"`
 	EtcdProfile       *EtcdStorageProfile `yaml:"etcd_profile,omitempty"`
 	ContainerLogFiles []ContainerLogFile  `yaml:"container_log_files,omitempty"`
+	// Completed marks a positive, full-artifact run. Unmarked or incomplete
+	// results must be retried, never reused as evidence.
+	Completed bool `yaml:"completed"`
 }
 
 // EtcdStorageProfile is the top-level structure of etcd-storage-profile.json
