@@ -62,6 +62,28 @@ func writeWeeklyFeedbackPassingLaneSnapshot(t *testing.T, cacheDir, lane string,
 	writeWeeklyReviewSnapshot(t, weeklyFixtureTestGridPath(t, cacheDir, lane, day, day.AddDate(0, 0, 1)), table)
 }
 
+// writeWeeklyFeedbackRateLaneSnapshot writes a snapshot whose in-window test
+// row records the given failed and succeeded executions; the rate axis reads
+// its denominator from here, never from flakefinder's failure-only listing.
+func writeWeeklyFeedbackRateLaneSnapshot(t *testing.T, cacheDir, lane string, day time.Time, failed, succeeded int) {
+	t.Helper()
+	table := testGridTableResponse{}
+	statuses := []testGridStatus{{Count: failed, Value: tgStatusFail}}
+	if succeeded > 0 {
+		statuses = append(statuses, testGridStatus{Count: succeeded, Value: tgStatusPass})
+	}
+	for i := range failed + succeeded {
+		table.Timestamps = append(table.Timestamps, day.Add(time.Duration(i)*time.Hour).UnixMilli())
+		table.ColumnIDs = append(table.ColumnIDs, fmt.Sprintf("9%02d", i))
+	}
+	table.Tests = []testGridTest{
+		{Name: lane + ".Overall", Statuses: []testGridStatus{{Count: failed + succeeded, Value: tgStatusPass}}},
+		{Name: lane + ".Pod", Statuses: []testGridStatus{{Count: failed + succeeded, Value: tgStatusPass}}},
+		{Name: lane + " live test", Statuses: statuses},
+	}
+	writeWeeklyReviewSnapshot(t, weeklyFixtureTestGridPath(t, cacheDir, lane, day, day.AddDate(0, 0, 1)), table)
+}
+
 func writeWeeklyFeedbackBuild(t *testing.T, cacheDir, id, result, buildLog string, junit string, day time.Time) {
 	t.Helper()
 	writeWeeklyFixtureFile(t, filepath.Join(cacheDir, "builds", id, "finished.json"),
@@ -102,9 +124,9 @@ func TestWeeklyTriageSelectsFailingEveryTimeLanesByLaneRate(t *testing.T) {
 			boundary:    {"periodic-boundary": {Failed: 5, Succeeded: 5}},
 			quarantined: {"periodic-quarantined": {Failed: 6}},
 		})
-	for _, lane := range []string{"periodic-compute", "periodic-s390x", "periodic-boundary"} {
-		writeWeeklyFeedbackPassingLaneSnapshot(t, cacheDir, lane, day)
-	}
+	writeWeeklyFeedbackPassingLaneSnapshot(t, cacheDir, "periodic-compute", day)
+	writeWeeklyFeedbackRateLaneSnapshot(t, cacheDir, "periodic-s390x", day, 6, 0)
+	writeWeeklyFeedbackRateLaneSnapshot(t, cacheDir, "periodic-boundary", day, 5, 5)
 	// The flake-stats Markdown omits small-share lanes, so the rate-selected
 	// lanes below must not be required to appear in it.
 	source := "overall ( ∑=137, 100.00% )\n" +
@@ -153,7 +175,7 @@ func TestWeeklyTriageSelectsFailingEveryTimeLanesByLaneRate(t *testing.T) {
 		Reason string
 		Rate   float64
 	}{
-		{"periodic-compute", "both", 100},
+		{"periodic-compute", "share", 0},
 		{"periodic-s390x", "rate", 100},
 		{"periodic-boundary", "rate", 50},
 	}
@@ -454,6 +476,18 @@ func TestWeeklyTriageAbortedBuildsDoNotQualifySignatureCandidates(t *testing.T) 
 	}
 	if !reflect.DeepEqual(got.BuildIDs, append(got.FailedIDs, "206")) {
 		t.Errorf("reported builds = %v, want all six", got.BuildIDs)
+	}
+}
+
+func TestWeeklySignatureSimilarityRejectsPrefixOnlyMatches(t *testing.T) {
+	migration := normalizeWeeklySignature("tests/migration_test.go:123 timed out after 300s waiting for vm")
+	vmirs := normalizeWeeklySignature("tests/vmirs_test.go:456 timed out after 300s waiting for vmirs")
+	if weeklySignatureSimilar(migration, vmirs) {
+		t.Error("a shared generic timeout prefix must not merge distinct signatures")
+	}
+	variant := normalizeWeeklySignature("TESTS/MIGRATION_test.go:124 timed out after 301s waiting for vm")
+	if !weeklySignatureSimilar(migration, variant) {
+		t.Error("masked variants of the same error must still cluster")
 	}
 }
 

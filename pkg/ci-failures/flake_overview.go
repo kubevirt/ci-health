@@ -41,12 +41,9 @@ type FlakeOverviewTestEntry struct {
 }
 
 type laneSummary struct {
-	name                 string
-	url                  string
-	failures             int
-	succeeded            int
-	quarantinedFailed    int
-	quarantinedSucceeded int
+	name     string
+	url      string
+	failures int
 }
 
 func flakefinder24hReportURL(org, repo string, date time.Time) string {
@@ -91,26 +88,17 @@ func testgridURLForJob(jobName string) string {
 
 func aggregateLaneFailures(reports []*FlakefinderReport, filterLaneRegex *regexp.Regexp) ([]laneSummary, int) {
 	laneFailures := map[string]int{}
-	laneSucceeded := map[string]int{}
-	laneQuarantined := map[string]int{}
-	laneQuarantinedSucceeded := map[string]int{}
 
 	for _, report := range reports {
 		for _, testName := range report.Tests {
-			quarantined := strings.Contains(testName, "[QUARANTINE]")
 			for jobName, details := range report.Data[testName] {
+				if details.Failed == 0 {
+					continue
+				}
 				if filterLaneRegex != nil && filterLaneRegex.MatchString(jobName) {
 					continue
 				}
-				if quarantined {
-					laneQuarantined[jobName] += details.Failed
-					laneQuarantinedSucceeded[jobName] += details.Succeeded
-				} else {
-					laneSucceeded[jobName] += details.Succeeded
-				}
-				if details.Failed > 0 {
-					laneFailures[jobName] += details.Failed
-				}
+				laneFailures[jobName] += details.Failed
 			}
 		}
 	}
@@ -120,12 +108,9 @@ func aggregateLaneFailures(reports []*FlakefinderReport, filterLaneRegex *regexp
 	for name, failures := range laneFailures {
 		totalFailures += failures
 		lanes = append(lanes, laneSummary{
-			name:                 name,
-			url:                  testgridURLForJob(name),
-			failures:             failures,
-			succeeded:            laneSucceeded[name],
-			quarantinedFailed:    laneQuarantined[name],
-			quarantinedSucceeded: laneQuarantinedSucceeded[name],
+			name:     name,
+			url:      testgridURLForJob(name),
+			failures: failures,
 		})
 	}
 

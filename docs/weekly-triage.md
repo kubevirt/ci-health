@@ -59,11 +59,14 @@ as a healthy lane.
 
 - Select lanes with **strictly more than 5% of all source test failures** after
   excluding lanes ending in `-root`, **or** a non-quarantine lane failure rate
-  of **at least 50%** across **at least five failed executions**. Share is not
-  lane build-failure rate; the rate axis keeps lanes that fail nearly every run
-  even when their failure share is below the cut. Share-selected lanes keep the
-  source outline, rate-only lanes are appended with their share and lane rate,
-  and rate-only lanes are not required to appear in the flake-stats Markdown.
+  of **at least 50%** across **at least five failed test executions**. The
+  rate denominator comes from TestGrid per-test results, because flakefinder
+  only lists tests that failed somewhere and cannot provide lane execution
+  counts. Share is not lane build-failure rate; the rate axis keeps lanes that
+  fail nearly every run even when their failure share is below the cut.
+  Share-selected lanes keep the source outline, rate-only lanes are appended
+  with their share and lane rate, and rate-only lanes are not required to
+  appear in the flake-stats Markdown.
 - Compute test rates from full retained TestGrid results with build starts
   inside the UTC source-day bounds. TestGrid wire statuses map `FAIL` and
   `FLAKY` to failed and `PASS` and `PASS_WITH_SKIPS` to succeeded; skipped and

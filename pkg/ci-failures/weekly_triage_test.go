@@ -307,7 +307,7 @@ func weeklyFixture(t *testing.T) WeeklyTriageOptions {
 		t.Fatal(err)
 	}
 	writeWeeklyFixtureFile(t, filepath.Join(cacheDir, "flakefinder", "flakefinder-2026-12-08-024h.json"), raw)
-	for _, lane := range []string{"periodic-compute", "pull-migration"} {
+	for _, lane := range []string{"periodic-compute", "pull-migration", "periodic-boundary", "periodic-small"} {
 		table := testGridTableResponse{}
 		for i := range 10 {
 			table.Timestamps = append(table.Timestamps, day.Add(time.Duration(i)*time.Hour).UnixMilli())

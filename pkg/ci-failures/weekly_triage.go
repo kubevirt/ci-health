@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"net/url"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -12,8 +13,6 @@ import (
 	"strings"
 	"sync"
 	"time"
-
-	"github.com/hyperjumptech/beda"
 )
 
 const (
@@ -22,7 +21,7 @@ const (
 	weeklyRateMinExecuted     = 5
 	weeklyTestRate            = 20
 	weeklyCluster             = 5
-	weeklySignatureSimilarity = 0.9
+	weeklySignatureSimilarity = 0.7
 )
 
 // WeeklyTriageOptions configures a read-only collection. EndDate is the last
@@ -208,25 +207,7 @@ func RunWeeklyTriage(ctx context.Context, options WeeklyTriageOptions) (*WeeklyT
 	}
 	for _, lane := range lanes {
 		share := float64(lane.failures) * 100 / float64(total)
-		failed := lane.failures - lane.quarantinedFailed
-		rate := 0.0
-		if executed := failed + lane.succeeded; executed > 0 {
-			rate = float64(failed) * 100 / float64(executed)
-		}
-		reason := ""
-		if share > float64(weeklyLaneShare) {
-			reason = "share"
-		}
-		// The lane-rate axis keeps lanes that fail nearly every execution in
-		// the review even when their failure share is below the cut.
-		if failed >= weeklyRateMinExecuted && rate >= weeklyLaneRate {
-			if reason == "share" {
-				reason = "both"
-			} else {
-				reason = "rate"
-			}
-		}
-		if reason == "" {
+		if share <= float64(weeklyLaneShare) {
 			continue
 		}
 		if !weeklySafeJob.MatchString(lane.name) || lane.url == "" {
@@ -235,7 +216,45 @@ func RunWeeklyTriage(ctx context.Context, options WeeklyTriageOptions) (*WeeklyT
 		result.SelectedFailures += lane.failures
 		result.Lanes = append(result.Lanes, WeeklyLane{
 			Name: lane.name, URL: lane.url, Failures: lane.failures,
-			Share: share, SelectionReason: reason, LaneFailureRate: rate,
+			Share: share, SelectionReason: "share",
+		})
+	}
+	// The lane-rate axis uses TestGrid per-test results as the denominator:
+	// flakefinder only lists tests that failed somewhere, so its succeeded
+	// counts describe a failure-biased sample, not lane executions. Lanes
+	// failing nearly every execution stay in the review even when their
+	// failure share is below the cut.
+	shareSelected := map[string]bool{}
+	for _, lane := range result.Lanes {
+		shareSelected[lane.Name] = true
+	}
+	for _, lane := range lanes {
+		if shareSelected[lane.name] || lane.url == "" {
+			continue
+		}
+		dashboard, tab, err := ParseTestGridURL(lane.url)
+		if err != nil {
+			continue
+		}
+		source := fmt.Sprintf("%s/%s/table?tab=%s", testgridBaseURL, dashboard, url.QueryEscape(tab))
+		snapshot, err := cache.testGrid(ctx, dashboard, tab, start, end, source)
+		if err != nil {
+			result.Warnings = append(result.Warnings, lane.name+": "+err.Error())
+			continue
+		}
+		rate, failed, executed := weeklyLaneRateFromTestGrid(snapshot.Table, start, end)
+		if executed == 0 || failed < weeklyRateMinExecuted || rate < weeklyLaneRate {
+			continue
+		}
+		if !weeklySafeJob.MatchString(lane.name) {
+			result.Warnings = append(result.Warnings, lane.name+": unsupported or unsafe lane name")
+			continue
+		}
+		result.SelectedFailures += lane.failures
+		result.Lanes = append(result.Lanes, WeeklyLane{
+			Name: lane.name, URL: lane.url, Failures: lane.failures,
+			Share:           float64(lane.failures) * 100 / float64(total),
+			SelectionReason: "rate", LaneFailureRate: rate,
 		})
 	}
 	// Source order (failure share) first, then rate-selected lanes by
@@ -411,10 +430,78 @@ func normalizeWeeklySignature(text string) string {
 	return text
 }
 
+// weeklyLaneRateFromTestGrid computes the non-quarantine per-test failure
+// rate from TestGrid statuses inside the window. Job-level rows (.Overall,
+// .Pod, suite setup/teardown) and quarantined tests are excluded from both
+// numerator and denominator.
+func weeklyLaneRateFromTestGrid(table testGridTableResponse, start, end time.Time) (rate float64, failed, executed int) {
+	for _, test := range table.Tests {
+		if strings.HasSuffix(test.Name, ".Overall") || strings.HasSuffix(test.Name, ".Pod") ||
+			strings.Contains(test.Name, "BeforeSuite") || strings.Contains(test.Name, "AfterSuite") ||
+			strings.Contains(test.Name, "[QUARANTINE]") {
+			continue
+		}
+		flat := expandStatuses(test.Statuses)
+		for i, ts := range table.Timestamps {
+			timestamp := time.UnixMilli(ts).UTC()
+			if timestamp.Before(start) || !timestamp.Before(end) || i >= len(flat) {
+				continue
+			}
+			switch flat[i] {
+			case tgStatusFail, tgStatusFlaky:
+				failed++
+				executed++
+			case tgStatusPass, tgStatusPassWithSkips:
+				executed++
+			}
+		}
+	}
+	if executed > 0 {
+		rate = float64(failed) * 100 / float64(executed)
+	}
+	return
+}
+
+// weeklySignatureShingles builds the word trigram set of a normalized
+// signature; very short texts fall back to their word set.
+func weeklySignatureShingles(text string) map[string]bool {
+	words := strings.Fields(text)
+	shingles := map[string]bool{}
+	for i := range max(0, len(words)-2) {
+		shingles[words[i]+" "+words[i+1]+" "+words[i+2]] = true
+	}
+	if len(shingles) == 0 {
+		for _, word := range words {
+			shingles[word] = true
+		}
+	}
+	return shingles
+}
+
+// weeklySignatureSimilar reports whether two normalized signatures share
+// enough content trigrams. Unlike prefix-weighted string distance, trigram
+// Jaccard requires overlapping content throughout, so a shared generic
+// prefix (a timeout boilerplate) cannot merge distinct failures.
+func weeklySignatureSimilar(a, b string) bool {
+	shinglesA, shinglesB := weeklySignatureShingles(a), weeklySignatureShingles(b)
+	if len(shinglesA) == 0 || len(shinglesB) == 0 {
+		return false
+	}
+	shared := 0
+	for shingle := range shinglesA {
+		if shinglesB[shingle] {
+			shared++
+		}
+	}
+	union := len(shinglesA) + len(shinglesB) - shared
+	return float64(shared)/float64(union) >= weeklySignatureSimilarity
+}
+
 // collectWeeklySignatureCandidates clusters normalized JUnit failure texts and
-// primary build-log errors across builds, independent of test names. It uses
-// the same Jaro-Winkler similarity as the analyze flow, so one build counted
-// once per signature still requires more than five completed failures.
+// primary build-log errors across builds, independent of test names. Trigram
+// Jaccard similarity keeps generic prefixes from merging distinct failures;
+// one build counted once per signature still requires more than five
+// completed failures.
 func collectWeeklySignatureCandidates(result *WeeklyTriageResult, inventory *weeklyInventory) {
 	var observations []weeklySignatureObservation
 	for _, build := range result.Builds {
@@ -446,7 +533,7 @@ func collectWeeklySignatureCandidates(result *WeeklyTriageResult, inventory *wee
 	for _, observation := range observations {
 		placed := false
 		for _, cluster := range clusters {
-			if float64(beda.JaroWinklerDistance(cluster.representative, observation.signature, 0.1)) >= weeklySignatureSimilarity {
+			if weeklySignatureSimilar(cluster.representative, observation.signature) {
 				cluster.observations = append(cluster.observations, observation)
 				placed = true
 				break
