@@ -12,6 +12,7 @@ import (
 func laneStabilityFixture() *cifailures.LaneStabilityResult {
 	return &cifailures.LaneStabilityResult{
 		ReportDate:    "2026-12-31",
+		GeneratedAt:   "2026-12-31T14:05:00Z",
 		AnalysisDays:  14,
 		TotalLanes:    3,
 		LanesWithData: 2,
@@ -45,8 +46,8 @@ func renderLaneStabilityReport(t *testing.T, result *cifailures.LaneStabilityRes
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
-	if filepath.Base(path) != "lane-stability-2026-12-31.md" {
-		t.Errorf("report file name = %q, want %q", filepath.Base(path), "lane-stability-2026-12-31.md")
+	if filepath.Base(path) != "lane-stability.md" {
+		t.Errorf("report file name = %q, want %q", filepath.Base(path), "lane-stability.md")
 	}
 	raw, err := os.ReadFile(path)
 	if err != nil {
@@ -69,11 +70,14 @@ func TestLaneStabilityReportKeepsQuarantineNoteAboveTable(t *testing.T) {
 	if noteIdx > tableIdx {
 		t.Errorf("quarantine note must sit above the table:\n%s", report)
 	}
+	if !strings.Contains(report, "Page generated: **2026-12-31 14:05 UTC** — data window: last 14 days (2026-12-17 to 2026-12-31).") {
+		t.Errorf("generated header with recency missing or wrong:\n%s", report)
+	}
+	if !strings.Contains(report, "Swept 3 testgrid lanes: 2 with data, 1 without.") {
+		t.Errorf("summary line missing or wrong:\n%s", report)
+	}
 	if !strings.Contains(report, "## Lanes with a failure rate over 50%") {
 		t.Errorf("threshold heading missing:\n%s", report)
-	}
-	if !strings.Contains(report, "Swept 3 testgrid lanes over the last 14 days: 2 with data, 1 without.") {
-		t.Errorf("summary line missing or wrong:\n%s", report)
 	}
 }
 
@@ -114,5 +118,14 @@ func TestLaneStabilityReportWithoutQualifyingLanes(t *testing.T) {
 	}
 	if !strings.Contains(report, "- [pull-kubevirt-e2e-k8s-1.37-sig-compute-conformance](https://testgrid.k8s.io/kubevirt-presubmits#pull-kubevirt-e2e-k8s-1.37-sig-compute-conformance) — empty testgrid table") {
 		t.Errorf("no-data entry missing:\n%s", report)
+	}
+}
+
+func TestLaneStabilityReportRejectsInvalidGeneratedAt(t *testing.T) {
+	fixture := laneStabilityFixture()
+	fixture.GeneratedAt = "not-a-timestamp"
+	_, err := writeLaneStabilityReport(t.TempDir(), fixture, 50)
+	if err == nil || !strings.Contains(err.Error(), "invalid generated_at") {
+		t.Fatalf("got %v, want error containing %q", err, "invalid generated_at")
 	}
 }

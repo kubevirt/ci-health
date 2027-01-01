@@ -128,6 +128,12 @@ func TestAnalyzeLaneStability(t *testing.T) {
 	if result.TotalLanes != 6 {
 		t.Errorf("total lanes = %d, want 6", result.TotalLanes)
 	}
+	generated, err := time.Parse(time.RFC3339, result.GeneratedAt)
+	if err != nil {
+		t.Errorf("generated_at %q is not RFC3339: %v", result.GeneratedAt, err)
+	} else if time.Since(generated) > time.Minute {
+		t.Errorf("generated_at %s is not recent", result.GeneratedAt)
+	}
 	if result.LanesWithData != 2 {
 		t.Errorf("lanes with data = %d, want 2", result.LanesWithData)
 	}
@@ -194,6 +200,7 @@ func TestAnalyzeLaneStability(t *testing.T) {
 func TestWriteLaneStabilityResultYAML(t *testing.T) {
 	result := &LaneStabilityResult{
 		ReportDate:   "2026-12-31",
+		GeneratedAt:  "2026-12-31T14:05:00Z",
 		AnalysisDays: 14,
 		TotalLanes:   2,
 		Lanes: []LaneStabilityLane{
@@ -229,6 +236,9 @@ func TestWriteLaneStabilityResultYAML(t *testing.T) {
 	}
 	if decoded.ReportDate != "2026-12-31" || decoded.TotalLanes != 2 || decoded.LanesWithData != 1 {
 		t.Errorf("decoded header = %+v, want date 2026-12-31, 2 total, 1 with data", decoded)
+	}
+	if decoded.GeneratedAt != "2026-12-31T14:05:00Z" {
+		t.Errorf("decoded generated_at = %q, want %q", decoded.GeneratedAt, "2026-12-31T14:05:00Z")
 	}
 	if len(decoded.Lanes) != 1 || decoded.Lanes[0].FailureRate != 100 || decoded.Lanes[0].Builds != 55 {
 		t.Errorf("decoded lanes = %+v, want one lane with rate 100 and 55 builds", decoded.Lanes)

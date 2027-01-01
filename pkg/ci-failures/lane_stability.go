@@ -36,6 +36,7 @@ var (
 
 type LaneStabilityResult struct {
 	ReportDate    string                `yaml:"report_date"`
+	GeneratedAt   string                `yaml:"generated_at"`
 	AnalysisDays  int                   `yaml:"analysis_days"`
 	TotalLanes    int                   `yaml:"total_lanes"`
 	LanesWithData int                   `yaml:"lanes_with_data"`
@@ -79,8 +80,10 @@ func AnalyzeLaneStability(days, concurrency int) (*LaneStabilityResult, error) {
 		return nil, fmt.Errorf("concurrency must be positive, got %d", concurrency)
 	}
 
+	now := time.Now().UTC()
 	result := &LaneStabilityResult{
-		ReportDate:   time.Now().UTC().Format(time.DateOnly),
+		ReportDate:   now.Format(time.DateOnly),
+		GeneratedAt:  now.Format(time.RFC3339),
 		AnalysisDays: days,
 	}
 

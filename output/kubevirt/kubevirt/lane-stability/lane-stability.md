@@ -1,6 +1,8 @@
-# Lane stability report 2026-12-31
+# Lane stability report
 
-Swept 99 testgrid lanes over the last 14 days: 65 with data, 34 without.
+Page generated: **2027-01-01 15:19 UTC** — data window: last 14 days (2026-12-18 to 2027-01-01).
+
+Swept 99 testgrid lanes: 64 with data, 35 without.
 
 ## Lanes with a failure rate over 50%
 
@@ -13,17 +15,17 @@ Swept 99 testgrid lanes over the last 14 days: 65 with data, 34 without.
 
 | Lane | Failure rate | Failed builds | Builds | Window |
 |------|--------------|---------------|--------|--------|
-| [periodic-kubevirt-e2e-k8s-1.37-s390x](https://testgrid.k8s.io/kubevirt-periodics#periodic-kubevirt-e2e-k8s-1.37-s390x) | 100.0% | 55 | 55 | 2026-12-17 to 2026-12-31 |
-| [periodic-kubevirt-e2e-k8s-1.37-sig-compute-root](https://testgrid.k8s.io/kubevirt-periodics#periodic-kubevirt-e2e-k8s-1.37-sig-compute-root) | 100.0% | 27 | 27 | 2026-12-18 to 2026-12-31 |
-| [periodic-kubevirt-e2e-k8s-1.37-sig-storage-root](https://testgrid.k8s.io/kubevirt-periodics#periodic-kubevirt-e2e-k8s-1.37-sig-storage-root) | 100.0% | 27 | 27 | 2026-12-17 to 2026-12-31 |
-| [periodic-kubevirt-push-nightly-conformance](https://testgrid.k8s.io/kubevirt-periodics#periodic-kubevirt-push-nightly-conformance) | 100.0% | 14 | 14 | 2026-12-18 to 2026-12-31 |
-| [pull-kubevirt-e2e-k8s-1.37-s390x](https://testgrid.k8s.io/kubevirt-presubmits#pull-kubevirt-e2e-k8s-1.37-s390x) | 100.0% | 203 | 203 | 2026-12-23 to 2026-12-31 |
-| [periodic-kubevirt-e2e-k8s-1.38-sig-compute](https://testgrid.k8s.io/kubevirt-periodics#periodic-kubevirt-e2e-k8s-1.38-sig-compute) | 98.1% | 51 | 52 | 2026-12-18 to 2026-12-31 |
-| [periodic-kubevirt-e2e-k8s-1.37-sig-compute](https://testgrid.k8s.io/kubevirt-periodics#periodic-kubevirt-e2e-k8s-1.37-sig-compute) | 96.3% | 52 | 54 | 2026-12-17 to 2026-12-31 |
-| [periodic-kubevirt-e2e-kind-1.37-sev](https://testgrid.k8s.io/kubevirt-periodics#periodic-kubevirt-e2e-kind-1.37-sev) | 87.8% | 36 | 41 | 2026-12-17 to 2026-12-31 |
-| [periodic-kubevirt-e2e-k8s-1.36-sig-compute](https://testgrid.k8s.io/kubevirt-periodics#periodic-kubevirt-e2e-k8s-1.36-sig-compute) | 85.7% | 48 | 56 | 2026-12-17 to 2026-12-31 |
-| [pull-kubevirt-e2e-k8s-1.38-sig-compute](https://testgrid.k8s.io/kubevirt-presubmits#pull-kubevirt-e2e-k8s-1.38-sig-compute) | 83.4% | 292 | 350 | 2026-12-18 to 2026-12-31 |
-| [periodic-kubevirt-e2e-k8s-1.37-sig-compute-migrations](https://testgrid.k8s.io/kubevirt-periodics#periodic-kubevirt-e2e-k8s-1.37-sig-compute-migrations) | 63.6% | 35 | 55 | 2026-12-17 to 2026-12-31 |
+| [periodic-kubevirt-e2e-k8s-1.37-s390x](https://testgrid.k8s.io/kubevirt-periodics#periodic-kubevirt-e2e-k8s-1.37-s390x) | 100.0% | 55 | 55 | 2026-12-18 to 2027-01-01 |
+| [periodic-kubevirt-e2e-k8s-1.37-sig-compute-root](https://testgrid.k8s.io/kubevirt-periodics#periodic-kubevirt-e2e-k8s-1.37-sig-compute-root) | 100.0% | 27 | 27 | 2026-12-19 to 2027-01-01 |
+| [periodic-kubevirt-e2e-k8s-1.37-sig-storage-root](https://testgrid.k8s.io/kubevirt-periodics#periodic-kubevirt-e2e-k8s-1.37-sig-storage-root) | 100.0% | 28 | 28 | 2026-12-18 to 2027-01-01 |
+| [periodic-kubevirt-push-nightly-conformance](https://testgrid.k8s.io/kubevirt-periodics#periodic-kubevirt-push-nightly-conformance) | 100.0% | 14 | 14 | 2026-12-19 to 2027-01-01 |
+| [pull-kubevirt-e2e-k8s-1.37-s390x](https://testgrid.k8s.io/kubevirt-presubmits#pull-kubevirt-e2e-k8s-1.37-s390x) | 100.0% | 207 | 207 | 2026-12-23 to 2026-12-31 |
+| [periodic-kubevirt-e2e-k8s-1.38-sig-compute](https://testgrid.k8s.io/kubevirt-periodics#periodic-kubevirt-e2e-k8s-1.38-sig-compute) | 98.2% | 55 | 56 | 2026-12-18 to 2027-01-01 |
+| [periodic-kubevirt-e2e-k8s-1.37-sig-compute](https://testgrid.k8s.io/kubevirt-periodics#periodic-kubevirt-e2e-k8s-1.37-sig-compute) | 96.3% | 52 | 54 | 2026-12-18 to 2027-01-01 |
+| [periodic-kubevirt-e2e-kind-1.37-sev](https://testgrid.k8s.io/kubevirt-periodics#periodic-kubevirt-e2e-kind-1.37-sev) | 87.8% | 36 | 41 | 2026-12-18 to 2027-01-01 |
+| [periodic-kubevirt-e2e-k8s-1.36-sig-compute](https://testgrid.k8s.io/kubevirt-periodics#periodic-kubevirt-e2e-k8s-1.36-sig-compute) | 83.6% | 46 | 55 | 2026-12-18 to 2027-01-01 |
+| [pull-kubevirt-e2e-k8s-1.38-sig-compute](https://testgrid.k8s.io/kubevirt-presubmits#pull-kubevirt-e2e-k8s-1.38-sig-compute) | 82.6% | 228 | 276 | 2026-12-18 to 2026-12-31 |
+| [periodic-kubevirt-e2e-k8s-1.37-sig-compute-migrations](https://testgrid.k8s.io/kubevirt-periodics#periodic-kubevirt-e2e-k8s-1.37-sig-compute-migrations) | 63.0% | 34 | 54 | 2026-12-18 to 2027-01-01 |
 
 ## Lanes without data
 
@@ -41,6 +43,7 @@ Swept 99 testgrid lanes over the last 14 days: 65 with data, 34 without.
 - [pull-kubevirt-aie-unit-test-arm64-1.9-aie-nv](https://testgrid.k8s.io/kubevirt-presubmits#pull-kubevirt-aie-unit-test-arm64-1.9-aie-nv) — no completed builds in the last 14 days
 - [pull-kubevirt-e2e-k8s-1.37-sig-compute-conformance](https://testgrid.k8s.io/kubevirt-presubmits#pull-kubevirt-e2e-k8s-1.37-sig-compute-conformance) — empty testgrid table
 - [pull-kubevirt-e2e-k8s-1.37-sig-compute-dra-cpu](https://testgrid.k8s.io/kubevirt-presubmits#pull-kubevirt-e2e-k8s-1.37-sig-compute-dra-cpu) — empty testgrid table
+- [pull-kubevirt-e2e-k8s-1.37-sig-compute-dra-gpu](https://testgrid.k8s.io/kubevirt-presubmits#pull-kubevirt-e2e-k8s-1.37-sig-compute-dra-gpu) — no completed builds in the last 14 days
 - [pull-kubevirt-e2e-k8s-1.37-sig-compute-root](https://testgrid.k8s.io/kubevirt-presubmits#pull-kubevirt-e2e-k8s-1.37-sig-compute-root) — no completed builds in the last 14 days
 - [pull-kubevirt-e2e-k8s-1.37-sig-network-with-dnc](https://testgrid.k8s.io/kubevirt-presubmits#pull-kubevirt-e2e-k8s-1.37-sig-network-with-dnc) — no completed builds in the last 14 days
 - [pull-kubevirt-e2e-k8s-1.37-sig-performance-kube-burner](https://testgrid.k8s.io/kubevirt-presubmits#pull-kubevirt-e2e-k8s-1.37-sig-performance-kube-burner) — no completed builds in the last 14 days

@@ -407,7 +407,7 @@ Flags:
 * `--min-failure-rate`: report lanes with a failure rate above this percentage, 0-100 (default 50).
 * `--concurrency`: parallel testgrid fetches (default 6).
 
-Output: `<output-dir>/lane-stability.yaml` with all lanes, and a dated Markdown report `output/kubevirt/kubevirt/lane-stability/lane-stability-YYYY-MM-DD.md` listing lanes above the threshold. Periodic e2e lanes run quarantined tests on every run, so their failure rates include expected failures of known-flaky tests; presubmit lanes and non-e2e periodics (unit, conformance, performance, arm64) never run quarantined tests. Aborted, running and cancelled builds are excluded from the failure-rate denominator.
+Output: `<output-dir>/lane-stability.yaml` with all lanes, and a Markdown report at the stable path `output/kubevirt/kubevirt/lane-stability/lane-stability.md` listing lanes above the threshold; each run overwrites the file, and its header states when the page was generated and the data window it covers. Once committed to `main`, the latest report is served at [kubevirt.io/ci-health/output/kubevirt/kubevirt/lane-stability/lane-stability.md](https://kubevirt.io/ci-health/output/kubevirt/kubevirt/lane-stability/lane-stability.md). Periodic e2e lanes run quarantined tests on every run, so their failure rates include expected failures of known-flaky tests; presubmit lanes and non-e2e periodics (unit, conformance, performance, arm64) never run quarantined tests. Aborted, running and cancelled builds are excluded from the failure-rate denominator.
 
 #### weekly-triage
 

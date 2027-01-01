@@ -1,6 +1,8 @@
-# Lane stability report {{ .Date }}
+# Lane stability report
 
-Swept {{ .TotalLanes }} testgrid lanes over the last {{ .Days }} days: {{ .LanesWithData }} with data, {{ .NumNoData }} without.
+Page generated: **{{ .Generated }}** — data window: last {{ .Days }} days ({{ .PeriodStart }} to {{ .PeriodEnd }}).
+
+Swept {{ .TotalLanes }} testgrid lanes: {{ .LanesWithData }} with data, {{ .NumNoData }} without.
 
 ## Lanes with a failure rate over {{ .Threshold }}%
 
