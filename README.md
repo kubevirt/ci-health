@@ -394,6 +394,21 @@ Flags:
 * `--filter-lane-regex`: regex for lanes to exclude (default `.*-root$`).
 * `--concurrency`: parallel testgrid fetches (default 6).
 
+#### lane-stability
+
+Sweep all lanes of the kubevirt-periodics and kubevirt-presubmits testgrid dashboards and compute each lane's build-level failure rate from its `.Overall` row, regardless of which tests failed inside the builds.
+
+```
+$ go run ./cmd/ci-failures lane-stability
+```
+
+Flags:
+* `--days`: analysis window in days (default 14).
+* `--min-failure-rate`: report lanes with a failure rate above this percentage, 0-100 (default 50).
+* `--concurrency`: parallel testgrid fetches (default 6).
+
+Output: `<output-dir>/lane-stability.yaml` with all lanes, and a Markdown report at the stable path `output/kubevirt/kubevirt/lane-stability/lane-stability.md` listing lanes above the threshold; each run overwrites the file, and its header states when the page was generated and the data window it covers. Once committed to `main`, the latest report is served at [kubevirt.io/ci-health/output/kubevirt/kubevirt/lane-stability/lane-stability.md](https://kubevirt.io/ci-health/output/kubevirt/kubevirt/lane-stability/lane-stability.md). Periodic e2e lanes run quarantined tests on every run, so their failure rates include expected failures of known-flaky tests; presubmit lanes and non-e2e periodics (unit, conformance, performance, arm64) never run quarantined tests. Aborted, running and cancelled builds are excluded from the failure-rate denominator.
+
 #### weekly-triage
 
 Collect the weekly review's full source/TestGrid inventory, rates, build logs,
